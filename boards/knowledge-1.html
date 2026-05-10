@@ -122,6 +122,12 @@
           <details class="panel-section" name="panel-k1-note01">
             <summary class="panel-section-header">🔐 유효성 / 권한</summary>
             <div class="panel-section-body">
+              <table class="valid-table">
+                <thead><tr><th>필드</th><th>규칙</th><th>오류 메시지</th></tr></thead>
+                <tbody>
+                  <tr><td>page</td><td><span class="rule-tag">min:1</span></td><td>유효한 페이지 번호</td></tr>
+                </tbody>
+              </table>
               <div class="perm-row"><span class="perm-badge">JWT</span> 인증 필수</div>
               <div class="perm-row"><span class="perm-badge">ROLE_USER</span> 본인 노트만 조회</div>
             </div>
