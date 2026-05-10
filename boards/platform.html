@@ -740,6 +740,297 @@
       </div>
     </section>
 
+
+    <!-- 11. SETTINGS-002 보안 설정 -->
+    <section class="slide sb-slide" data-role="ROLE_USER" data-id="settings-security" data-set="settings">
+      <header class="slide-header">
+        <span class="header-title">Synapse | ROLE_USER</span>
+        <span class="header-screen-id">SCR-W-SETTINGS-002 · 보안 설정</span>
+      </header>
+      <div class="slide-badges">
+        <span class="badge badge-method"><span class="method-label method-put">PUT</span> /users/me/security</span>
+        <span class="badge badge-template">settings/security</span>
+        <span class="badge badge-access">🔐 ROLE_USER</span>
+      </div>
+      <div class="slide-main">
+        <div class="slide-mockup">
+          <div class="mock-browser">
+            <div class="mock-browser-bar"><div class="mock-browser-dots"><span></span><span></span><span></span></div><div class="mock-browser-url">/settings/security</div></div>
+            <div class="mock-browser-body">
+              <div class="mock-navbar"><div class="mock-navbar-brand">Synapse</div><a href="#">대시보드</a><a href="#" style="font-weight:600;">설정</a></div>
+              <div style="display:grid;grid-template-columns:120px 1fr;gap:10px;margin-top:6px;">
+                <div style="border-right:1px solid var(--mock-border);padding-right:8px;">
+                  <div style="font-size:7px;color:var(--mock-text-faint);padding:4px 6px;margin-bottom:2px;">프로필</div>
+                  <div style="font-size:7px;color:var(--mock-accent-amber);font-weight:600;padding:4px 6px;background:var(--mock-surface);border-radius:3px;margin-bottom:2px;">보안</div>
+                  <div style="font-size:7px;color:var(--mock-text-faint);padding:4px 6px;margin-bottom:2px;">알림</div>
+                  <div style="font-size:7px;color:var(--mock-text-faint);padding:4px 6px;margin-bottom:2px;">데이터 관리</div>
+                  <div style="font-size:7px;color:var(--mock-text-faint);padding:4px 6px;">테넌트 관리</div>
+                </div>
+                <div>
+                  <h3 style="font-size:10px;margin:0 0 8px;color:var(--mock-text);">보안 설정</h3>
+                  <div style="border:1px solid var(--mock-border);border-radius:4px;padding:8px;margin-bottom:8px;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+                      <div><div style="font-size:8px;font-weight:600;">2단계 인증 (MFA)</div><div style="font-size:7px;color:var(--mock-text-faint);">TOTP 앱 또는 SMS 인증</div></div>
+                      <div style="width:28px;height:14px;background:#22c55e;border-radius:7px;position:relative;"><div style="width:10px;height:10px;background:#fff;border-radius:50%;position:absolute;right:2px;top:2px;"></div></div>
+                    </div>
+                    <div style="font-size:7px;color:var(--mock-text-faint);">✓ 활성화됨 · 마지막 변경: 2026-04-01</div>
+                  </div>
+                  <div style="border:1px solid var(--mock-border);border-radius:4px;padding:8px;margin-bottom:8px;">
+                    <div style="font-size:8px;font-weight:600;margin-bottom:6px;">연결된 계정</div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;font-size:7px;margin-bottom:4px;"><span>🐙 GitHub · kim@example.com</span><button class="mock-btn mock-btn-outline" style="font-size:7px;padding:1px 6px;color:#e05;">해제</button></div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;font-size:7px;"><span style="color:var(--mock-text-faint);">🌐 Google · 미연결</span><button class="mock-btn mock-btn-outline" style="font-size:7px;padding:1px 6px;">연결</button></div>
+                  </div>
+                  <div style="border:1px solid var(--mock-border);border-radius:4px;padding:8px;">
+                    <div style="font-size:8px;font-weight:600;margin-bottom:6px;">비밀번호 변경</div>
+                    <div class="mock-form-group" style="margin-bottom:4px;"><label class="mock-form-label">현재 비밀번호</label><input class="mock-form-input" type="password" value="••••••••"></div>
+                    <div class="mock-form-group" style="margin-bottom:4px;"><label class="mock-form-label">새 비밀번호</label><input class="mock-form-input" type="password" placeholder="8자 이상, 특수문자 포함"></div>
+                    <button class="mock-btn mock-btn-primary" style="font-size:7px;margin-top:4px;">비밀번호 변경</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <aside class="slide-panel">
+          <details class="panel-section" name="panel-p-settingssecurity" open>
+            <summary class="panel-section-header">🎯 액션 정의</summary>
+            <div class="panel-section-body">
+              <table class="action-table">
+                <thead><tr><th>액션</th><th>API</th><th>결과</th></tr></thead>
+                <tbody>
+                  <tr><td>MFA 토글</td><td><span class="method-label method-put">PUT</span> <code>/users/me/mfa</code></td><td>MFA 활성/비활성 + QR 팝업</td></tr>
+                  <tr><td>OAuth 연결</td><td><span class="method-label method-post">POST</span> <code>/auth/oauth/link</code></td><td>OAuth 동의 화면</td></tr>
+                  <tr><td>OAuth 해제</td><td><span class="method-label method-delete">DELETE</span> <code>/auth/oauth/{provider}</code></td><td>확인 후 해제</td></tr>
+                  <tr><td>비밀번호 변경</td><td><span class="method-label method-put">PUT</span> <code>/users/me/password</code></td><td>성공 토스트 + 재로그인</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-p-settingssecurity">
+            <summary class="panel-section-header">🚨 오류 처리</summary>
+            <div class="panel-section-body">
+              <table class="error-table">
+                <thead><tr><th>코드</th><th>상황</th><th>처리</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="status-badge status-4xx">400</span></td><td>현재 비밀번호 불일치</td><td>인라인 에러</td></tr>
+                  <tr><td><span class="status-badge status-4xx">409</span></td><td>이미 연결된 OAuth</td><td>"이미 연결된 계정"</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-p-settingssecurity">
+            <summary class="panel-section-header">📦 View Model</summary>
+            <div class="panel-section-body">
+              <ul class="vm-tree">
+                <li class="vm-node"><span class="vm-key">mfaEnabled</span><span class="vm-type">: boolean</span></li>
+                <li class="vm-node"><span class="vm-key">linkedProviders</span><span class="vm-type">: array&lt;{provider, email}&gt;</span></li>
+                <li class="vm-node"><span class="vm-key">lastPasswordChange</span><span class="vm-type">: datetime</span></li>
+              </ul>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-p-settingssecurity">
+            <summary class="panel-section-header">🔐 유효성 / 권한</summary>
+            <div class="panel-section-body">
+              <table class="valid-table">
+                <thead><tr><th>필드</th><th>규칙</th><th>오류 메시지</th></tr></thead>
+                <tbody>
+                  <tr><td>newPassword</td><td><span class="rule-tag">min:8</span><span class="rule-tag">special</span></td><td>8자 이상, 특수문자 포함</td></tr>
+                </tbody>
+              </table>
+              <div class="perm-row"><span class="perm-badge">JWT</span> 인증 필수</div>
+              <div class="perm-row"><span class="perm-badge">ROLE_USER</span> 본인 보안 설정만</div>
+            </div>
+          </details>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 12. SETTINGS-003 알림 설정 -->
+    <section class="slide sb-slide" data-role="ROLE_USER" data-id="settings-noti" data-set="settings">
+      <header class="slide-header">
+        <span class="header-title">Synapse | ROLE_USER</span>
+        <span class="header-screen-id">SCR-W-SETTINGS-003 · 알림 설정</span>
+      </header>
+      <div class="slide-badges">
+        <span class="badge badge-method"><span class="method-label method-put">PUT</span> /users/me/notification-prefs</span>
+        <span class="badge badge-template">settings/notifications</span>
+        <span class="badge badge-access">🔐 ROLE_USER</span>
+      </div>
+      <div class="slide-main">
+        <div class="slide-mockup">
+          <div class="mock-browser">
+            <div class="mock-browser-bar"><div class="mock-browser-dots"><span></span><span></span><span></span></div><div class="mock-browser-url">/settings/notifications</div></div>
+            <div class="mock-browser-body">
+              <div class="mock-navbar"><div class="mock-navbar-brand">Synapse</div><a href="#">대시보드</a><a href="#" style="font-weight:600;">설정</a></div>
+              <div style="display:grid;grid-template-columns:120px 1fr;gap:10px;margin-top:6px;">
+                <div style="border-right:1px solid var(--mock-border);padding-right:8px;">
+                  <div style="font-size:7px;color:var(--mock-text-faint);padding:4px 6px;margin-bottom:2px;">프로필</div>
+                  <div style="font-size:7px;color:var(--mock-text-faint);padding:4px 6px;margin-bottom:2px;">보안</div>
+                  <div style="font-size:7px;color:var(--mock-accent-amber);font-weight:600;padding:4px 6px;background:var(--mock-surface);border-radius:3px;margin-bottom:2px;">알림</div>
+                  <div style="font-size:7px;color:var(--mock-text-faint);padding:4px 6px;margin-bottom:2px;">데이터 관리</div>
+                  <div style="font-size:7px;color:var(--mock-text-faint);padding:4px 6px;">테넌트 관리</div>
+                </div>
+                <div>
+                  <h3 style="font-size:10px;margin:0 0 8px;color:var(--mock-text);">알림 설정</h3>
+                  <div style="display:grid;grid-template-columns:1fr auto auto auto;gap:4px;align-items:center;font-size:7px;font-weight:600;color:var(--mock-text-muted);margin-bottom:4px;padding:0 4px;"><span>카테고리</span><span>푸시</span><span>이메일</span><span>인앱</span></div>
+                  <div style="border:1px solid var(--mock-border);border-radius:4px;overflow:hidden;">
+                    <div style="display:grid;grid-template-columns:1fr auto auto auto;gap:4px;align-items:center;padding:5px 6px;border-bottom:1px solid var(--mock-border);font-size:7px;"><span>📚 복습 알림</span><input type="checkbox" checked style="width:11px;height:11px;"><input type="checkbox" checked style="width:11px;height:11px;"><input type="checkbox" checked style="width:11px;height:11px;"></div>
+                    <div style="display:grid;grid-template-columns:1fr auto auto auto;gap:4px;align-items:center;padding:5px 6px;border-bottom:1px solid var(--mock-border);font-size:7px;"><span>👥 커뮤니티</span><input type="checkbox" checked style="width:11px;height:11px;"><input type="checkbox" style="width:11px;height:11px;"><input type="checkbox" checked style="width:11px;height:11px;"></div>
+                    <div style="display:grid;grid-template-columns:1fr auto auto auto;gap:4px;align-items:center;padding:5px 6px;border-bottom:1px solid var(--mock-border);font-size:7px;"><span>🏆 성취/배지</span><input type="checkbox" checked style="width:11px;height:11px;"><input type="checkbox" checked style="width:11px;height:11px;"><input type="checkbox" checked style="width:11px;height:11px;"></div>
+                    <div style="display:grid;grid-template-columns:1fr auto auto auto;gap:4px;align-items:center;padding:5px 6px;font-size:7px;"><span>🔔 시스템</span><input type="checkbox" style="width:11px;height:11px;"><input type="checkbox" checked style="width:11px;height:11px;"><input type="checkbox" checked style="width:11px;height:11px;"></div>
+                  </div>
+                  <div style="margin-top:8px;border:1px solid var(--mock-border);border-radius:4px;padding:7px;">
+                    <div style="font-size:8px;font-weight:600;margin-bottom:4px;">🌙 방해금지 시간</div>
+                    <div style="display:flex;gap:6px;align-items:center;font-size:7px;"><span>시작</span><input class="mock-form-input" type="text" value="23:00" style="width:50px;font-size:7px;padding:2px 4px;"><span>종료</span><input class="mock-form-input" type="text" value="07:00" style="width:50px;font-size:7px;padding:2px 4px;"></div>
+                  </div>
+                  <button class="mock-btn mock-btn-primary" style="margin-top:8px;font-size:7px;">저장</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <aside class="slide-panel">
+          <details class="panel-section" name="panel-p-settingsnoti" open>
+            <summary class="panel-section-header">🎯 액션 정의</summary>
+            <div class="panel-section-body">
+              <table class="action-table">
+                <thead><tr><th>액션</th><th>API</th><th>결과</th></tr></thead>
+                <tbody>
+                  <tr><td>설정 조회</td><td><span class="method-label method-get">GET</span> <code>/users/me/notification-prefs</code></td><td>현재 설정 표시</td></tr>
+                  <tr><td>설정 저장</td><td><span class="method-label method-put">PUT</span> <code>/users/me/notification-prefs</code></td><td>저장 + 토스트</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-p-settingsnoti">
+            <summary class="panel-section-header">🚨 오류 처리</summary>
+            <div class="panel-section-body">
+              <table class="error-table">
+                <thead><tr><th>코드</th><th>상황</th><th>처리</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="status-badge status-4xx">400</span></td><td>시간 형식 오류</td><td>인라인 에러</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-p-settingsnoti">
+            <summary class="panel-section-header">📦 View Model</summary>
+            <div class="panel-section-body">
+              <ul class="vm-tree">
+                <li class="vm-node"><span class="vm-key">prefs</span><span class="vm-type">: {review, community, achievement, system}</span></li>
+                <li class="vm-node"><span class="vm-key">prefs[*].push/email/inApp</span><span class="vm-type">: boolean</span></li>
+                <li class="vm-node"><span class="vm-key">dndStart</span><span class="vm-type">: time (HH:mm)</span></li>
+                <li class="vm-node"><span class="vm-key">dndEnd</span><span class="vm-type">: time (HH:mm)</span></li>
+              </ul>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-p-settingsnoti">
+            <summary class="panel-section-header">🔐 유효성 / 권한</summary>
+            <div class="panel-section-body">
+              <div class="perm-row"><span class="perm-badge">JWT</span> 인증 필수</div>
+              <div class="perm-row"><span class="perm-badge">ROLE_USER</span> 본인 알림 설정만</div>
+            </div>
+          </details>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 13. SETTINGS-004 데이터 관리 -->
+    <section class="slide sb-slide" data-role="ROLE_USER" data-id="settings-data" data-set="settings">
+      <header class="slide-header">
+        <span class="header-title">Synapse | ROLE_USER</span>
+        <span class="header-screen-id">SCR-W-SETTINGS-004 · 데이터 관리</span>
+      </header>
+      <div class="slide-badges">
+        <span class="badge badge-method"><span class="method-label method-post">POST</span> /users/me/export</span>
+        <span class="badge badge-template">settings/data</span>
+        <span class="badge badge-access">🔐 ROLE_USER</span>
+      </div>
+      <div class="slide-main">
+        <div class="slide-mockup">
+          <div class="mock-browser">
+            <div class="mock-browser-bar"><div class="mock-browser-dots"><span></span><span></span><span></span></div><div class="mock-browser-url">/settings/data</div></div>
+            <div class="mock-browser-body">
+              <div class="mock-navbar"><div class="mock-navbar-brand">Synapse</div><a href="#">대시보드</a><a href="#" style="font-weight:600;">설정</a></div>
+              <div style="display:grid;grid-template-columns:120px 1fr;gap:10px;margin-top:6px;">
+                <div style="border-right:1px solid var(--mock-border);padding-right:8px;">
+                  <div style="font-size:7px;color:var(--mock-text-faint);padding:4px 6px;margin-bottom:2px;">프로필</div>
+                  <div style="font-size:7px;color:var(--mock-text-faint);padding:4px 6px;margin-bottom:2px;">보안</div>
+                  <div style="font-size:7px;color:var(--mock-text-faint);padding:4px 6px;margin-bottom:2px;">알림</div>
+                  <div style="font-size:7px;color:var(--mock-accent-amber);font-weight:600;padding:4px 6px;background:var(--mock-surface);border-radius:3px;margin-bottom:2px;">데이터 관리</div>
+                  <div style="font-size:7px;color:var(--mock-text-faint);padding:4px 6px;">테넌트 관리</div>
+                </div>
+                <div>
+                  <h3 style="font-size:10px;margin:0 0 8px;color:var(--mock-text);">데이터 관리</h3>
+                  <div style="border:1px solid var(--mock-border);border-radius:4px;padding:8px;margin-bottom:6px;">
+                    <div style="font-size:8px;font-weight:600;margin-bottom:4px;">📤 데이터 내보내기</div>
+                    <div style="font-size:7px;color:var(--mock-text-faint);margin-bottom:6px;">노트, 덱, 카드, 그래프를 JSON/Markdown 형식으로 내보냅니다.</div>
+                    <div style="display:flex;gap:4px;"><button class="mock-btn mock-btn-outline" style="font-size:7px;">JSON 내보내기</button><button class="mock-btn mock-btn-outline" style="font-size:7px;">Markdown 내보내기</button></div>
+                  </div>
+                  <div style="border:1px solid var(--mock-border);border-radius:4px;padding:8px;margin-bottom:6px;">
+                    <div style="font-size:8px;font-weight:600;margin-bottom:4px;">📥 데이터 가져오기</div>
+                    <div style="font-size:7px;color:var(--mock-text-faint);margin-bottom:6px;">Obsidian, Notion 형식의 Markdown 파일을 가져옵니다.</div>
+                    <button class="mock-btn mock-btn-outline" style="font-size:7px;">파일 선택 (최대 50MB)</button>
+                  </div>
+                  <div style="border:1px solid #fca5a5;border-radius:4px;padding:8px;background:#fff5f5;">
+                    <div style="font-size:8px;font-weight:600;margin-bottom:4px;color:#dc2626;">⚠ 계정 삭제</div>
+                    <div style="font-size:7px;color:var(--mock-text-faint);margin-bottom:6px;">모든 데이터가 영구 삭제됩니다. 복구할 수 없습니다.</div>
+                    <button class="mock-btn mock-btn-danger" style="font-size:7px;">계정 삭제 요청</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <aside class="slide-panel">
+          <details class="panel-section" name="panel-p-settingsdata" open>
+            <summary class="panel-section-header">🎯 액션 정의</summary>
+            <div class="panel-section-body">
+              <table class="action-table">
+                <thead><tr><th>액션</th><th>API</th><th>결과</th></tr></thead>
+                <tbody>
+                  <tr><td>JSON 내보내기</td><td><span class="method-label method-post">POST</span> <code>/users/me/export?format=json</code></td><td>비동기 → 이메일 발송</td></tr>
+                  <tr><td>MD 내보내기</td><td><span class="method-label method-post">POST</span> <code>/users/me/export?format=md</code></td><td>비동기 → 이메일 발송</td></tr>
+                  <tr><td>가져오기</td><td><span class="method-label method-post">POST</span> <code>/users/me/import</code></td><td>파일 파싱 + 진행률</td></tr>
+                  <tr><td>계정 삭제</td><td><span class="method-label method-delete">DELETE</span> <code>/users/me</code></td><td>확인 → 삭제 → 로그아웃</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-p-settingsdata">
+            <summary class="panel-section-header">🚨 오류 처리</summary>
+            <div class="panel-section-body">
+              <table class="error-table">
+                <thead><tr><th>코드</th><th>상황</th><th>처리</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="status-badge status-4xx">413</span></td><td>파일 50MB 초과</td><td>"파일 크기는 50MB 이하"</td></tr>
+                  <tr><td><span class="status-badge status-4xx">422</span></td><td>지원 형식 아님</td><td>"지원하지 않는 파일 형식"</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-p-settingsdata">
+            <summary class="panel-section-header">📦 View Model</summary>
+            <div class="panel-section-body">
+              <ul class="vm-tree">
+                <li class="vm-node"><span class="vm-key">exportStatus</span><span class="vm-type">: null | 'processing' | 'done'</span></li>
+                <li class="vm-node"><span class="vm-key">importProgress</span><span class="vm-type">: number (0~100)</span></li>
+                <li class="vm-node"><span class="vm-key">lastExportAt</span><span class="vm-type">: datetime | null</span></li>
+              </ul>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-p-settingsdata">
+            <summary class="panel-section-header">🔐 유효성 / 권한</summary>
+            <div class="panel-section-body">
+              <div class="perm-row"><span class="perm-badge">JWT</span> 인증 필수</div>
+              <div class="perm-row"><span class="perm-badge">ROLE_USER</span> 본인 데이터만</div>
+              <div class="perm-row"><span class="perm-badge">CONFIRM</span> 계정 삭제 시 비밀번호 재확인</div>
+            </div>
+          </details>
+        </aside>
+      </div>
+    </section>
+
   </div>
 
   <div id="toc-overlay" class="toc-overlay"></div>
