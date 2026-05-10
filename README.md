@@ -11,17 +11,17 @@
 
 ## 9개 보드
 
-| 드롭다운 옵션 | 담당 | 화면 수 |
+| 드롭다운 옵션 | 담당 | 슬라이드 수 |
 |---|---|---|
-| 전체 (Web) | 통합뷰 | ~51 |
-| 전체 (Mobile) | 통합뷰 | ~33 |
-| 팀장 | Gateway / 인프라 | ~8 (시퀀스/아키텍처) |
-| @platform-owner | auth + billing + notification + audit | 18 |
-| @engagement-owner | community + gamification | 15 |
-| @knowledge-owner-1 | note | 8 |
-| @knowledge-owner-2 | graph + chunking | 4 |
-| @learning-card-owner | card + srs | 8 |
-| @learning-ai-owner | ai (FastAPI) | 2 |
+| 전체 (Web) | 통합뷰 | 57 |
+| 전체 (Mobile) | 통합뷰 | 35 |
+| 팀장 | Gateway / 인프라 | 7 (시퀀스/아키텍처) |
+| @platform-owner | auth + billing + notification + audit | 23 |
+| @engagement-owner | community + gamification | 20 |
+| @knowledge-owner-1 | note | 11 |
+| @knowledge-owner-2 | graph + chunking | 8 |
+| @learning-card-owner | card + srs | 12 |
+| @learning-ai-owner | ai (FastAPI) | 7 |
 
 ## 키보드 단축키
 
