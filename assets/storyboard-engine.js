@@ -1,0 +1,269 @@
+(function () {
+  'use strict';
+
+  let slides = [];
+  let currentIndex = 0;
+  let currentRole = 'ALL';
+  let isAnimating = false;
+
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $$(sel, root) { return Array.from((root || document).querySelectorAll(sel)); }
+
+  // 1. 뷰포트 스케일링
+  function fitSlides() {
+    const stage = $('.presentation');
+    if (!stage) return;
+    const sx = stage.clientWidth / 960;
+    const sy = stage.clientHeight / 540;
+    const scale = Math.min(sx, sy, 1);
+    document.documentElement.style.setProperty('--slide-scale', String(scale));
+  }
+
+  // 2. 역할 필터
+  function applyRoleFilter(role) {
+    currentRole = role;
+    slides = $$('.slide').filter(s => {
+      const r = s.dataset.role || 'ALL';
+      return role === 'ALL' || r === 'ALL' || r === role;
+    });
+    if (currentIndex >= slides.length) currentIndex = Math.max(0, slides.length - 1);
+    showSlide(currentIndex, true);
+    updateCounter();
+    notifyParent('roleChange', role);
+  }
+
+  // 3. 슬라이드 전환
+  function showSlide(index, immediate) {
+    if (isAnimating && !immediate) return;
+    if (index < 0 || index >= slides.length) return;
+    isAnimating = true;
+    $$('.slide').forEach(s => s.classList.remove('active'));
+    slides[index].classList.add('active');
+    currentIndex = index;
+    updateCounter();
+    notifyParent('slideChange', { index, id: slides[index].dataset.id, set: slides[index].dataset.set });
+    syncHash();
+    setTimeout(() => { isAnimating = false; }, 300);
+  }
+
+  function next() { if (currentIndex < slides.length - 1) showSlide(currentIndex + 1); }
+  function prev() { if (currentIndex > 0) showSlide(currentIndex - 1); }
+
+  // 4. 세트 이동
+  function nextSet() {
+    const cur = slides[currentIndex]?.dataset.set;
+    for (let i = currentIndex + 1; i < slides.length; i++) {
+      if (slides[i].dataset.set !== cur) return showSlide(i);
+    }
+  }
+  function prevSet() {
+    const cur = slides[currentIndex]?.dataset.set;
+    for (let i = currentIndex - 1; i >= 0; i--) {
+      if (slides[i].dataset.set !== cur) {
+        const target = slides[i].dataset.set;
+        for (let j = i; j >= 0; j--) {
+          if (slides[j].dataset.set !== target) return showSlide(j + 1);
+        }
+        return showSlide(0);
+      }
+    }
+  }
+
+  // 5. URL hash 동기화
+  function syncHash() {
+    const slide = slides[currentIndex];
+    if (!slide) return;
+    const id = slide.dataset.id || String(currentIndex);
+    history.replaceState(null, '', `#role=${currentRole}&slide=${id}`);
+  }
+  function readHash() {
+    const m = location.hash.match(/role=([\w_]+)&slide=([\w-]+)/);
+    if (!m) return;
+    currentRole = m[1];
+    const targetId = m[2];
+    applyRoleFilter(currentRole);
+    const idx = slides.findIndex(s => s.dataset.id === targetId);
+    if (idx >= 0) showSlide(idx, true);
+  }
+
+  // 6. 카운터 갱신
+  function updateCounter() {
+    const cur = $('#counterCurrent');
+    const tot = $('#counterTotal');
+    if (cur) cur.textContent = String(currentIndex + 1);
+    if (tot) tot.textContent = String(slides.length);
+  }
+
+  // 7. 키보드 네비게이션
+  function onKeydown(e) {
+    if (e.target.matches('input, textarea, select')) return;
+    switch (e.key) {
+      case 'ArrowRight': case ' ': case 'PageDown': e.preventDefault(); next(); break;
+      case 'ArrowLeft': case 'PageUp': e.preventDefault(); prev(); break;
+      case 'Home': e.preventDefault(); showSlide(0); break;
+      case 'End': e.preventDefault(); showSlide(slides.length - 1); break;
+      case 'Tab': e.preventDefault(); e.shiftKey ? prevSet() : nextSet(); break;
+      case 't': case 'T': toggleTOC(); break;
+      case 'f': case 'F': toggleFullscreen(); break;
+      case '?': toggleHelp(); break;
+      case 'Escape': closeOverlays(); break;
+    }
+  }
+  function toggleFullscreen() {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+    else document.exitFullscreen?.();
+  }
+
+  // 8. TOC
+  function toggleTOC() {
+    const ov = $('#toc-overlay'); const sb = $('#toc-sidebar');
+    if (!ov || !sb) return;
+    const open = !sb.classList.contains('active');
+    ov.classList.toggle('active', open);
+    sb.classList.toggle('active', open);
+    if (open) renderTOC();
+  }
+  function renderTOC() {
+    const list = $('#toc-list');
+    if (!list) return;
+    list.innerHTML = '';
+    slides.forEach((s, i) => {
+      const li = document.createElement('li');
+      const id = s.dataset.id || '';
+      const title = s.querySelector('.header-title, h1, h2')?.textContent?.trim() || `슬라이드 ${i + 1}`;
+      li.textContent = `${id} — ${title}`;
+      if (i === currentIndex) li.classList.add('active');
+      li.addEventListener('click', () => { showSlide(i); toggleTOC(); });
+      list.appendChild(li);
+    });
+  }
+
+  // 9. 도움말
+  function toggleHelp() {
+    const h = $('#helpOverlay');
+    if (h) h.classList.toggle('active');
+  }
+  function closeOverlays() {
+    $('#toc-overlay')?.classList.remove('active');
+    $('#toc-sidebar')?.classList.remove('active');
+    $('#helpOverlay')?.classList.remove('active');
+    $$('.sim-modal-backdrop.active').forEach(m => m.classList.remove('active'));
+  }
+
+  // 10. 터치 스와이프
+  let touchStartX = 0;
+  function onTouchStart(e) { touchStartX = e.touches[0].clientX; }
+  function onTouchEnd(e) {
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(dx) > 50) { dx < 0 ? next() : prev(); }
+  }
+
+  // 11. 인터랙티브 액션 핸들러
+  function handleAction(action) {
+    if (!action) return;
+    const [type, ...rest] = action.split(':');
+    const arg = rest.join(':');
+    switch (type) {
+      case 'goto': {
+        const idx = slides.findIndex(s => s.dataset.id === arg);
+        if (idx >= 0) showSlide(idx);
+        break;
+      }
+      case 'modal': {
+        const m = document.getElementById(arg);
+        if (m) m.classList.add('active');
+        break;
+      }
+      case 'toast': {
+        const [variant, ...msg] = arg.split(':');
+        showToast(variant, msg.join(':'));
+        break;
+      }
+      case 'state': {
+        const [k, v] = arg.split('=');
+        notifyParent('state', { key: k, value: v });
+        break;
+      }
+      case 'close-modal': {
+        $$('.sim-modal-backdrop.active').forEach(m => m.classList.remove('active'));
+        break;
+      }
+    }
+  }
+
+  function showToast(variant, message) {
+    let toast = $('#sim-toast');
+    if (!toast) {
+      toast = document.createElement('div');
+      toast.id = 'sim-toast';
+      toast.className = 'sim-toast';
+      document.body.appendChild(toast);
+    }
+    toast.textContent = message;
+    toast.className = `sim-toast active ${variant || 'info'}`;
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => toast.classList.remove('active'), 2400);
+  }
+
+  // postMessage to parent shell
+  function notifyParent(type, payload) {
+    if (window.parent === window) return;
+    try { window.parent.postMessage({ type, payload }, '*'); } catch (e) { /* ignore */ }
+  }
+
+  // 12. 부모 셸로부터 명령 수신
+  function onMessageFromParent(e) {
+    const d = e.data || {};
+    if (d.type === 'navigate' && typeof d.delta === 'number') {
+      d.delta > 0 ? next() : prev();
+    }
+    if (d.type === 'role') applyRoleFilter(d.value);
+    if (d.type === 'goto') {
+      const idx = slides.findIndex(s => s.dataset.id === d.value);
+      if (idx >= 0) showSlide(idx);
+    }
+  }
+
+  // ---- 초기화 ----
+  function init() {
+    slides = $$('.slide');
+    fitSlides();
+    applyRoleFilter('ALL');
+    if (location.hash) readHash();
+    else showSlide(0, true);
+
+    window.addEventListener('resize', fitSlides);
+    window.addEventListener('keydown', onKeydown);
+    window.addEventListener('hashchange', readHash);
+    window.addEventListener('message', onMessageFromParent);
+
+    document.addEventListener('touchstart', onTouchStart, { passive: true });
+    document.addEventListener('touchend', onTouchEnd, { passive: true });
+
+    document.addEventListener('click', e => {
+      const el = e.target.closest('[data-action]');
+      if (el) {
+        e.preventDefault();
+        handleAction(el.dataset.action);
+      }
+    });
+
+    // 도움말 외부 클릭 닫기
+    $('#helpOverlay')?.addEventListener('click', e => {
+      if (e.target.id === 'helpOverlay') closeOverlays();
+    });
+    $('#toc-overlay')?.addEventListener('click', closeOverlays);
+    $$('.sim-modal-backdrop').forEach(m => {
+      m.addEventListener('click', e => { if (e.target === m) m.classList.remove('active'); });
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+
+  // 외부 노출 (디버깅)
+  window.SBEngine = { showSlide, applyRoleFilter, next, prev, handleAction };
+})();

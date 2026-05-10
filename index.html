@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Synapse Storyboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/shell.css">
+</head>
+<body>
+<div class="shell">
+  <header class="shell-header">
+    <div class="shell-logo">Synapse</div>
+    <div class="shell-title">Storyboard v1.0</div>
+    <select id="board-select" class="shell-board-select" aria-label="스토리보드 선택"></select>
+    <button id="shell-help-btn" class="shell-help-btn" aria-label="도움말">?</button>
+  </header>
+  <div class="shell-subbar">
+    <div class="shell-role-filter"></div>
+    <div class="shell-counter">화면 <span id="counterCurrent">1</span> / <span id="counterTotal">-</span></div>
+    <button id="nav-prev" class="shell-nav-btn" aria-label="이전">◀</button>
+    <button id="nav-next" class="shell-nav-btn" aria-label="다음">▶</button>
+  </div>
+  <main class="shell-stage">
+    <iframe id="stage-iframe" title="스토리보드 캔버스" src="boards/all-web.html"></iframe>
+  </main>
+</div>
+
+<div id="helpOverlay" class="help-overlay">
+  <div class="help-card">
+    <h2>키보드 단축키</h2>
+    <p><kbd>←</kbd> <kbd>→</kbd> 이전/다음 슬라이드</p>
+    <p><kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> 다음/이전 화면 세트</p>
+    <p><kbd>T</kbd> 목차 사이드바</p>
+    <p><kbd>F</kbd> 풀스크린</p>
+    <p><kbd>?</kbd> 이 도움말</p>
+    <p><kbd>Esc</kbd> 모달/도움말 닫기</p>
+  </div>
+</div>
+
+<script src="assets/shell.js"></script>
+</body>
+</html>

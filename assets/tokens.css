@@ -1,0 +1,52 @@
+:root {
+  /* ---- 셸 토큰 (GitHub Dark) ---- */
+  --shell-bg: #0d1117;
+  --shell-surface: #161b22;
+  --shell-border: #21262d;
+  --shell-border-strong: #30363d;
+  --shell-text: #c9d1d9;
+  --shell-text-dim: #8b949e;
+  --shell-text-bright: #f0f6fc;
+  --shell-link: #58a6ff;
+  --shell-accent: #D97706;
+  --shell-accent-soft: #FEF3C7;
+  --shell-font-sans: "Inter", "Noto Sans KR", system-ui, sans-serif;
+  --shell-font-mono: "Geist Mono", "Fira Code", "Consolas", monospace;
+
+  /* ---- 목업 토큰 (Warm Intellectual) ---- */
+  --mock-bg: #FAFAF9;
+  --mock-surface: #FFFFFF;
+  --mock-surface-muted: #F5F5F4;
+  --mock-border: #E7E5E4;
+  --mock-border-strong: #D6D3D1;
+  --mock-text: #1C1917;
+  --mock-text-muted: #57534E;
+  --mock-text-faint: #A8A29E;
+  --mock-primary: #D97706;
+  --mock-primary-hover: #B45309;
+  --mock-primary-light: #FEF3C7;
+  --mock-secondary: #0D9488;
+  --mock-success: #16A34A;
+  --mock-warning: #F59E0B;
+  --mock-error: #DC2626;
+  --mock-info: #0EA5E9;
+  --mock-font-display: "Fraunces", Georgia, serif;
+  --mock-font-body: "Plus Jakarta Sans", system-ui, sans-serif;
+  --mock-font-mono: "Geist Mono", monospace;
+  --mock-radius-sm: 4px;
+  --mock-radius-md: 8px;
+  --mock-radius-lg: 12px;
+
+  /* ---- 역할 토큰 ---- */
+  --role-color: #8b949e;
+  --role-bg: #21262d;
+  --role-text: #c9d1d9;
+
+  /* ---- 슬라이드 캔버스 ---- */
+  --slide-width: 960px;
+  --slide-height: 540px;
+}
+
+[data-role="ROLE_GUEST"]  { --role-color:#A8A29E; --role-bg:#1C1917; --role-text:#E7E5E4; }
+[data-role="ROLE_USER"]   { --role-color:#D97706; --role-bg:#451A03; --role-text:#FEF3C7; }
+[data-role="ROLE_ADMIN"]  { --role-color:#0D9488; --role-bg:#042F2E; --role-text:#A7F3D0; }

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Synapse 전체 (Web) — Storyboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/storyboard-base.css">
+</head>
+<body>
+<div class="presentation">
+  <div class="slides">
+
+    <section class="slide title-slide active" data-role="ALL" data-id="00" data-set="intro">
+      <h1>Synapse Storyboard</h1>
+      <p class="subtitle">전체 (Web) — v1.0</p>
+      <div>
+        <span class="tag tag-amber">Spring Boot 4</span>
+        <span class="tag tag-blue">Flutter Web</span>
+        <span class="tag tag-green">FastAPI</span>
+      </div>
+      <div class="meta-info">2026-05-10 · 통합 학습-지식 그래프 SaaS</div>
+    </section>
+
+    <section class="slide sb-slide" data-role="ROLE_USER" data-id="DASH-01" data-set="dash">
+      <header class="slide-header">
+        <span class="header-title">Synapse | ROLE_USER</span>
+        <span class="header-screen-id">SCR-W-DASH-001 · 메인 대시보드</span>
+      </header>
+      <div class="slide-badges">
+        <span class="badge badge-method"><span class="method-label method-get">GET</span> /reviews/queue</span>
+        <span class="badge badge-template">dash/index</span>
+        <span class="badge badge-access">🔐 ROLE_USER</span>
+      </div>
+      <div class="slide-main">
+        <div class="slide-mockup">
+          <div class="mock-browser">
+            <div class="mock-browser-bar">
+              <div class="mock-browser-dots"><span></span><span></span><span></span></div>
+              <div class="mock-browser-url">/dashboard</div>
+            </div>
+            <div class="mock-browser-body">
+              <div class="mock-navbar">
+                <div class="mock-navbar-brand">Synapse</div>
+                <a href="#">대시보드</a><a href="#">노트</a><a href="#">카드</a><a href="#">그래프</a>
+              </div>
+              <div class="mock-card" style="margin-bottom:6px;">
+                <h3 class="mock-card-title">📚 오늘의 복습</h3>
+                <p class="mock-card-text">복습 카드 25장 (대기 15 · 학습 5 · 새 5)</p>
+                <button class="mock-btn mock-btn-primary" style="margin-top:4px;">▶ 복습 시작하기</button>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+                <div class="mock-card">
+                  <h3 class="mock-card-title">학습 통계</h3>
+                  <p class="mock-card-text">이번 주 150장 · 정확도 85%</p>
+                </div>
+                <div class="mock-card">
+                  <h3 class="mock-card-title"><span class="mock-streak">🔥 7일</span></h3>
+                  <p class="mock-card-text">연속 학습 중</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <aside class="slide-panel">
+          <details class="panel-section" name="panel-dash01" open>
+            <summary class="panel-section-header">🎯 액션 정의</summary>
+            <div class="panel-section-body">
+              <table class="action-table">
+                <thead><tr><th>액션</th><th>API</th><th>결과</th></tr></thead>
+                <tbody>
+                  <tr><td>복습 시작</td><td><span class="method-label method-get">GET</span> <code>/reviews/queue</code></td><td>복습 화면 이동</td></tr>
+                  <tr><td>새 노트</td><td><span class="method-label method-post">POST</span> <code>/notes</code></td><td>에디터 진입</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-dash01">
+            <summary class="panel-section-header">🚨 오류 처리</summary>
+            <div class="panel-section-body">
+              <table class="error-table">
+                <thead><tr><th>코드</th><th>상황</th><th>처리</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="status-badge status-4xx">401</span></td><td>토큰 만료</td><td>로그인 화면</td></tr>
+                  <tr><td><span class="status-badge status-5xx">503</span></td><td>API 다운</td><td>재시도 안내</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-dash01">
+            <summary class="panel-section-header">📦 View Model</summary>
+            <div class="panel-section-body">
+              <ul class="vm-tree">
+                <li class="vm-node"><span class="vm-key">dueCount</span><span class="vm-type">: int</span></li>
+                <li class="vm-node"><span class="vm-key">accuracy</span><span class="vm-type">: float</span></li>
+                <li class="vm-node"><span class="vm-key">streakDays</span><span class="vm-type">: int</span></li>
+              </ul>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-dash01">
+            <summary class="panel-section-header">🔐 유효성 / 권한</summary>
+            <div class="panel-section-body">
+              <div class="perm-row"><span class="perm-badge">JWT</span> 인증 필수</div>
+              <div class="perm-row"><span class="perm-badge">ROLE_USER</span> 이상</div>
+            </div>
+          </details>
+        </aside>
+      </div>
+    </section>
+
+  </div>
+
+  <div id="toc-overlay" class="toc-overlay"></div>
+  <nav id="toc-sidebar" class="toc-sidebar">
+    <div class="toc-title">목차</div>
+    <ul id="toc-list"></ul>
+  </nav>
+</div>
+
+<script src="../assets/storyboard-engine.js"></script>
+</body>
+</html>
