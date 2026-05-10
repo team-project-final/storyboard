@@ -101,7 +101,10 @@
         sessionStorage.setItem(`sb_${d.payload.key}`, d.payload.value);
       }
       if (d.type === 'roleChange') {
-        // role from iframe ignored — shell is source of truth
+        // 보드(목차)에서 변경된 역할을 셸 UI에 반영 (postMessage 재전송 안 함, 무한 루프 방지)
+        state.role = d.payload;
+        $$('.shell-role-btn').forEach(b => b.classList.toggle('active', b.dataset.role === d.payload));
+        writeHash(state);
       }
     });
 

@@ -541,6 +541,30 @@ body { font-family: var(--shell-font-sans); color: var(--shell-text); }
 }
 .toc-sidebar li:hover { background: var(--shell-bg); color: var(--shell-text-bright); }
 .toc-sidebar li.active { background: var(--shell-bg); color: var(--shell-accent); }
+.toc-roles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--shell-border);
+}
+.toc-role-btn {
+  background: transparent;
+  color: var(--shell-text-dim);
+  border: 1px solid var(--shell-border);
+  border-radius: 4px;
+  padding: 2px 8px;
+  font-size: 11px;
+  cursor: pointer;
+  font-family: inherit;
+}
+.toc-role-btn:hover { color: var(--shell-text-bright); border-color: var(--shell-accent); }
+.toc-role-btn.active {
+  color: var(--shell-text-bright);
+  background: var(--shell-border);
+  border-color: var(--shell-accent);
+}
 
 /* ---- 시퀀스 다이어그램 ---- */
 .seq-diagram {

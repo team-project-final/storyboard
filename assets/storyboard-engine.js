@@ -20,6 +20,12 @@
   }
 
   // 2. 역할 필터
+  const TOC_ROLES = [
+    { value: 'ALL', label: '전체' },
+    { value: 'ROLE_USER', label: 'USER' },
+    { value: 'ROLE_ADMIN', label: 'ADMIN' },
+    { value: 'ROLE_GUEST', label: 'GUEST' }
+  ];
   function applyRoleFilter(role) {
     currentRole = role;
     slides = $$('.slide').filter(s => {
@@ -30,6 +36,9 @@
     showSlide(currentIndex, true);
     updateCounter();
     notifyParent('roleChange', role);
+    // TOC가 열려있으면 역할 버튼 active 상태 + 슬라이드 목록 다시 렌더링
+    const sb = $('#toc-sidebar');
+    if (sb && sb.classList.contains('active')) renderTOC();
   }
 
   // 3. 슬라이드 전환
@@ -124,8 +133,30 @@
     if (open) renderTOC();
   }
   function renderTOC() {
+    const sidebar = $('#toc-sidebar');
     const list = $('#toc-list');
-    if (!list) return;
+    if (!sidebar || !list) return;
+
+    // 역할 필터 버튼 그룹 (한 번만 생성, list 앞에 삽입)
+    let roleBar = sidebar.querySelector('.toc-roles');
+    if (!roleBar) {
+      roleBar = document.createElement('div');
+      roleBar.className = 'toc-roles';
+      TOC_ROLES.forEach(r => {
+        const btn = document.createElement('button');
+        btn.className = 'toc-role-btn';
+        btn.dataset.role = r.value;
+        btn.textContent = r.label;
+        btn.addEventListener('click', () => applyRoleFilter(r.value));
+        roleBar.appendChild(btn);
+      });
+      list.parentNode.insertBefore(roleBar, list);
+    }
+    roleBar.querySelectorAll('.toc-role-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.role === currentRole);
+    });
+
+    // 슬라이드 목록 (필터된 slides 사용)
     list.innerHTML = '';
     slides.forEach((s, i) => {
       const li = document.createElement('li');
