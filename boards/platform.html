@@ -13,36 +13,452 @@
 <body>
 <div class="presentation">
   <div class="slides">
-  <section class="slide title-slide active" data-role="ALL" data-id="00" data-set="intro">
-  <h1>@platform-owner</h1>
-  <p class="subtitle">synapse-platform-svc — auth + billing + notification + audit</p>
-  <div>
-    <span class="tag tag-amber">OAuth 2.0 + MFA</span>
-    <span class="tag tag-blue">Stripe + Webhook</span>
-    <span class="tag tag-green">FCM + AWS SES</span>
+
+    <!-- 1. Title -->
+    <section class="slide title-slide active" data-role="ALL" data-id="00" data-set="intro">
+      <h1>@platform-owner</h1>
+      <p class="subtitle">synapse-platform-svc — auth + billing + notification + audit</p>
+      <div>
+        <span class="tag tag-amber">OAuth 2.0 + MFA</span>
+        <span class="tag tag-blue">Stripe + Webhook</span>
+        <span class="tag tag-green">FCM + AWS SES</span>
+      </div>
+      <div class="meta-info">담당 화면 18개 + 시퀀스 3건</div>
+    </section>
+
+    <!-- 2. Inventory -->
+    <section class="slide info-slide" data-role="ALL" data-id="00-INV" data-set="intro">
+      <h2>담당 화면 인벤토리 (18개)</h2>
+      <table class="info-table">
+        <thead><tr><th>영역</th><th>화면 ID</th><th>설명</th></tr></thead>
+        <tbody>
+          <tr><td>AUTH</td><td>SCR-W-AUTH-001~005</td><td>로그인/회원가입/MFA/비밀번호재설정/OAuth동의</td></tr>
+          <tr><td>BILLING</td><td>SCR-W-BILLING-001~003</td><td>플랜 비교/사용량 현황/결제 이력</td></tr>
+          <tr><td>NOTI</td><td>SCR-W-NOTI-001/002</td><td>알림 센터/알림 설정</td></tr>
+          <tr><td>SETTINGS</td><td>SCR-W-SETTINGS-002/003/004</td><td>보안/알림 설정/데이터 관리</td></tr>
+          <tr><td>ADMIN</td><td>SCR-A-ADMIN-001~005</td><td>관리자 대시보드/테넌트/사용자/감사로그/시스템설정</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 3. AUTH-001 로그인 -->
+    <section class="slide sb-slide" data-role="ROLE_GUEST" data-id="auth-01" data-set="auth">
+      <header class="slide-header">
+        <span class="header-title">Synapse | ROLE_GUEST</span>
+        <span class="header-screen-id">SCR-W-AUTH-001 · 로그인</span>
+      </header>
+      <div class="slide-badges">
+        <span class="badge badge-method"><span class="method-label method-post">POST</span> /auth/login</span>
+        <span class="badge badge-template">auth/login</span>
+        <span class="badge badge-access">🌐 Public</span>
+      </div>
+      <div class="slide-main">
+        <div class="slide-mockup">
+          <div class="mock-browser">
+            <div class="mock-browser-bar"><div class="mock-browser-dots"><span></span><span></span><span></span></div><div class="mock-browser-url">/login</div></div>
+            <div class="mock-browser-body" style="display:flex;justify-content:center;align-items:center;min-height:340px;">
+              <div class="mock-card" style="width:240px;">
+                <h3 class="mock-card-title" style="text-align:center;">Synapse 로그인</h3>
+                <div class="mock-form-group"><label class="mock-form-label">이메일</label><input class="mock-form-input" type="email" placeholder="you@example.com"></div>
+                <div class="mock-form-group"><label class="mock-form-label">비밀번호</label><input class="mock-form-input" type="password" placeholder="••••••••"></div>
+                <button class="mock-btn mock-btn-primary" style="width:100%;margin-top:6px;">로그인</button>
+                <div style="text-align:center;color:var(--mock-text-faint);font-size:8px;margin:6px 0;">또는</div>
+                <button class="mock-btn mock-btn-outline" style="width:100%;margin-bottom:4px;">GitHub로 계속</button>
+                <button class="mock-btn mock-btn-outline" style="width:100%;">Google로 계속</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <aside class="slide-panel">
+          <details class="panel-section" name="panel-p-auth01" open>
+            <summary class="panel-section-header">🎯 액션 정의</summary>
+            <div class="panel-section-body">
+              <table class="action-table">
+                <thead><tr><th>액션</th><th>API</th><th>결과</th></tr></thead>
+                <tbody>
+                  <tr><td>이메일 로그인</td><td><span class="method-label method-post">POST</span> <code>/auth/login</code></td><td>JWT 발급 → 대시보드</td></tr>
+                  <tr><td>OAuth (GitHub)</td><td><span class="method-label method-post">POST</span> <code>/auth/oauth/github</code></td><td>리다이렉트 URL 반환</td></tr>
+                  <tr><td>OAuth (Google)</td><td><span class="method-label method-post">POST</span> <code>/auth/oauth/google</code></td><td>리다이렉트 URL 반환</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-p-auth01">
+            <summary class="panel-section-header">🚨 오류 처리</summary>
+            <div class="panel-section-body">
+              <table class="error-table">
+                <thead><tr><th>코드</th><th>상황</th><th>처리</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="status-badge status-4xx">400</span></td><td>이메일 형식 오류</td><td>인라인 에러 표시</td></tr>
+                  <tr><td><span class="status-badge status-4xx">401</span></td><td>비밀번호 불일치</td><td>"로그인 정보가 일치하지 않습니다"</td></tr>
+                  <tr><td><span class="status-badge status-4xx">429</span></td><td>5회/분 초과</td><td>Rate Limit 안내</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-p-auth01">
+            <summary class="panel-section-header">📦 View Model</summary>
+            <div class="panel-section-body">
+              <ul class="vm-tree">
+                <li class="vm-node"><span class="vm-key">email</span><span class="vm-type">: string</span></li>
+                <li class="vm-node"><span class="vm-key">password</span><span class="vm-type">: string</span></li>
+                <li class="vm-node"><span class="vm-key">remember</span><span class="vm-type">: boolean</span></li>
+              </ul>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-p-auth01">
+            <summary class="panel-section-header">🔐 유효성 / 권한</summary>
+            <div class="panel-section-body">
+              <table class="valid-table">
+                <thead><tr><th>필드</th><th>규칙</th><th>오류 메시지</th></tr></thead>
+                <tbody>
+                  <tr><td>email</td><td><span class="rule-tag">required</span><span class="rule-tag">email</span></td><td>유효한 이메일을 입력하세요</td></tr>
+                  <tr><td>password</td><td><span class="rule-tag">required</span><span class="rule-tag">min:8</span></td><td>비밀번호는 8자 이상</td></tr>
+                </tbody>
+              </table>
+              <div class="perm-row"><span class="perm-badge">PUBLIC</span> 비로그인 접근 가능</div>
+            </div>
+          </details>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 4. AUTH-002 회원가입 -->
+    <section class="slide sb-slide" data-role="ROLE_GUEST" data-id="auth-02-F" data-set="auth">
+      <header class="slide-header">
+        <span class="header-title">Synapse | ROLE_GUEST</span>
+        <span class="header-screen-id">SCR-W-AUTH-002 · 회원가입</span>
+      </header>
+      <div class="slide-badges">
+        <span class="badge badge-method"><span class="method-label method-post">POST</span> /auth/register</span>
+        <span class="badge badge-template">auth/register</span>
+        <span class="badge badge-access">🌐 Public</span>
+      </div>
+      <div class="slide-main">
+        <div class="slide-mockup">
+          <div class="mock-browser">
+            <div class="mock-browser-bar"><div class="mock-browser-dots"><span></span><span></span><span></span></div><div class="mock-browser-url">/register</div></div>
+            <div class="mock-browser-body" style="display:flex;justify-content:center;align-items:center;min-height:340px;">
+              <div class="mock-card" style="width:240px;">
+                <h3 class="mock-card-title" style="text-align:center;">Synapse 회원가입</h3>
+                <div class="mock-form-group"><label class="mock-form-label">이름</label><input class="mock-form-input" type="text" placeholder="홍길동"></div>
+                <div class="mock-form-group"><label class="mock-form-label">이메일</label><input class="mock-form-input" type="email" placeholder="you@example.com"></div>
+                <div class="mock-form-group"><label class="mock-form-label">비밀번호</label><input class="mock-form-input" type="password" placeholder="8자 이상"></div>
+                <div class="mock-form-group"><label class="mock-form-label">비밀번호 확인</label><input class="mock-form-input" type="password" placeholder="••••••••"></div>
+                <button class="mock-btn mock-btn-primary" style="width:100%;margin-top:6px;">가입하기</button>
+                <div style="text-align:center;color:var(--mock-text-faint);font-size:8px;margin:6px 0;">또는 소셜 계정으로</div>
+                <button class="mock-btn mock-btn-outline" style="width:100%;margin-bottom:4px;">GitHub로 가입</button>
+                <button class="mock-btn mock-btn-outline" style="width:100%;">Google로 가입</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <aside class="slide-panel">
+          <details class="panel-section" name="panel-p-auth02F" open>
+            <summary class="panel-section-header">🎯 액션 정의</summary>
+            <div class="panel-section-body">
+              <table class="action-table">
+                <thead><tr><th>액션</th><th>API</th><th>결과</th></tr></thead>
+                <tbody>
+                  <tr><td>이메일 회원가입</td><td><span class="method-label method-post">POST</span> <code>/auth/register</code></td><td>이메일 인증 발송</td></tr>
+                  <tr><td>소셜 가입</td><td><span class="method-label method-post">POST</span> <code>/auth/oauth/{provider}</code></td><td>자동 계정 생성 → 대시보드</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-p-auth02F">
+            <summary class="panel-section-header">🚨 오류 처리</summary>
+            <div class="panel-section-body">
+              <table class="error-table">
+                <thead><tr><th>코드</th><th>상황</th><th>처리</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="status-badge status-4xx">400</span></td><td>필드 유효성 오류</td><td>인라인 에러 표시</td></tr>
+                  <tr><td><span class="status-badge status-4xx">409</span></td><td>이미 가입된 이메일</td><td>"이미 사용 중인 이메일입니다"</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-p-auth02F">
+            <summary class="panel-section-header">📦 View Model</summary>
+            <div class="panel-section-body">
+              <ul class="vm-tree">
+                <li class="vm-node"><span class="vm-key">name</span><span class="vm-type">: string</span></li>
+                <li class="vm-node"><span class="vm-key">email</span><span class="vm-type">: string</span></li>
+                <li class="vm-node"><span class="vm-key">password</span><span class="vm-type">: string</span></li>
+                <li class="vm-node"><span class="vm-key">passwordConfirm</span><span class="vm-type">: string</span></li>
+              </ul>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-p-auth02F">
+            <summary class="panel-section-header">🔐 유효성 / 권한</summary>
+            <div class="panel-section-body">
+              <table class="valid-table">
+                <thead><tr><th>필드</th><th>규칙</th><th>오류 메시지</th></tr></thead>
+                <tbody>
+                  <tr><td>name</td><td><span class="rule-tag">required</span><span class="rule-tag">min:2</span><span class="rule-tag">max:50</span></td><td>2~50자 이름을 입력하세요</td></tr>
+                  <tr><td>email</td><td><span class="rule-tag">required</span><span class="rule-tag">email</span></td><td>유효한 이메일을 입력하세요</td></tr>
+                  <tr><td>password</td><td><span class="rule-tag">required</span><span class="rule-tag">min:8</span></td><td>비밀번호는 8자 이상</td></tr>
+                </tbody>
+              </table>
+              <div class="perm-row"><span class="perm-badge">PUBLIC</span> 비로그인 접근 가능</div>
+            </div>
+          </details>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 5. AUTH-003 MFA 검증 -->
+    <section class="slide sb-slide" data-role="ROLE_GUEST" data-id="auth-03" data-set="auth">
+      <header class="slide-header">
+        <span class="header-title">Synapse | ROLE_GUEST</span>
+        <span class="header-screen-id">SCR-W-AUTH-003 · MFA 검증</span>
+      </header>
+      <div class="slide-badges">
+        <span class="badge badge-method"><span class="method-label method-post">POST</span> /auth/mfa/verify</span>
+        <span class="badge badge-template">auth/mfa</span>
+        <span class="badge badge-access">🌐 Public</span>
+      </div>
+      <div class="slide-main">
+        <div class="slide-mockup">
+          <div class="mock-browser">
+            <div class="mock-browser-bar"><div class="mock-browser-dots"><span></span><span></span><span></span></div><div class="mock-browser-url">/auth/mfa</div></div>
+            <div class="mock-browser-body" style="display:flex;justify-content:center;align-items:center;min-height:340px;">
+              <div class="mock-card" style="width:240px;text-align:center;">
+                <h3 class="mock-card-title">2단계 인증</h3>
+                <p class="mock-card-text" style="font-size:8px;margin-bottom:10px;">인증 앱에 표시된 6자리 코드를 입력하세요</p>
+                <div class="mock-form-group">
+                  <input class="mock-form-input" type="text" placeholder="000000" style="text-align:center;letter-spacing:6px;font-size:14px;">
+                </div>
+                <button class="mock-btn mock-btn-primary" style="width:100%;margin-top:6px;">확인</button>
+                <div style="margin-top:10px;">
+                  <a style="font-size:8px;color:var(--mock-text-faint);cursor:pointer;">복구 코드로 로그인</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <aside class="slide-panel">
+          <details class="panel-section" name="panel-p-auth03" open>
+            <summary class="panel-section-header">🎯 액션 정의</summary>
+            <div class="panel-section-body">
+              <table class="action-table">
+                <thead><tr><th>액션</th><th>API</th><th>결과</th></tr></thead>
+                <tbody>
+                  <tr><td>TOTP 코드 확인</td><td><span class="method-label method-post">POST</span> <code>/auth/mfa/verify</code></td><td>JWT 발급 → 대시보드</td></tr>
+                  <tr><td>복구 코드 사용</td><td><span class="method-label method-post">POST</span> <code>/auth/mfa/recovery</code></td><td>복구 코드 소모 → 대시보드</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-p-auth03">
+            <summary class="panel-section-header">🚨 오류 처리</summary>
+            <div class="panel-section-body">
+              <table class="error-table">
+                <thead><tr><th>코드</th><th>상황</th><th>처리</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="status-badge status-4xx">400</span></td><td>코드 형식 오류</td><td>인라인 에러 표시</td></tr>
+                  <tr><td><span class="status-badge status-4xx">401</span></td><td>코드 불일치 / 만료</td><td>"코드가 올바르지 않습니다"</td></tr>
+                  <tr><td><span class="status-badge status-4xx">429</span></td><td>5회 연속 실패</td><td>계정 잠금 안내</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-p-auth03">
+            <summary class="panel-section-header">📦 View Model</summary>
+            <div class="panel-section-body">
+              <ul class="vm-tree">
+                <li class="vm-node"><span class="vm-key">code</span><span class="vm-type">: string</span></li>
+                <li class="vm-node"><span class="vm-key">sessionToken</span><span class="vm-type">: string</span></li>
+              </ul>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-p-auth03">
+            <summary class="panel-section-header">🔐 유효성 / 권한</summary>
+            <div class="panel-section-body">
+              <table class="valid-table">
+                <thead><tr><th>필드</th><th>규칙</th><th>오류 메시지</th></tr></thead>
+                <tbody>
+                  <tr><td>code</td><td><span class="rule-tag">required</span><span class="rule-tag">min:6</span><span class="rule-tag">max:6</span></td><td>6자리 숫자를 입력하세요</td></tr>
+                </tbody>
+              </table>
+              <div class="perm-row"><span class="perm-badge">PUBLIC</span> 이메일 로그인 이후 MFA 단계</div>
+            </div>
+          </details>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 6. AUTH-004 비밀번호 재설정 -->
+    <section class="slide sb-slide" data-role="ROLE_GUEST" data-id="auth-04-F" data-set="auth">
+      <header class="slide-header">
+        <span class="header-title">Synapse | ROLE_GUEST</span>
+        <span class="header-screen-id">SCR-W-AUTH-004 · 비밀번호 재설정</span>
+      </header>
+      <div class="slide-badges">
+        <span class="badge badge-method"><span class="method-label method-post">POST</span> /auth/password/reset-request</span>
+        <span class="badge badge-template">auth/reset-password</span>
+        <span class="badge badge-access">🌐 Public</span>
+      </div>
+      <div class="slide-main">
+        <div class="slide-mockup">
+          <div class="mock-browser">
+            <div class="mock-browser-bar"><div class="mock-browser-dots"><span></span><span></span><span></span></div><div class="mock-browser-url">/auth/reset-password</div></div>
+            <div class="mock-browser-body" style="display:flex;justify-content:center;align-items:center;min-height:340px;">
+              <div class="mock-card" style="width:240px;text-align:center;">
+                <h3 class="mock-card-title">비밀번호 재설정</h3>
+                <p class="mock-card-text" style="font-size:8px;margin-bottom:10px;">가입 시 사용한 이메일을 입력하면<br>재설정 링크를 보내드립니다</p>
+                <div class="mock-form-group"><label class="mock-form-label">이메일</label><input class="mock-form-input" type="email" placeholder="you@example.com"></div>
+                <button class="mock-btn mock-btn-primary" style="width:100%;margin-top:6px;">재설정 링크 발송</button>
+                <div style="margin-top:10px;font-size:8px;color:var(--mock-text-faint);">✅ 이메일을 확인하세요</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <aside class="slide-panel">
+          <details class="panel-section" name="panel-p-auth04F" open>
+            <summary class="panel-section-header">🎯 액션 정의</summary>
+            <div class="panel-section-body">
+              <table class="action-table">
+                <thead><tr><th>액션</th><th>API</th><th>결과</th></tr></thead>
+                <tbody>
+                  <tr><td>재설정 링크 발송</td><td><span class="method-label method-post">POST</span> <code>/auth/password/reset-request</code></td><td>이메일 발송 완료 안내</td></tr>
+                  <tr><td>비밀번호 변경</td><td><span class="method-label method-post">POST</span> <code>/auth/password/reset</code></td><td>변경 → 로그인 화면</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-p-auth04F">
+            <summary class="panel-section-header">🚨 오류 처리</summary>
+            <div class="panel-section-body">
+              <table class="error-table">
+                <thead><tr><th>코드</th><th>상황</th><th>처리</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="status-badge status-4xx">400</span></td><td>이메일 형식 오류</td><td>인라인 에러 표시</td></tr>
+                  <tr><td><span class="status-badge status-4xx">429</span></td><td>3회/시 초과</td><td>Rate Limit 안내</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-p-auth04F">
+            <summary class="panel-section-header">📦 View Model</summary>
+            <div class="panel-section-body">
+              <ul class="vm-tree">
+                <li class="vm-node"><span class="vm-key">email</span><span class="vm-type">: string</span></li>
+                <li class="vm-node"><span class="vm-key">token</span><span class="vm-type">: string (링크 단계)</span></li>
+                <li class="vm-node"><span class="vm-key">newPassword</span><span class="vm-type">: string (변경 단계)</span></li>
+              </ul>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-p-auth04F">
+            <summary class="panel-section-header">🔐 유효성 / 권한</summary>
+            <div class="panel-section-body">
+              <table class="valid-table">
+                <thead><tr><th>필드</th><th>규칙</th><th>오류 메시지</th></tr></thead>
+                <tbody>
+                  <tr><td>email</td><td><span class="rule-tag">required</span><span class="rule-tag">email</span></td><td>유효한 이메일을 입력하세요</td></tr>
+                </tbody>
+              </table>
+              <div class="perm-row"><span class="perm-badge">PUBLIC</span> 비로그인 접근 가능</div>
+            </div>
+          </details>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 7. AUTH-005 OAuth 동의 -->
+    <section class="slide sb-slide" data-role="ROLE_GUEST" data-id="auth-05" data-set="auth">
+      <header class="slide-header">
+        <span class="header-title">Synapse | ROLE_GUEST</span>
+        <span class="header-screen-id">SCR-W-AUTH-005 · OAuth 동의</span>
+      </header>
+      <div class="slide-badges">
+        <span class="badge badge-method"><span class="method-label method-post">POST</span> /auth/oauth/consent</span>
+        <span class="badge badge-template">auth/oauth-consent</span>
+        <span class="badge badge-access">🌐 Public</span>
+      </div>
+      <div class="slide-main">
+        <div class="slide-mockup">
+          <div class="mock-browser">
+            <div class="mock-browser-bar"><div class="mock-browser-dots"><span></span><span></span><span></span></div><div class="mock-browser-url">/auth/oauth/consent</div></div>
+            <div class="mock-browser-body" style="display:flex;justify-content:center;align-items:center;min-height:340px;">
+              <div class="mock-card" style="width:260px;">
+                <h3 class="mock-card-title" style="text-align:center;">Synapse가 다음 권한을 요청합니다</h3>
+                <p class="mock-card-text" style="font-size:8px;text-align:center;margin-bottom:8px;">앱: <strong>Synapse Learning</strong></p>
+                <div style="background:var(--mock-bg);border:1px solid var(--mock-border);border-radius:4px;padding:8px;margin-bottom:10px;">
+                  <div style="font-size:8px;margin-bottom:4px;">✅ 프로필 정보 읽기 (이름, 이메일)</div>
+                  <div style="font-size:8px;margin-bottom:4px;">✅ 노트 읽기 및 쓰기</div>
+                  <div style="font-size:8px;">✅ 오프라인 액세스 (Refresh Token)</div>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+                  <button class="mock-btn mock-btn-outline">거부 (Deny)</button>
+                  <button class="mock-btn mock-btn-primary">허용 (Allow)</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <aside class="slide-panel">
+          <details class="panel-section" name="panel-p-auth05" open>
+            <summary class="panel-section-header">🎯 액션 정의</summary>
+            <div class="panel-section-body">
+              <table class="action-table">
+                <thead><tr><th>액션</th><th>API</th><th>결과</th></tr></thead>
+                <tbody>
+                  <tr><td>권한 허용</td><td><span class="method-label method-post">POST</span> <code>/auth/oauth/consent</code></td><td>Authorization Code 발급 → 리다이렉트</td></tr>
+                  <tr><td>권한 거부</td><td><span class="method-label method-post">POST</span> <code>/auth/oauth/consent</code> (deny)</td><td>오류 파라미터와 함께 리다이렉트</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-p-auth05">
+            <summary class="panel-section-header">🚨 오류 처리</summary>
+            <div class="panel-section-body">
+              <table class="error-table">
+                <thead><tr><th>코드</th><th>상황</th><th>처리</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="status-badge status-4xx">400</span></td><td>잘못된 client_id / redirect_uri</td><td>오류 페이지 표시</td></tr>
+                  <tr><td><span class="status-badge status-4xx">401</span></td><td>미로그인 상태</td><td>로그인 화면으로 이동</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-p-auth05">
+            <summary class="panel-section-header">📦 View Model</summary>
+            <div class="panel-section-body">
+              <ul class="vm-tree">
+                <li class="vm-node"><span class="vm-key">clientId</span><span class="vm-type">: string</span></li>
+                <li class="vm-node"><span class="vm-key">scopes</span><span class="vm-type">: array&lt;string&gt;</span></li>
+                <li class="vm-node"><span class="vm-key">redirectUri</span><span class="vm-type">: string</span></li>
+                <li class="vm-node"><span class="vm-key">state</span><span class="vm-type">: string</span></li>
+              </ul>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-p-auth05">
+            <summary class="panel-section-header">🔐 유효성 / 권한</summary>
+            <div class="panel-section-body">
+              <table class="valid-table">
+                <thead><tr><th>필드</th><th>규칙</th><th>오류 메시지</th></tr></thead>
+                <tbody>
+                  <tr><td>clientId</td><td><span class="rule-tag">required</span></td><td>유효하지 않은 클라이언트</td></tr>
+                  <tr><td>redirectUri</td><td><span class="rule-tag">required</span></td><td>허가되지 않은 redirect URI</td></tr>
+                </tbody>
+              </table>
+              <div class="perm-row"><span class="perm-badge">PUBLIC</span> 로그인된 사용자 또는 로그인 리다이렉트</div>
+            </div>
+          </details>
+        </aside>
+      </div>
+    </section>
+
   </div>
-  <div class="meta-info">담당 화면 18개 + 시퀀스 3건</div>
-</section>
-<section class="slide info-slide" data-role="ALL" data-id="00-INV" data-set="intro">
-  <h2>담당 화면 인벤토리 (18개)</h2>
-  <table class="info-table">
-    <thead><tr><th>영역</th><th>화면 ID</th><th>설명</th></tr></thead>
-    <tbody>
-      <tr><td>AUTH</td><td>SCR-W-AUTH-001~005</td><td>로그인/회원가입/MFA/비밀번호재설정/OAuth동의</td></tr>
-      <tr><td>BILLING</td><td>SCR-W-BILLING-001~003</td><td>플랜 비교/사용량 현황/결제 이력</td></tr>
-      <tr><td>NOTI</td><td>SCR-W-NOTI-001/002</td><td>알림 센터/알림 설정</td></tr>
-      <tr><td>SETTINGS</td><td>SCR-W-SETTINGS-002/003/004</td><td>보안/알림 설정/데이터 관리</td></tr>
-      <tr><td>ADMIN</td><td>SCR-A-ADMIN-001~005</td><td>관리자 대시보드/테넌트/사용자/감사로그/시스템설정</td></tr>
-    </tbody>
-  </table>
-</section>
-  </div>
+
   <div id="toc-overlay" class="toc-overlay"></div>
   <nav id="toc-sidebar" class="toc-sidebar">
     <div class="toc-title">목차</div>
     <ul id="toc-list"></ul>
   </nav>
 </div>
+
 <script src="../assets/storyboard-engine.js"></script>
 </body>
 </html>

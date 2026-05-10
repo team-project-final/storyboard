@@ -13,42 +13,1003 @@
 <body>
 <div class="presentation">
   <div class="slides">
-  <section class="slide title-slide active" data-role="ALL" data-id="00" data-set="intro">
-  <h1>Synapse Storyboard</h1>
-  <p class="subtitle">전체 (Mobile) — v1.0</p>
-  <div>
-    <span class="tag tag-amber">Flutter iOS/Android</span>
-    <span class="tag tag-blue">Mobile-first</span>
+
+    <!-- 1. Title -->
+    <section class="slide title-slide active" data-role="ALL" data-id="00" data-set="intro">
+      <h1>Synapse Storyboard</h1>
+      <p class="subtitle">전체 (Mobile) — v1.0</p>
+      <div>
+        <span class="tag tag-amber">Flutter iOS/Android</span>
+        <span class="tag tag-blue">Mobile-first</span>
+      </div>
+      <div class="meta-info">화면 정의서의 Mobile 지원 화면 ~33개</div>
+    </section>
+
+    <!-- 2. Inventory -->
+    <section class="slide info-slide" data-role="ALL" data-id="00-INV" data-set="intro">
+      <h2>모바일 화면 인벤토리</h2>
+      <table class="info-table">
+        <thead><tr><th>영역</th><th>화면 수</th><th>화면 ID 범위</th></tr></thead>
+        <tbody>
+          <tr><td>AUTH</td><td>5</td><td>SCR-W-AUTH-001~005 (모두 W/M)</td></tr>
+          <tr><td>DASH</td><td>2</td><td>SCR-W-DASH-001, 003</td></tr>
+          <tr><td>NOTE</td><td>4</td><td>NOTE-001/003/005 + SCR-M-NOTE-002</td></tr>
+          <tr><td>CARD</td><td>5</td><td>CARD-001/003/004/005/006</td></tr>
+          <tr><td>GRAPH</td><td>1</td><td>GRAPH-002 (노트 이웃)</td></tr>
+          <tr><td>SEARCH</td><td>2</td><td>SEARCH-001/002</td></tr>
+          <tr><td>BILLING</td><td>1</td><td>BILLING-002</td></tr>
+          <tr><td>SETTINGS</td><td>2</td><td>SETTINGS-001/003</td></tr>
+          <tr><td>COMM</td><td>7</td><td>COMM-001~007</td></tr>
+          <tr><td>GAME</td><td>4</td><td>GAME-001~004</td></tr>
+          <tr><td>NOTI</td><td>2</td><td>NOTI-001/002</td></tr>
+          <tr><td>ADMIN</td><td>0</td><td>(Admin은 Web 전용)</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 3. AUTH-001 로그인 (Mobile) -->
+    <section class="slide sb-slide" data-role="ROLE_GUEST" data-id="auth-01" data-set="auth">
+      <header class="slide-header">
+        <span class="header-title">Synapse | ROLE_GUEST</span>
+        <span class="header-screen-id">SCR-W-AUTH-001 · 로그인 (Mobile)</span>
+      </header>
+      <div class="slide-badges">
+        <span class="badge badge-method"><span class="method-label method-post">POST</span> /auth/login</span>
+        <span class="badge badge-template">auth/login</span>
+        <span class="badge badge-access">🌐 Public</span>
+      </div>
+      <div class="slide-main">
+        <div class="slide-mockup">
+          <div style="display:flex;justify-content:center;align-items:center;min-height:380px;">
+            <div class="mock-mobile-frame">
+              <div class="mock-mobile-screen">
+                <div style="padding:20px 16px 0;text-align:center;">
+                  <div style="font-size:14px;font-weight:700;color:var(--mock-accent-amber);margin-bottom:4px;">Synapse</div>
+                  <div style="font-size:9px;color:var(--mock-text-muted);margin-bottom:16px;">로그인</div>
+                </div>
+                <div style="padding:0 16px;">
+                  <div class="mock-form-group"><label class="mock-form-label">이메일</label><input class="mock-form-input" type="email" placeholder="you@example.com"></div>
+                  <div class="mock-form-group"><label class="mock-form-label">비밀번호</label><input class="mock-form-input" type="password" placeholder="••••••••"></div>
+                  <button class="mock-btn mock-btn-primary" style="width:100%;margin-top:6px;margin-bottom:8px;">로그인</button>
+                  <div style="text-align:center;font-size:7px;color:var(--mock-text-faint);margin-bottom:6px;">또는</div>
+                  <button class="mock-btn mock-btn-outline" style="width:100%;margin-bottom:4px;">GitHub로 계속</button>
+                  <button class="mock-btn mock-btn-outline" style="width:100%;">Google로 계속</button>
+                </div>
+                <!-- Bottom Nav -->
+                <div style="position:absolute;bottom:0;left:0;right:0;border-top:1px solid var(--mock-border);display:flex;background:var(--mock-surface);">
+                  <div style="flex:1;text-align:center;padding:6px;font-size:7px;color:var(--mock-text-faint);">🏠</div>
+                  <div style="flex:1;text-align:center;padding:6px;font-size:7px;color:var(--mock-text-faint);">📝</div>
+                  <div style="flex:1;text-align:center;padding:6px;font-size:7px;color:var(--mock-text-faint);">🃏</div>
+                  <div style="flex:1;text-align:center;padding:6px;font-size:7px;color:var(--mock-text-faint);">···</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <aside class="slide-panel">
+          <details class="panel-section" name="panel-m-auth01" open>
+            <summary class="panel-section-header">🎯 액션 정의</summary>
+            <div class="panel-section-body">
+              <table class="action-table">
+                <thead><tr><th>액션</th><th>API</th><th>결과</th></tr></thead>
+                <tbody>
+                  <tr><td>이메일 로그인</td><td><span class="method-label method-post">POST</span> <code>/auth/login</code></td><td>JWT 발급 → 대시보드</td></tr>
+                  <tr><td>OAuth (GitHub)</td><td><span class="method-label method-post">POST</span> <code>/auth/oauth/github</code></td><td>리다이렉트</td></tr>
+                  <tr><td>OAuth (Google)</td><td><span class="method-label method-post">POST</span> <code>/auth/oauth/google</code></td><td>리다이렉트</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-m-auth01">
+            <summary class="panel-section-header">🚨 오류 처리</summary>
+            <div class="panel-section-body">
+              <table class="error-table">
+                <thead><tr><th>코드</th><th>상황</th><th>처리</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="status-badge status-4xx">401</span></td><td>비밀번호 불일치</td><td>토스트 에러 메시지</td></tr>
+                  <tr><td><span class="status-badge status-4xx">429</span></td><td>5회/분 초과</td><td>Rate Limit 안내</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-m-auth01">
+            <summary class="panel-section-header">📦 View Model</summary>
+            <div class="panel-section-body">
+              <ul class="vm-tree">
+                <li class="vm-node"><span class="vm-key">email</span><span class="vm-type">: string</span></li>
+                <li class="vm-node"><span class="vm-key">password</span><span class="vm-type">: string</span></li>
+              </ul>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-m-auth01">
+            <summary class="panel-section-header">🔐 유효성 / 권한</summary>
+            <div class="panel-section-body">
+              <div class="perm-row"><span class="perm-badge">PUBLIC</span> 비로그인 접근 가능</div>
+            </div>
+          </details>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 4. AUTH-002 회원가입 (Mobile) -->
+    <section class="slide sb-slide" data-role="ROLE_GUEST" data-id="auth-02-F" data-set="auth">
+      <header class="slide-header">
+        <span class="header-title">Synapse | ROLE_GUEST</span>
+        <span class="header-screen-id">SCR-W-AUTH-002 · 회원가입 (Mobile)</span>
+      </header>
+      <div class="slide-badges">
+        <span class="badge badge-method"><span class="method-label method-post">POST</span> /auth/register</span>
+        <span class="badge badge-template">auth/register</span>
+        <span class="badge badge-access">🌐 Public</span>
+      </div>
+      <div class="slide-main">
+        <div class="slide-mockup">
+          <div style="display:flex;justify-content:center;align-items:center;min-height:380px;">
+            <div class="mock-mobile-frame">
+              <div class="mock-mobile-screen">
+                <div style="padding:16px 16px 0;text-align:center;">
+                  <div style="font-size:11px;font-weight:700;margin-bottom:12px;">Synapse 회원가입</div>
+                </div>
+                <div style="padding:0 16px;overflow-y:auto;">
+                  <div class="mock-form-group"><label class="mock-form-label">이름</label><input class="mock-form-input" type="text" placeholder="홍길동"></div>
+                  <div class="mock-form-group"><label class="mock-form-label">이메일</label><input class="mock-form-input" type="email" placeholder="you@example.com"></div>
+                  <div class="mock-form-group"><label class="mock-form-label">비밀번호</label><input class="mock-form-input" type="password" placeholder="8자 이상"></div>
+                  <div class="mock-form-group"><label class="mock-form-label">비밀번호 확인</label><input class="mock-form-input" type="password" placeholder="••••••••"></div>
+                  <button class="mock-btn mock-btn-primary" style="width:100%;margin-top:6px;margin-bottom:6px;">가입하기</button>
+                  <button class="mock-btn mock-btn-outline" style="width:100%;margin-bottom:4px;">GitHub로 가입</button>
+                  <button class="mock-btn mock-btn-outline" style="width:100%;">Google로 가입</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <aside class="slide-panel">
+          <details class="panel-section" name="panel-m-auth02F" open>
+            <summary class="panel-section-header">🎯 액션 정의</summary>
+            <div class="panel-section-body">
+              <table class="action-table">
+                <thead><tr><th>액션</th><th>API</th><th>결과</th></tr></thead>
+                <tbody>
+                  <tr><td>이메일 회원가입</td><td><span class="method-label method-post">POST</span> <code>/auth/register</code></td><td>이메일 인증 발송</td></tr>
+                  <tr><td>소셜 가입</td><td><span class="method-label method-post">POST</span> <code>/auth/oauth/{provider}</code></td><td>자동 계정 생성</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-m-auth02F">
+            <summary class="panel-section-header">🚨 오류 처리</summary>
+            <div class="panel-section-body">
+              <table class="error-table">
+                <thead><tr><th>코드</th><th>상황</th><th>처리</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="status-badge status-4xx">409</span></td><td>이미 가입된 이메일</td><td>토스트 오류 메시지</td></tr>
+                  <tr><td><span class="status-badge status-4xx">400</span></td><td>필드 유효성 오류</td><td>필드 아래 인라인 에러</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-m-auth02F">
+            <summary class="panel-section-header">📦 View Model</summary>
+            <div class="panel-section-body">
+              <ul class="vm-tree">
+                <li class="vm-node"><span class="vm-key">name</span><span class="vm-type">: string</span></li>
+                <li class="vm-node"><span class="vm-key">email</span><span class="vm-type">: string</span></li>
+                <li class="vm-node"><span class="vm-key">password</span><span class="vm-type">: string</span></li>
+                <li class="vm-node"><span class="vm-key">passwordConfirm</span><span class="vm-type">: string</span></li>
+              </ul>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-m-auth02F">
+            <summary class="panel-section-header">🔐 유효성 / 권한</summary>
+            <div class="panel-section-body">
+              <div class="perm-row"><span class="perm-badge">PUBLIC</span> 비로그인 접근 가능</div>
+            </div>
+          </details>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 5. AUTH-003 MFA (Mobile) -->
+    <section class="slide sb-slide" data-role="ROLE_GUEST" data-id="auth-03" data-set="auth">
+      <header class="slide-header">
+        <span class="header-title">Synapse | ROLE_GUEST</span>
+        <span class="header-screen-id">SCR-W-AUTH-003 · MFA 검증 (Mobile)</span>
+      </header>
+      <div class="slide-badges">
+        <span class="badge badge-method"><span class="method-label method-post">POST</span> /auth/mfa/verify</span>
+        <span class="badge badge-template">auth/mfa</span>
+        <span class="badge badge-access">🌐 Public</span>
+      </div>
+      <div class="slide-main">
+        <div class="slide-mockup">
+          <div style="display:flex;justify-content:center;align-items:center;min-height:380px;">
+            <div class="mock-mobile-frame">
+              <div class="mock-mobile-screen" style="display:flex;flex-direction:column;justify-content:center;align-items:center;padding:20px 16px;">
+                <div style="font-size:11px;font-weight:700;margin-bottom:8px;text-align:center;">2단계 인증</div>
+                <div style="font-size:8px;color:var(--mock-text-faint);margin-bottom:16px;text-align:center;">인증 앱의 6자리 코드를 입력하세요</div>
+                <input class="mock-form-input" type="text" placeholder="000000" style="text-align:center;letter-spacing:6px;font-size:14px;width:100%;margin-bottom:10px;">
+                <button class="mock-btn mock-btn-primary" style="width:100%;margin-bottom:12px;">확인</button>
+                <a style="font-size:8px;color:var(--mock-text-faint);">복구 코드로 로그인</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <aside class="slide-panel">
+          <details class="panel-section" name="panel-m-auth03" open>
+            <summary class="panel-section-header">🎯 액션 정의</summary>
+            <div class="panel-section-body">
+              <table class="action-table">
+                <thead><tr><th>액션</th><th>API</th><th>결과</th></tr></thead>
+                <tbody>
+                  <tr><td>TOTP 코드 확인</td><td><span class="method-label method-post">POST</span> <code>/auth/mfa/verify</code></td><td>JWT 발급 → 대시보드</td></tr>
+                  <tr><td>복구 코드 사용</td><td><span class="method-label method-post">POST</span> <code>/auth/mfa/recovery</code></td><td>복구 코드 소모 → 대시보드</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-m-auth03">
+            <summary class="panel-section-header">🚨 오류 처리</summary>
+            <div class="panel-section-body">
+              <table class="error-table">
+                <thead><tr><th>코드</th><th>상황</th><th>처리</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="status-badge status-4xx">401</span></td><td>코드 불일치</td><td>"코드가 올바르지 않습니다"</td></tr>
+                  <tr><td><span class="status-badge status-4xx">429</span></td><td>5회 연속 실패</td><td>계정 잠금 안내</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-m-auth03">
+            <summary class="panel-section-header">📦 View Model</summary>
+            <div class="panel-section-body">
+              <ul class="vm-tree">
+                <li class="vm-node"><span class="vm-key">code</span><span class="vm-type">: string</span></li>
+                <li class="vm-node"><span class="vm-key">sessionToken</span><span class="vm-type">: string</span></li>
+              </ul>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-m-auth03">
+            <summary class="panel-section-header">🔐 유효성 / 권한</summary>
+            <div class="panel-section-body">
+              <div class="perm-row"><span class="perm-badge">PUBLIC</span> 이메일 로그인 이후 MFA 단계</div>
+            </div>
+          </details>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 6. AUTH-004 비밀번호 재설정 (Mobile) -->
+    <section class="slide sb-slide" data-role="ROLE_GUEST" data-id="auth-04-F" data-set="auth">
+      <header class="slide-header">
+        <span class="header-title">Synapse | ROLE_GUEST</span>
+        <span class="header-screen-id">SCR-W-AUTH-004 · 비밀번호 재설정 (Mobile)</span>
+      </header>
+      <div class="slide-badges">
+        <span class="badge badge-method"><span class="method-label method-post">POST</span> /auth/password/reset-request</span>
+        <span class="badge badge-template">auth/reset-password</span>
+        <span class="badge badge-access">🌐 Public</span>
+      </div>
+      <div class="slide-main">
+        <div class="slide-mockup">
+          <div style="display:flex;justify-content:center;align-items:center;min-height:380px;">
+            <div class="mock-mobile-frame">
+              <div class="mock-mobile-screen" style="display:flex;flex-direction:column;justify-content:center;padding:20px 16px;">
+                <div style="font-size:11px;font-weight:700;margin-bottom:8px;text-align:center;">비밀번호 재설정</div>
+                <div style="font-size:8px;color:var(--mock-text-faint);margin-bottom:14px;text-align:center;">이메일로 재설정 링크를 보내드립니다</div>
+                <div class="mock-form-group"><label class="mock-form-label">이메일</label><input class="mock-form-input" type="email" placeholder="you@example.com"></div>
+                <button class="mock-btn mock-btn-primary" style="width:100%;margin-top:6px;">재설정 링크 발송</button>
+                <div style="margin-top:12px;font-size:8px;color:var(--mock-text-faint);text-align:center;">✅ 이메일을 확인하세요</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <aside class="slide-panel">
+          <details class="panel-section" name="panel-m-auth04F" open>
+            <summary class="panel-section-header">🎯 액션 정의</summary>
+            <div class="panel-section-body">
+              <table class="action-table">
+                <thead><tr><th>액션</th><th>API</th><th>결과</th></tr></thead>
+                <tbody>
+                  <tr><td>재설정 링크 발송</td><td><span class="method-label method-post">POST</span> <code>/auth/password/reset-request</code></td><td>이메일 발송 완료 안내</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-m-auth04F">
+            <summary class="panel-section-header">🚨 오류 처리</summary>
+            <div class="panel-section-body">
+              <table class="error-table">
+                <thead><tr><th>코드</th><th>상황</th><th>처리</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="status-badge status-4xx">400</span></td><td>이메일 형식 오류</td><td>인라인 에러 표시</td></tr>
+                  <tr><td><span class="status-badge status-4xx">429</span></td><td>3회/시 초과</td><td>Rate Limit 안내</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-m-auth04F">
+            <summary class="panel-section-header">📦 View Model</summary>
+            <div class="panel-section-body">
+              <ul class="vm-tree">
+                <li class="vm-node"><span class="vm-key">email</span><span class="vm-type">: string</span></li>
+              </ul>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-m-auth04F">
+            <summary class="panel-section-header">🔐 유효성 / 권한</summary>
+            <div class="panel-section-body">
+              <div class="perm-row"><span class="perm-badge">PUBLIC</span> 비로그인 접근 가능</div>
+            </div>
+          </details>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 7. AUTH-005 OAuth 동의 (Mobile) -->
+    <section class="slide sb-slide" data-role="ROLE_GUEST" data-id="auth-05" data-set="auth">
+      <header class="slide-header">
+        <span class="header-title">Synapse | ROLE_GUEST</span>
+        <span class="header-screen-id">SCR-W-AUTH-005 · OAuth 동의 (Mobile)</span>
+      </header>
+      <div class="slide-badges">
+        <span class="badge badge-method"><span class="method-label method-post">POST</span> /auth/oauth/consent</span>
+        <span class="badge badge-template">auth/oauth-consent</span>
+        <span class="badge badge-access">🌐 Public</span>
+      </div>
+      <div class="slide-main">
+        <div class="slide-mockup">
+          <div style="display:flex;justify-content:center;align-items:center;min-height:380px;">
+            <div class="mock-mobile-frame">
+              <div class="mock-mobile-screen" style="padding:16px;">
+                <div style="font-size:11px;font-weight:700;margin-bottom:6px;text-align:center;">권한 동의</div>
+                <div style="font-size:8px;color:var(--mock-text-faint);margin-bottom:10px;text-align:center;">Synapse Learning이 다음 권한을 요청합니다</div>
+                <div style="background:var(--mock-bg);border:1px solid var(--mock-border);border-radius:4px;padding:8px;margin-bottom:10px;">
+                  <div style="font-size:8px;margin-bottom:4px;">✅ 프로필 정보 읽기</div>
+                  <div style="font-size:8px;margin-bottom:4px;">✅ 노트 읽기 및 쓰기</div>
+                  <div style="font-size:8px;">✅ 오프라인 액세스</div>
+                </div>
+                <div style="display:flex;gap:6px;">
+                  <button class="mock-btn mock-btn-outline" style="flex:1;">거부</button>
+                  <button class="mock-btn mock-btn-primary" style="flex:1;">허용</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <aside class="slide-panel">
+          <details class="panel-section" name="panel-m-auth05" open>
+            <summary class="panel-section-header">🎯 액션 정의</summary>
+            <div class="panel-section-body">
+              <table class="action-table">
+                <thead><tr><th>액션</th><th>API</th><th>결과</th></tr></thead>
+                <tbody>
+                  <tr><td>권한 허용</td><td><span class="method-label method-post">POST</span> <code>/auth/oauth/consent</code></td><td>Authorization Code 발급</td></tr>
+                  <tr><td>권한 거부</td><td><span class="method-label method-post">POST</span> <code>/auth/oauth/consent</code> (deny)</td><td>오류 리다이렉트</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-m-auth05">
+            <summary class="panel-section-header">🚨 오류 처리</summary>
+            <div class="panel-section-body">
+              <table class="error-table">
+                <thead><tr><th>코드</th><th>상황</th><th>처리</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="status-badge status-4xx">400</span></td><td>잘못된 client_id</td><td>오류 화면 표시</td></tr>
+                  <tr><td><span class="status-badge status-4xx">401</span></td><td>미로그인</td><td>로그인 화면 이동</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-m-auth05">
+            <summary class="panel-section-header">📦 View Model</summary>
+            <div class="panel-section-body">
+              <ul class="vm-tree">
+                <li class="vm-node"><span class="vm-key">clientId</span><span class="vm-type">: string</span></li>
+                <li class="vm-node"><span class="vm-key">scopes</span><span class="vm-type">: array&lt;string&gt;</span></li>
+              </ul>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-m-auth05">
+            <summary class="panel-section-header">🔐 유효성 / 권한</summary>
+            <div class="panel-section-body">
+              <div class="perm-row"><span class="perm-badge">PUBLIC</span> 로그인 상태에서 접근</div>
+            </div>
+          </details>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 8. DASH-001 메인 대시보드 (Mobile) -->
+    <section class="slide sb-slide" data-role="ROLE_USER" data-id="dash-01" data-set="dash">
+      <header class="slide-header">
+        <span class="header-title">Synapse | ROLE_USER</span>
+        <span class="header-screen-id">SCR-W-DASH-001 · 메인 대시보드 (Mobile)</span>
+      </header>
+      <div class="slide-badges">
+        <span class="badge badge-method"><span class="method-label method-get">GET</span> /reviews/queue</span>
+        <span class="badge badge-template">dash/index</span>
+        <span class="badge badge-access">🔐 ROLE_USER</span>
+      </div>
+      <div class="slide-main">
+        <div class="slide-mockup">
+          <div style="display:flex;justify-content:center;align-items:center;min-height:380px;">
+            <div class="mock-mobile-frame">
+              <div class="mock-mobile-screen">
+                <!-- AppBar -->
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-bottom:1px solid var(--mock-border);">
+                  <span style="font-size:10px;font-weight:700;color:var(--mock-accent-amber);">Synapse</span>
+                  <span style="font-size:10px;">🔔</span>
+                </div>
+                <!-- Content -->
+                <div style="padding:8px 12px;overflow-y:auto;padding-bottom:40px;">
+                  <div class="mock-card" style="margin-bottom:6px;">
+                    <h3 class="mock-card-title">📚 오늘의 복습</h3>
+                    <p class="mock-card-text">복습 카드 25장</p>
+                    <button class="mock-btn mock-btn-primary" style="width:100%;margin-top:4px;">▶ 복습 시작하기</button>
+                  </div>
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px;">
+                    <div class="mock-card">
+                      <h3 class="mock-card-title" style="font-size:8px;">학습 통계</h3>
+                      <p class="mock-card-text">이번 주 150장</p>
+                    </div>
+                    <div class="mock-card">
+                      <h3 class="mock-card-title"><span class="mock-streak">🔥 7일</span></h3>
+                      <p class="mock-card-text">연속 학습</p>
+                    </div>
+                  </div>
+                  <div class="mock-card">
+                    <h3 class="mock-card-title" style="font-size:8px;">최근 노트</h3>
+                    <p class="mock-card-text" style="font-size:7px;">• ML 정규화 기법 · 5분 전</p>
+                    <p class="mock-card-text" style="font-size:7px;">• TCP/UDP 비교 · 2시간 전</p>
+                  </div>
+                </div>
+                <!-- Bottom Nav -->
+                <div style="position:absolute;bottom:0;left:0;right:0;border-top:1px solid var(--mock-border);display:flex;background:var(--mock-surface);">
+                  <div style="flex:1;text-align:center;padding:6px;font-size:7px;color:var(--mock-accent-amber);">🏠<br>홈</div>
+                  <div style="flex:1;text-align:center;padding:6px;font-size:7px;color:var(--mock-text-faint);">📝<br>노트</div>
+                  <div style="flex:1;text-align:center;padding:6px;font-size:7px;color:var(--mock-text-faint);">🃏<br>카드</div>
+                  <div style="flex:1;text-align:center;padding:6px;font-size:7px;color:var(--mock-text-faint);">···<br>더보기</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <aside class="slide-panel">
+          <details class="panel-section" name="panel-m-dash01" open>
+            <summary class="panel-section-header">🎯 액션 정의</summary>
+            <div class="panel-section-body">
+              <table class="action-table">
+                <thead><tr><th>액션</th><th>API</th><th>결과</th></tr></thead>
+                <tbody>
+                  <tr><td>복습 시작</td><td><span class="method-label method-get">GET</span> <code>/reviews/queue</code></td><td>복습 화면 이동</td></tr>
+                  <tr><td>통계 탭</td><td><span class="method-label method-get">GET</span> <code>/stats/overview</code></td><td>통계 상세</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-m-dash01">
+            <summary class="panel-section-header">🚨 오류 처리</summary>
+            <div class="panel-section-body">
+              <table class="error-table">
+                <thead><tr><th>코드</th><th>상황</th><th>처리</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="status-badge status-4xx">401</span></td><td>토큰 만료</td><td>로그인 화면</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-m-dash01">
+            <summary class="panel-section-header">📦 View Model</summary>
+            <div class="panel-section-body">
+              <ul class="vm-tree">
+                <li class="vm-node"><span class="vm-key">dueCount</span><span class="vm-type">: int</span></li>
+                <li class="vm-node"><span class="vm-key">streakDays</span><span class="vm-type">: int</span></li>
+                <li class="vm-node"><span class="vm-key">recentNotes</span><span class="vm-type">: array&lt;Note&gt;</span></li>
+              </ul>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-m-dash01">
+            <summary class="panel-section-header">🔐 유효성 / 권한</summary>
+            <div class="panel-section-body">
+              <div class="perm-row"><span class="perm-badge">JWT</span> 인증 필수</div>
+              <div class="perm-row"><span class="perm-badge">ROLE_USER</span> 이상</div>
+            </div>
+          </details>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 9. DASH-003 통계 상세 (Mobile) -->
+    <section class="slide sb-slide" data-role="ROLE_USER" data-id="dash-03" data-set="dash">
+      <header class="slide-header">
+        <span class="header-title">Synapse | ROLE_USER</span>
+        <span class="header-screen-id">SCR-W-DASH-003 · 통계 상세 (Mobile)</span>
+      </header>
+      <div class="slide-badges">
+        <span class="badge badge-method"><span class="method-label method-get">GET</span> /stats/overview</span>
+        <span class="badge badge-template">dash/stats</span>
+        <span class="badge badge-access">🔐 ROLE_USER</span>
+      </div>
+      <div class="slide-main">
+        <div class="slide-mockup">
+          <div style="display:flex;justify-content:center;align-items:center;min-height:380px;">
+            <div class="mock-mobile-frame">
+              <div class="mock-mobile-screen">
+                <div style="display:flex;align-items:center;padding:8px 12px;border-bottom:1px solid var(--mock-border);">
+                  <span style="font-size:8px;color:var(--mock-text-faint);">←</span>
+                  <span style="font-size:10px;font-weight:600;margin-left:8px;">학습 통계</span>
+                </div>
+                <div style="padding:10px 12px;padding-bottom:40px;">
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px;">
+                    <div class="mock-card" style="text-align:center;">
+                      <p style="font-size:14px;font-weight:700;color:var(--mock-accent-amber);margin:0;">85%</p>
+                      <p style="font-size:7px;color:var(--mock-text-faint);margin:2px 0 0;">리텐션</p>
+                    </div>
+                    <div class="mock-card" style="text-align:center;">
+                      <p style="font-size:14px;font-weight:700;margin:0;">1,240</p>
+                      <p style="font-size:7px;color:var(--mock-text-faint);margin:2px 0 0;">총 복습</p>
+                    </div>
+                  </div>
+                  <div class="mock-card" style="margin-bottom:6px;">
+                    <h3 class="mock-card-title" style="font-size:8px;">📈 주간 정확도</h3>
+                    <div style="display:flex;align-items:flex-end;gap:3px;height:50px;margin-top:6px;border-bottom:1px solid var(--mock-border);">
+                      <div style="flex:1;background:var(--mock-accent-amber);opacity:0.7;height:50%;border-radius:2px 2px 0 0;"></div>
+                      <div style="flex:1;background:var(--mock-accent-amber);opacity:0.8;height:65%;border-radius:2px 2px 0 0;"></div>
+                      <div style="flex:1;background:var(--mock-accent-amber);opacity:0.85;height:72%;border-radius:2px 2px 0 0;"></div>
+                      <div style="flex:1;background:var(--mock-accent-amber);opacity:0.9;height:80%;border-radius:2px 2px 0 0;"></div>
+                      <div style="flex:1;background:var(--mock-accent-amber);height:90%;border-radius:2px 2px 0 0;"></div>
+                      <div style="flex:1;background:var(--mock-accent-amber);opacity:0.95;height:85%;border-radius:2px 2px 0 0;"></div>
+                      <div style="flex:1;background:var(--mock-accent-amber);height:95%;border-radius:2px 2px 0 0;"></div>
+                    </div>
+                  </div>
+                </div>
+                <div style="position:absolute;bottom:0;left:0;right:0;border-top:1px solid var(--mock-border);display:flex;background:var(--mock-surface);">
+                  <div style="flex:1;text-align:center;padding:6px;font-size:7px;color:var(--mock-text-faint);">🏠</div>
+                  <div style="flex:1;text-align:center;padding:6px;font-size:7px;color:var(--mock-text-faint);">📝</div>
+                  <div style="flex:1;text-align:center;padding:6px;font-size:7px;color:var(--mock-text-faint);">🃏</div>
+                  <div style="flex:1;text-align:center;padding:6px;font-size:7px;color:var(--mock-text-faint);">···</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <aside class="slide-panel">
+          <details class="panel-section" name="panel-m-dash03" open>
+            <summary class="panel-section-header">🎯 액션 정의</summary>
+            <div class="panel-section-body">
+              <table class="action-table">
+                <thead><tr><th>액션</th><th>API</th><th>결과</th></tr></thead>
+                <tbody>
+                  <tr><td>통계 로드</td><td><span class="method-label method-get">GET</span> <code>/stats/overview</code></td><td>주간/월간 데이터</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-m-dash03">
+            <summary class="panel-section-header">🚨 오류 처리</summary>
+            <div class="panel-section-body">
+              <table class="error-table">
+                <thead><tr><th>코드</th><th>상황</th><th>처리</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="status-badge status-4xx">401</span></td><td>토큰 만료</td><td>로그인 화면</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-m-dash03">
+            <summary class="panel-section-header">📦 View Model</summary>
+            <div class="panel-section-body">
+              <ul class="vm-tree">
+                <li class="vm-node"><span class="vm-key">retention</span><span class="vm-type">: float</span></li>
+                <li class="vm-node"><span class="vm-key">totalReviews</span><span class="vm-type">: int</span></li>
+                <li class="vm-node"><span class="vm-key">dailySeries</span><span class="vm-type">: array&lt;{date, count}&gt;</span></li>
+              </ul>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-m-dash03">
+            <summary class="panel-section-header">🔐 유효성 / 권한</summary>
+            <div class="panel-section-body">
+              <div class="perm-row"><span class="perm-badge">JWT</span> 인증 필수</div>
+              <div class="perm-row"><span class="perm-badge">ROLE_USER</span> 이상</div>
+            </div>
+          </details>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 10. NOTE-001 노트 목록 (Mobile) -->
+    <section class="slide sb-slide" data-role="ROLE_USER" data-id="note-01" data-set="note">
+      <header class="slide-header">
+        <span class="header-title">Synapse | ROLE_USER</span>
+        <span class="header-screen-id">SCR-W-NOTE-001 · 노트 목록 (Mobile)</span>
+      </header>
+      <div class="slide-badges">
+        <span class="badge badge-method"><span class="method-label method-get">GET</span> /notes</span>
+        <span class="badge badge-template">note/list</span>
+        <span class="badge badge-access">🔐 ROLE_USER</span>
+      </div>
+      <div class="slide-main">
+        <div class="slide-mockup">
+          <div style="display:flex;justify-content:center;align-items:center;min-height:380px;">
+            <div class="mock-mobile-frame">
+              <div class="mock-mobile-screen">
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-bottom:1px solid var(--mock-border);">
+                  <span style="font-size:10px;font-weight:600;">노트 목록</span>
+                  <button class="mock-btn mock-btn-primary" style="font-size:7px;padding:2px 6px;">+ 새 노트</button>
+                </div>
+                <div style="padding:8px 12px;">
+                  <div class="mock-search-bar" style="margin-bottom:8px;font-size:8px;">🔍 노트 검색...</div>
+                  <!-- Note List -->
+                  <div style="border-bottom:1px solid var(--mock-border);padding:8px 0;">
+                    <div style="font-size:9px;font-weight:600;color:var(--mock-text);">ML 정규화 기법</div>
+                    <div style="display:flex;justify-content:space-between;margin-top:2px;">
+                      <span class="mock-tag" style="font-size:6px;">#머신러닝</span>
+                      <span style="font-size:7px;color:var(--mock-text-faint);">5분 전</span>
+                    </div>
+                  </div>
+                  <div style="border-bottom:1px solid var(--mock-border);padding:8px 0;">
+                    <div style="font-size:9px;font-weight:600;color:var(--mock-text);">TCP/UDP 비교</div>
+                    <div style="display:flex;justify-content:space-between;margin-top:2px;">
+                      <span class="mock-tag" style="font-size:6px;">#네트워크</span>
+                      <span style="font-size:7px;color:var(--mock-text-faint);">2시간 전</span>
+                    </div>
+                  </div>
+                  <div style="border-bottom:1px solid var(--mock-border);padding:8px 0;">
+                    <div style="font-size:9px;font-weight:600;color:var(--mock-text);">디자인 패턴 정리</div>
+                    <div style="display:flex;justify-content:space-between;margin-top:2px;">
+                      <span class="mock-tag" style="font-size:6px;">#개발</span>
+                      <span style="font-size:7px;color:var(--mock-text-faint);">어제</span>
+                    </div>
+                  </div>
+                  <div style="padding:8px 0;">
+                    <div style="font-size:9px;font-weight:600;color:var(--mock-text);">알고리즘 복잡도</div>
+                    <div style="display:flex;justify-content:space-between;margin-top:2px;">
+                      <span class="mock-tag" style="font-size:6px;">#CS</span>
+                      <span style="font-size:7px;color:var(--mock-text-faint);">2일 전</span>
+                    </div>
+                  </div>
+                </div>
+                <div style="position:absolute;bottom:0;left:0;right:0;border-top:1px solid var(--mock-border);display:flex;background:var(--mock-surface);">
+                  <div style="flex:1;text-align:center;padding:6px;font-size:7px;color:var(--mock-text-faint);">🏠</div>
+                  <div style="flex:1;text-align:center;padding:6px;font-size:7px;color:var(--mock-accent-amber);">📝<br>노트</div>
+                  <div style="flex:1;text-align:center;padding:6px;font-size:7px;color:var(--mock-text-faint);">🃏</div>
+                  <div style="flex:1;text-align:center;padding:6px;font-size:7px;color:var(--mock-text-faint);">···</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <aside class="slide-panel">
+          <details class="panel-section" name="panel-m-note01" open>
+            <summary class="panel-section-header">🎯 액션 정의</summary>
+            <div class="panel-section-body">
+              <table class="action-table">
+                <thead><tr><th>액션</th><th>API</th><th>결과</th></tr></thead>
+                <tbody>
+                  <tr><td>목록 로드</td><td><span class="method-label method-get">GET</span> <code>/notes</code></td><td>노트 목록</td></tr>
+                  <tr><td>새 노트</td><td><span class="method-label method-post">POST</span> <code>/notes</code></td><td>에디터 이동</td></tr>
+                  <tr><td>노트 클릭</td><td><span class="method-label method-get">GET</span> <code>/notes/{id}</code></td><td>상세 이동</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-m-note01">
+            <summary class="panel-section-header">🚨 오류 처리</summary>
+            <div class="panel-section-body">
+              <table class="error-table">
+                <thead><tr><th>코드</th><th>상황</th><th>처리</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="status-badge status-4xx">401</span></td><td>토큰 만료</td><td>로그인 화면</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-m-note01">
+            <summary class="panel-section-header">📦 View Model</summary>
+            <div class="panel-section-body">
+              <ul class="vm-tree">
+                <li class="vm-node"><span class="vm-key">notes</span><span class="vm-type">: array&lt;Note&gt;</span></li>
+                <li class="vm-node"><span class="vm-key">total</span><span class="vm-type">: int</span></li>
+              </ul>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-m-note01">
+            <summary class="panel-section-header">🔐 유효성 / 권한</summary>
+            <div class="panel-section-body">
+              <div class="perm-row"><span class="perm-badge">JWT</span> 인증 필수</div>
+              <div class="perm-row"><span class="perm-badge">ROLE_USER</span> 본인 노트만</div>
+            </div>
+          </details>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 11. M-NOTE-002 모바일 에디터 -->
+    <section class="slide sb-slide" data-role="ROLE_USER" data-id="note-01-FM" data-set="note">
+      <header class="slide-header">
+        <span class="header-title">Synapse | ROLE_USER</span>
+        <span class="header-screen-id">SCR-M-NOTE-002 · 노트 에디터 (Mobile)</span>
+      </header>
+      <div class="slide-badges">
+        <span class="badge badge-method"><span class="method-label method-put">PUT</span> /notes/{id}</span>
+        <span class="badge badge-template">note/editor-mobile</span>
+        <span class="badge badge-access">🔐 ROLE_USER</span>
+      </div>
+      <div class="slide-main">
+        <div class="slide-mockup">
+          <div style="display:flex;justify-content:center;align-items:center;min-height:380px;">
+            <div class="mock-mobile-frame">
+              <div class="mock-mobile-screen">
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 8px;border-bottom:1px solid var(--mock-border);background:var(--mock-surface);">
+                  <span style="font-size:8px;">← 목록</span>
+                  <span style="font-size:8px;font-weight:600;">ML 정규화 기법</span>
+                  <button class="mock-btn mock-btn-primary" style="font-size:7px;padding:2px 5px;">저장</button>
+                </div>
+                <div style="padding:4px 8px;border-bottom:1px solid var(--mock-border);display:flex;gap:3px;flex-wrap:wrap;">
+                  <span class="mock-tag" style="font-size:6px;">#머신러닝</span>
+                  <span class="mock-tag" style="font-size:6px;">#정규화</span>
+                </div>
+                <div style="padding:6px 8px;flex:1;font-size:8px;line-height:1.5;color:var(--mock-text);">
+                  <div style="color:var(--mock-accent-amber);font-weight:600;"># ML 정규화 기법</div>
+                  <div style="margin-top:4px;"><strong>## 개요</strong></div>
+                  <div><span class="mock-wikilink">[[과적합]]</span>을 방지하기 위한 기법들</div>
+                  <div style="margin-top:4px;"><strong>## L1 정규화</strong></div>
+                  <div>가중치 절대값 합을 페널티로 부과</div>
+                  <div style="margin-top:6px;color:var(--mock-text-faint);">|▌ 입력 중...</div>
+                </div>
+                <div style="border-top:1px solid var(--mock-border);padding:4px 8px;display:flex;gap:4px;background:var(--mock-surface);">
+                  <button class="mock-btn mock-btn-outline" style="font-size:7px;padding:2px 4px;font-weight:700;">B</button>
+                  <button class="mock-btn mock-btn-outline" style="font-size:7px;padding:2px 4px;font-style:italic;">I</button>
+                  <button class="mock-btn mock-btn-outline" style="font-size:7px;padding:2px 4px;">[[ ]]</button>
+                  <button class="mock-btn mock-btn-outline" style="font-size:7px;padding:2px 4px;">#</button>
+                  <button class="mock-btn mock-btn-outline" style="font-size:7px;padding:2px 4px;">🤖</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <aside class="slide-panel">
+          <details class="panel-section" name="panel-m-note01FM" open>
+            <summary class="panel-section-header">🎯 액션 정의</summary>
+            <div class="panel-section-body">
+              <table class="action-table">
+                <thead><tr><th>액션</th><th>API</th><th>결과</th></tr></thead>
+                <tbody>
+                  <tr><td>저장</td><td><span class="method-label method-put">PUT</span> <code>/notes/{id}</code></td><td>자동 저장</td></tr>
+                  <tr><td>[[ → 위키링크</td><td><span class="method-label method-get">GET</span> <code>/notes?q={kw}</code></td><td>자동완성</td></tr>
+                  <tr><td>AI 카드 생성</td><td><span class="method-label method-post">POST</span> <code>/ai/cards/generate</code></td><td>AI 화면</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-m-note01FM">
+            <summary class="panel-section-header">🚨 오류 처리</summary>
+            <div class="panel-section-body">
+              <table class="error-table">
+                <thead><tr><th>코드</th><th>상황</th><th>처리</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="status-badge status-4xx">401</span></td><td>토큰 만료</td><td>로컬 저장 후 로그인 유도</td></tr>
+                  <tr><td><span class="status-badge status-5xx">503</span></td><td>네트워크 끊김</td><td>오프라인 모드</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-m-note01FM">
+            <summary class="panel-section-header">📦 View Model</summary>
+            <div class="panel-section-body">
+              <ul class="vm-tree">
+                <li class="vm-node"><span class="vm-key">note.title</span><span class="vm-type">: string</span></li>
+                <li class="vm-node"><span class="vm-key">note.content</span><span class="vm-type">: string</span></li>
+                <li class="vm-node"><span class="vm-key">isOffline</span><span class="vm-type">: boolean</span></li>
+              </ul>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-m-note01FM">
+            <summary class="panel-section-header">🔐 유효성 / 권한</summary>
+            <div class="panel-section-body">
+              <div class="perm-row"><span class="perm-badge">JWT</span> 인증 필수 (오프라인 허용)</div>
+              <div class="perm-row"><span class="perm-badge">ROLE_USER</span> 본인 노트만 편집</div>
+            </div>
+          </details>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 12. NOTE-003 노트 상세 (Mobile) -->
+    <section class="slide sb-slide" data-role="ROLE_USER" data-id="note-01-D" data-set="note">
+      <header class="slide-header">
+        <span class="header-title">Synapse | ROLE_USER</span>
+        <span class="header-screen-id">SCR-W-NOTE-003 · 노트 상세 (Mobile)</span>
+      </header>
+      <div class="slide-badges">
+        <span class="badge badge-method"><span class="method-label method-get">GET</span> /notes/{id}</span>
+        <span class="badge badge-template">note/detail</span>
+        <span class="badge badge-access">🔐 ROLE_USER</span>
+      </div>
+      <div class="slide-main">
+        <div class="slide-mockup">
+          <div style="display:flex;justify-content:center;align-items:center;min-height:380px;">
+            <div class="mock-mobile-frame">
+              <div class="mock-mobile-screen">
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-bottom:1px solid var(--mock-border);">
+                  <span style="font-size:8px;color:var(--mock-text-faint);">← 목록</span>
+                  <button class="mock-btn mock-btn-outline" style="font-size:7px;padding:2px 5px;">편집</button>
+                </div>
+                <div style="padding:10px 12px;overflow-y:auto;padding-bottom:40px;">
+                  <h2 style="font-size:11px;margin:0 0 6px;">ML 정규화 기법</h2>
+                  <div style="display:flex;gap:4px;margin-bottom:8px;flex-wrap:wrap;">
+                    <span class="mock-tag" style="font-size:6px;">#머신러닝</span>
+                    <span class="mock-tag" style="font-size:6px;">#정규화</span>
+                  </div>
+                  <div style="font-size:8px;line-height:1.6;color:var(--mock-text);">
+                    <p><span class="mock-wikilink">[[과적합]]</span>을 방지하기 위한 기법들.</p>
+                    <p><strong>L1 정규화</strong>: 가중치 절대값 합을 페널티.</p>
+                    <p><strong>L2 정규화</strong>: <span class="mock-wikilink">[[가중치]]</span> 제곱합을 페널티.</p>
+                  </div>
+                  <div style="border-top:1px solid var(--mock-border);margin-top:10px;padding-top:8px;">
+                    <div style="font-size:7px;color:var(--mock-text-muted);font-weight:600;margin-bottom:6px;">◀ 이 노트를 참조하는 노트 (3)</div>
+                    <div style="border:1px solid var(--mock-border);border-radius:3px;padding:4px;margin-bottom:4px;font-size:7px;">📄 딥러닝 기초</div>
+                    <div style="border:1px solid var(--mock-border);border-radius:3px;padding:4px;font-size:7px;">📄 모델 최적화</div>
+                  </div>
+                </div>
+                <div style="position:absolute;bottom:0;left:0;right:0;border-top:1px solid var(--mock-border);display:flex;background:var(--mock-surface);">
+                  <div style="flex:1;text-align:center;padding:6px;font-size:7px;color:var(--mock-text-faint);">🏠</div>
+                  <div style="flex:1;text-align:center;padding:6px;font-size:7px;color:var(--mock-accent-amber);">📝</div>
+                  <div style="flex:1;text-align:center;padding:6px;font-size:7px;color:var(--mock-text-faint);">🃏</div>
+                  <div style="flex:1;text-align:center;padding:6px;font-size:7px;color:var(--mock-text-faint);">···</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <aside class="slide-panel">
+          <details class="panel-section" name="panel-m-note01D" open>
+            <summary class="panel-section-header">🎯 액션 정의</summary>
+            <div class="panel-section-body">
+              <table class="action-table">
+                <thead><tr><th>액션</th><th>API</th><th>결과</th></tr></thead>
+                <tbody>
+                  <tr><td>노트 로드</td><td><span class="method-label method-get">GET</span> <code>/notes/{id}</code></td><td>렌더링</td></tr>
+                  <tr><td>백링크 로드</td><td><span class="method-label method-get">GET</span> <code>/notes/{id}/backlinks</code></td><td>참조 목록</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-m-note01D">
+            <summary class="panel-section-header">🚨 오류 처리</summary>
+            <div class="panel-section-body">
+              <table class="error-table">
+                <thead><tr><th>코드</th><th>상황</th><th>처리</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="status-badge status-4xx">404</span></td><td>노트 없음</td><td>"삭제된 노트"</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-m-note01D">
+            <summary class="panel-section-header">📦 View Model</summary>
+            <div class="panel-section-body">
+              <ul class="vm-tree">
+                <li class="vm-node"><span class="vm-key">note.title</span><span class="vm-type">: string</span></li>
+                <li class="vm-node"><span class="vm-key">note.renderedHtml</span><span class="vm-type">: string</span></li>
+                <li class="vm-node"><span class="vm-key">backlinks</span><span class="vm-type">: array&lt;Note&gt;</span></li>
+              </ul>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-m-note01D">
+            <summary class="panel-section-header">🔐 유효성 / 권한</summary>
+            <div class="panel-section-body">
+              <div class="perm-row"><span class="perm-badge">JWT</span> 인증 필수</div>
+              <div class="perm-row"><span class="perm-badge">ROLE_USER</span> 본인 노트 조회</div>
+            </div>
+          </details>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 13. NOTE-005 태그 관리 (Mobile) -->
+    <section class="slide sb-slide" data-role="ROLE_USER" data-id="note-tag" data-set="note">
+      <header class="slide-header">
+        <span class="header-title">Synapse | ROLE_USER</span>
+        <span class="header-screen-id">SCR-W-NOTE-005 · 태그 관리 (Mobile)</span>
+      </header>
+      <div class="slide-badges">
+        <span class="badge badge-method"><span class="method-label method-get">GET</span> /tags</span>
+        <span class="badge badge-template">note/tags</span>
+        <span class="badge badge-access">🔐 ROLE_USER</span>
+      </div>
+      <div class="slide-main">
+        <div class="slide-mockup">
+          <div style="display:flex;justify-content:center;align-items:center;min-height:380px;">
+            <div class="mock-mobile-frame">
+              <div class="mock-mobile-screen">
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-bottom:1px solid var(--mock-border);">
+                  <span style="font-size:10px;font-weight:600;">태그 관리</span>
+                  <button class="mock-btn mock-btn-primary" style="font-size:7px;padding:2px 6px;">+ 태그</button>
+                </div>
+                <div style="padding:8px 12px;padding-bottom:40px;">
+                  <div class="mock-search-bar" style="margin-bottom:8px;font-size:8px;">🔍 태그 검색...</div>
+                  <div style="border-bottom:1px solid var(--mock-border);padding:8px 0;display:flex;justify-content:space-between;align-items:center;">
+                    <div><span class="mock-tag" style="font-size:7px;">#머신러닝</span><span style="font-size:7px;color:var(--mock-text-faint);margin-left:6px;">24개 노트</span></div>
+                    <button class="mock-btn mock-btn-outline" style="font-size:7px;padding:1px 4px;">···</button>
+                  </div>
+                  <div style="border-bottom:1px solid var(--mock-border);padding:8px 0;display:flex;justify-content:space-between;align-items:center;">
+                    <div><span class="mock-tag" style="font-size:7px;">#네트워크</span><span style="font-size:7px;color:var(--mock-text-faint);margin-left:6px;">12개 노트</span></div>
+                    <button class="mock-btn mock-btn-outline" style="font-size:7px;padding:1px 4px;">···</button>
+                  </div>
+                  <div style="border-bottom:1px solid var(--mock-border);padding:8px 0;display:flex;justify-content:space-between;align-items:center;">
+                    <div><span class="mock-tag" style="font-size:7px;">#정규화</span><span style="font-size:7px;color:var(--mock-text-faint);margin-left:6px;">8개 노트</span></div>
+                    <button class="mock-btn mock-btn-outline" style="font-size:7px;padding:1px 4px;">···</button>
+                  </div>
+                  <div style="padding:8px 0;display:flex;justify-content:space-between;align-items:center;">
+                    <div><span class="mock-tag" style="font-size:7px;">#CS기초</span><span style="font-size:7px;color:var(--mock-text-faint);margin-left:6px;">17개 노트</span></div>
+                    <button class="mock-btn mock-btn-outline" style="font-size:7px;padding:1px 4px;">···</button>
+                  </div>
+                </div>
+                <div style="position:absolute;bottom:0;left:0;right:0;border-top:1px solid var(--mock-border);display:flex;background:var(--mock-surface);">
+                  <div style="flex:1;text-align:center;padding:6px;font-size:7px;color:var(--mock-text-faint);">🏠</div>
+                  <div style="flex:1;text-align:center;padding:6px;font-size:7px;color:var(--mock-accent-amber);">📝</div>
+                  <div style="flex:1;text-align:center;padding:6px;font-size:7px;color:var(--mock-text-faint);">🃏</div>
+                  <div style="flex:1;text-align:center;padding:6px;font-size:7px;color:var(--mock-text-faint);">···</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <aside class="slide-panel">
+          <details class="panel-section" name="panel-m-notetag" open>
+            <summary class="panel-section-header">🎯 액션 정의</summary>
+            <div class="panel-section-body">
+              <table class="action-table">
+                <thead><tr><th>액션</th><th>API</th><th>결과</th></tr></thead>
+                <tbody>
+                  <tr><td>태그 목록</td><td><span class="method-label method-get">GET</span> <code>/tags</code></td><td>태그 + 노트 수</td></tr>
+                  <tr><td>태그 생성</td><td><span class="method-label method-post">POST</span> <code>/tags</code></td><td>태그 추가</td></tr>
+                  <tr><td>태그 삭제</td><td><span class="method-label method-delete">DELETE</span> <code>/tags/{id}</code></td><td>확인 후 삭제</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-m-notetag">
+            <summary class="panel-section-header">🚨 오류 처리</summary>
+            <div class="panel-section-body">
+              <table class="error-table">
+                <thead><tr><th>코드</th><th>상황</th><th>처리</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="status-badge status-4xx">409</span></td><td>중복 태그명</td><td>토스트 오류</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-m-notetag">
+            <summary class="panel-section-header">📦 View Model</summary>
+            <div class="panel-section-body">
+              <ul class="vm-tree">
+                <li class="vm-node"><span class="vm-key">tags</span><span class="vm-type">: array&lt;{id, name, noteCount}&gt;</span></li>
+              </ul>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-m-notetag">
+            <summary class="panel-section-header">🔐 유효성 / 권한</summary>
+            <div class="panel-section-body">
+              <div class="perm-row"><span class="perm-badge">JWT</span> 인증 필수</div>
+              <div class="perm-row"><span class="perm-badge">ROLE_USER</span> 본인 태그만 관리</div>
+            </div>
+          </details>
+        </aside>
+      </div>
+    </section>
+
   </div>
-  <div class="meta-info">화면 정의서의 Mobile 지원 화면 ~33개</div>
-</section>
-<section class="slide info-slide" data-role="ALL" data-id="00-INV" data-set="intro">
-  <h2>모바일 화면 인벤토리</h2>
-  <table class="info-table">
-    <thead><tr><th>영역</th><th>화면 수</th><th>화면 ID 범위</th></tr></thead>
-    <tbody>
-      <tr><td>AUTH</td><td>5</td><td>SCR-W-AUTH-001~005 (모두 W/M)</td></tr>
-      <tr><td>DASH</td><td>2</td><td>SCR-W-DASH-001, 003</td></tr>
-      <tr><td>NOTE</td><td>4</td><td>NOTE-001/003/005 + SCR-M-NOTE-002</td></tr>
-      <tr><td>CARD</td><td>5</td><td>CARD-001/003/004/005/006</td></tr>
-      <tr><td>GRAPH</td><td>1</td><td>GRAPH-002 (노트 이웃)</td></tr>
-      <tr><td>SEARCH</td><td>2</td><td>SEARCH-001/002</td></tr>
-      <tr><td>BILLING</td><td>1</td><td>BILLING-002</td></tr>
-      <tr><td>SETTINGS</td><td>2</td><td>SETTINGS-001/003</td></tr>
-      <tr><td>COMM</td><td>7</td><td>COMM-001~007</td></tr>
-      <tr><td>GAME</td><td>4</td><td>GAME-001~004</td></tr>
-      <tr><td>NOTI</td><td>2</td><td>NOTI-001/002</td></tr>
-      <tr><td>ADMIN</td><td>0</td><td>(Admin은 Web 전용)</td></tr>
-    </tbody>
-  </table>
-</section>
-  </div>
+
   <div id="toc-overlay" class="toc-overlay"></div>
   <nav id="toc-sidebar" class="toc-sidebar">
     <div class="toc-title">목차</div>
     <ul id="toc-list"></ul>
   </nav>
 </div>
+
 <script src="../assets/storyboard-engine.js"></script>
 </body>
 </html>
