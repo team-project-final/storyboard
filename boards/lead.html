@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>팀장 — Gateway/인프라 — Synapse Storyboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/storyboard-base.css">
+</head>
+<body>
+<div class="presentation">
+  <div class="slides">
+  <section class="slide title-slide active" data-role="ALL" data-id="00" data-set="intro">
+  <h1>팀장 — Gateway / 인프라</h1>
+  <p class="subtitle">시스템 아키텍처 + Schema Registry + ArgoCD</p>
+  <div>
+    <span class="tag tag-amber">Spring Cloud Gateway 5</span>
+    <span class="tag tag-blue">Kafka + Avro</span>
+    <span class="tag tag-green">EKS + ArgoCD</span>
+  </div>
+  <div class="meta-info">17_스케줄.md §3 팀장 분담 기준</div>
+</section>
+<section class="slide info-slide" data-role="ALL" data-id="00-INV" data-set="intro">
+  <h2>팀장 책임 모듈</h2>
+  <table class="info-table">
+    <thead><tr><th>영역</th><th>책임</th><th>주차</th></tr></thead>
+    <tbody>
+      <tr><td>인프라</td><td>EKS / RDS / MSK / Schema Registry / Redis / OpenSearch / ArgoCD / Istio</td><td>W1</td></tr>
+      <tr><td>Gateway</td><td>4-서비스 라우팅 / JWT / Rate Limit / Tenant 헤더</td><td>W2</td></tr>
+      <tr><td>Kafka</td><td>토픽 설계 + Schema Registry 호환성 강제 (BACKWARD/BACKWARD_TRANSITIVE)</td><td>W2</td></tr>
+      <tr><td>CI/CD</td><td>GitHub Actions mirror.yml + ci.yml + deploy.yml + ArgoCD ApplicationSet</td><td>W1~W4</td></tr>
+      <tr><td>코드 리뷰</td><td>모든 PR @team-lead 승인</td><td>W3~W4</td></tr>
+    </tbody>
+  </table>
+</section>
+  </div>
+  <div id="toc-overlay" class="toc-overlay"></div>
+  <nav id="toc-sidebar" class="toc-sidebar">
+    <div class="toc-title">목차</div>
+    <ul id="toc-list"></ul>
+  </nav>
+</div>
+<script src="../assets/storyboard-engine.js"></script>
+</body>
+</html>

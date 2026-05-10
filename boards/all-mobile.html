@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>전체 (Mobile) — Synapse Storyboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/storyboard-base.css">
+</head>
+<body>
+<div class="presentation">
+  <div class="slides">
+  <section class="slide title-slide active" data-role="ALL" data-id="00" data-set="intro">
+  <h1>Synapse Storyboard</h1>
+  <p class="subtitle">전체 (Mobile) — v1.0</p>
+  <div>
+    <span class="tag tag-amber">Flutter iOS/Android</span>
+    <span class="tag tag-blue">Mobile-first</span>
+  </div>
+  <div class="meta-info">화면 정의서의 Mobile 지원 화면 ~33개</div>
+</section>
+<section class="slide info-slide" data-role="ALL" data-id="00-INV" data-set="intro">
+  <h2>모바일 화면 인벤토리</h2>
+  <table class="info-table">
+    <thead><tr><th>영역</th><th>화면 수</th><th>화면 ID 범위</th></tr></thead>
+    <tbody>
+      <tr><td>AUTH</td><td>5</td><td>SCR-W-AUTH-001~005 (모두 W/M)</td></tr>
+      <tr><td>DASH</td><td>2</td><td>SCR-W-DASH-001, 003</td></tr>
+      <tr><td>NOTE</td><td>4</td><td>NOTE-001/003/005 + SCR-M-NOTE-002</td></tr>
+      <tr><td>CARD</td><td>5</td><td>CARD-001/003/004/005/006</td></tr>
+      <tr><td>GRAPH</td><td>1</td><td>GRAPH-002 (노트 이웃)</td></tr>
+      <tr><td>SEARCH</td><td>2</td><td>SEARCH-001/002</td></tr>
+      <tr><td>BILLING</td><td>1</td><td>BILLING-002</td></tr>
+      <tr><td>SETTINGS</td><td>2</td><td>SETTINGS-001/003</td></tr>
+      <tr><td>COMM</td><td>7</td><td>COMM-001~007</td></tr>
+      <tr><td>GAME</td><td>4</td><td>GAME-001~004</td></tr>
+      <tr><td>NOTI</td><td>2</td><td>NOTI-001/002</td></tr>
+      <tr><td>ADMIN</td><td>0</td><td>(Admin은 Web 전용)</td></tr>
+    </tbody>
+  </table>
+</section>
+  </div>
+  <div id="toc-overlay" class="toc-overlay"></div>
+  <nav id="toc-sidebar" class="toc-sidebar">
+    <div class="toc-title">목차</div>
+    <ul id="toc-list"></ul>
+  </nav>
+</div>
+<script src="../assets/storyboard-engine.js"></script>
+</body>
+</html>

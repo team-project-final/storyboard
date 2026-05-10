@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>@learning-card-owner — card/srs — Synapse Storyboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/storyboard-base.css">
+</head>
+<body>
+<div class="presentation">
+  <div class="slides">
+  <section class="slide title-slide active" data-role="ALL" data-id="00" data-set="intro">
+  <h1>@learning-card-owner</h1>
+  <p class="subtitle">synapse-learning-card — card + srs (Java)</p>
+  <div>
+    <span class="tag tag-amber">SM-2 알고리즘</span>
+    <span class="tag tag-blue">덱/카드 CRUD</span>
+    <span class="tag tag-green">card.reviewed Kafka</span>
+  </div>
+  <div class="meta-info">담당 화면 8개 + 시퀀스 1건</div>
+</section>
+<section class="slide info-slide" data-role="ALL" data-id="00-INV" data-set="intro">
+  <h2>담당 화면 인벤토리 (8개)</h2>
+  <table class="info-table">
+    <thead><tr><th>영역</th><th>화면 ID</th><th>설명</th></tr></thead>
+    <tbody>
+      <tr><td>CARD</td><td>SCR-W-CARD-001/002/003/005/006</td><td>덱 목록/카드 목록/카드 생성·편집/복습 화면/세션 결과</td></tr>
+      <tr><td>DASH</td><td>SCR-W-DASH-002/003</td><td>학습 히트맵/통계 상세</td></tr>
+      <tr><td>SETTINGS</td><td>SCR-W-SETTINGS-005</td><td>테넌트 관리</td></tr>
+    </tbody>
+  </table>
+</section>
+  </div>
+  <div id="toc-overlay" class="toc-overlay"></div>
+  <nav id="toc-sidebar" class="toc-sidebar">
+    <div class="toc-title">목차</div>
+    <ul id="toc-list"></ul>
+  </nav>
+</div>
+<script src="../assets/storyboard-engine.js"></script>
+</body>
+</html>
