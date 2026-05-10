@@ -775,6 +775,52 @@
     </section>
 
   </div>
+
+    <!-- seq-5-5 SRS Session -->
+    <section class="slide info-slide" data-role="ALL" data-id="seq-5-5" data-set="seq">
+      <h2>시퀀스 5.5 — 복습 세션 (SRS 스케줄링)</h2>
+      <div class="seq-diagram" style="--cols:6;">
+        <div class="seq-actor">User</div>
+        <div class="seq-actor">Gateway</div>
+        <div class="seq-actor">Card Svc</div>
+        <div class="seq-actor">PostgreSQL</div>
+        <div class="seq-actor">Redis</div>
+        <div class="seq-actor">Kafka</div>
+
+        <div class="seq-step"><div class="seq-arrow" style="grid-column:1/3;">GET /reviews/queue?deckId=&amp;limit=20</div></div>
+        <div class="seq-step"><div class="seq-arrow" style="grid-column:2/4;">Forward (JWT 검증)</div></div>
+        <div class="seq-step"><div class="seq-arrow" style="grid-column:3/4;">SELECT cards WHERE next_review_at &lt;= NOW() ORDER BY due_priority</div></div>
+        <div class="seq-step"><div class="seq-arrow" style="grid-column:2/1;">200 {cards[20]}</div></div>
+        <div class="seq-step"><div class="seq-arrow" style="grid-column:1/3;">POST /reviews/sessions {deckId}</div></div>
+        <div class="seq-step"><div class="seq-arrow" style="grid-column:3/4;">INSERT review_sessions {status:"in_progress"}</div></div>
+        <div class="seq-step"><div class="seq-arrow" style="grid-column:1/3;">POST /reviews/sessions/{id}/cards/{cardId} {rating:1-4}</div></div>
+        <div class="seq-step"><div class="seq-arrow" style="grid-column:3/3;">SM-2 계산: new_EF, new_interval</div></div>
+        <div class="seq-step"><div class="seq-arrow" style="grid-column:3/4;">UPDATE cards (interval, ef, next_review_at) + INSERT card_reviews</div></div>
+        <div class="seq-step"><div class="seq-arrow" style="grid-column:1/3;">PUT /reviews/sessions/{id}/complete</div></div>
+        <div class="seq-step"><div class="seq-arrow async" style="grid-column:3/7;">Publish review.session.completed {xpDelta, streak}</div></div>
+        <div class="seq-step"><div class="seq-arrow" style="grid-column:2/1;">200 {summary: reviewed, correct, xpEarned}</div></div>
+        <div class="seq-note">Redis: 세션 진행 상태 캐시 (TTL 2h) · 중간 이탈 시 재진입 지원</div>
+      </div>
+    </section>
+
+    <!-- sm2-algo custom diagram -->
+    <section class="slide info-slide" data-role="ALL" data-id="sm2-algo" data-set="seq">
+      <h2>SM-2 알고리즘 — Interval &amp; EaseFactor 계산</h2>
+      <table class="info-table">
+        <thead><tr><th>Rating</th><th>의미</th><th>EF 변화</th><th>Interval (다음 복습)</th></tr></thead>
+        <tbody>
+          <tr><td>1 (Again)</td><td>틀림</td><td>EF 감소: max(1.3, EF - 0.2)</td><td>&lt; 1분 (재학습)</td></tr>
+          <tr><td>2 (Hard)</td><td>어려움</td><td>EF -0.15</td><td>이전 interval × 1.2</td></tr>
+          <tr><td>3 (Good)</td><td>맞음</td><td>EF 동일 또는 +0.1</td><td>이전 interval × EF</td></tr>
+          <tr><td>4 (Easy)</td><td>쉬움</td><td>EF +0.15</td><td>이전 interval × EF × 1.3</td></tr>
+        </tbody>
+      </table>
+      <pre style="font-family:var(--shell-font-mono);font-size:11px;color:var(--shell-text);background:var(--shell-surface);padding:8px;border-radius:4px;border:1px solid var(--shell-border);margin-top:8px;">
+new_EF = old_EF + (0.1 - (5 - rating) × (0.08 + (5 - rating) × 0.02))
+new_interval = old_interval × new_EF   (rating ≥ 3, repetitions ≥ 2)
+      </pre>
+    </section>
+
   <div id="toc-overlay" class="toc-overlay"></div>
   <nav id="toc-sidebar" class="toc-sidebar">
     <div class="toc-title">목차</div>

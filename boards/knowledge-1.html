@@ -845,6 +845,31 @@
 
   </div>
 
+
+    <!-- seq-5-3 Note + Wikilink + Backlink -->
+    <section class="slide info-slide" data-role="ALL" data-id="seq-5-3" data-set="seq">
+      <h2>시퀀스 5.3 — 노트 작성 + 위키링크 + 백링크</h2>
+      <div class="seq-diagram" style="--cols:6;">
+        <div class="seq-actor">User</div>
+        <div class="seq-actor">Gateway</div>
+        <div class="seq-actor">Note Svc</div>
+        <div class="seq-actor">PostgreSQL</div>
+        <div class="seq-actor">Elasticsearch</div>
+        <div class="seq-actor">Kafka</div>
+
+        <div class="seq-step"><div class="seq-arrow" style="grid-column:1/3;">POST /notes {title, content (markdown)}</div></div>
+        <div class="seq-step"><div class="seq-arrow" style="grid-column:2/4;">Forward (JWT 검증)</div></div>
+        <div class="seq-step"><div class="seq-arrow" style="grid-column:3/3;">markdown 파싱 → [[wikilink]] 추출</div></div>
+        <div class="seq-step"><div class="seq-arrow" style="grid-column:3/4;">SELECT notes WHERE title IN (wikilinks) → 대상 노트 조회</div></div>
+        <div class="seq-step"><div class="seq-arrow" style="grid-column:3/4;">BEGIN TX → INSERT notes + note_links (양방향) + note_versions → COMMIT</div></div>
+        <div class="seq-step"><div class="seq-arrow" style="grid-column:2/1;">201 {noteId}</div></div>
+        <div class="seq-step"><div class="seq-arrow async" style="grid-column:3/7;">Publish note.created {noteId, content}</div></div>
+        <div class="seq-step"><div class="seq-arrow" style="grid-column:6/5;">[ES consume] nori 형태소 분석 → 인덱싱</div></div>
+        <div class="seq-step"><div class="seq-arrow" style="grid-column:6/3;">[AI Svc consume] embedding 생성 → INSERT note_chunks</div></div>
+        <div class="seq-note">백링크: note_links 테이블 양방향 저장 → 그래프 뷰 실시간 반영</div>
+      </div>
+    </section>
+
   <div id="toc-overlay" class="toc-overlay"></div>
   <nav id="toc-sidebar" class="toc-sidebar">
     <div class="toc-title">목차</div>

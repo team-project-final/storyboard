@@ -1875,6 +1875,78 @@
 
   </div>
 
+
+    <!-- seq-5-7 Stripe Checkout + Webhook -->
+    <section class="slide info-slide" data-role="ALL" data-id="seq-5-7" data-set="seq">
+      <h2>시퀀스 5.7 — Stripe 결제 (Checkout + Webhook)</h2>
+      <div class="seq-diagram" style="--cols:6;">
+        <div class="seq-actor">User</div>
+        <div class="seq-actor">Gateway</div>
+        <div class="seq-actor">Billing Svc</div>
+        <div class="seq-actor">Stripe API</div>
+        <div class="seq-actor">PostgreSQL</div>
+        <div class="seq-actor">Kafka</div>
+
+        <div class="seq-step"><div class="seq-arrow" style="grid-column:1/3;">POST /billing/checkout {planId}</div></div>
+        <div class="seq-step"><div class="seq-arrow" style="grid-column:2/4;">Forward (JWT 검증)</div></div>
+        <div class="seq-step"><div class="seq-arrow" style="grid-column:3/5;">customers.create (alt: 기존 customer 재사용)</div></div>
+        <div class="seq-step"><div class="seq-arrow" style="grid-column:3/5;">checkout.sessions.create {mode:"subscription"}</div></div>
+        <div class="seq-step"><div class="seq-arrow" style="grid-column:2/1;">200 {checkoutUrl}</div></div>
+        <div class="seq-step"><div class="seq-arrow" style="grid-column:1/5;">브라우저 → Stripe Hosted Checkout → 결제 완료</div></div>
+        <div class="seq-step"><div class="seq-arrow" style="grid-column:4/3;">POST /webhooks/stripe {stripe-signature}</div></div>
+        <div class="seq-step"><div class="seq-arrow" style="grid-column:3/3;">서명 검증 (Webhook Secret)</div></div>
+        <div class="seq-step"><div class="seq-arrow" style="grid-column:3/5;">INSERT subscriptions + UPDATE tenants.plan (TX)</div></div>
+        <div class="seq-step"><div class="seq-arrow async" style="grid-column:3/7;">Publish billing.subscription.changed</div></div>
+        <div class="seq-note">alt: payment_intent.payment_failed → INSERT billing_events(status=failed), 이메일 알림</div>
+      </div>
+    </section>
+
+    <!-- seq-5-8 GDPR Export -->
+    <section class="slide info-slide" data-role="ALL" data-id="seq-5-8" data-set="seq">
+      <h2>시퀀스 5.8 — 데이터 내보내기 (GDPR)</h2>
+      <div class="seq-diagram" style="--cols:6;">
+        <div class="seq-actor">User</div>
+        <div class="seq-actor">Gateway</div>
+        <div class="seq-actor">Auth Svc</div>
+        <div class="seq-actor">PostgreSQL</div>
+        <div class="seq-actor">S3</div>
+        <div class="seq-actor">Kafka</div>
+
+        <div class="seq-step"><div class="seq-arrow" style="grid-column:1/3;">POST /me/data-export</div></div>
+        <div class="seq-step"><div class="seq-arrow" style="grid-column:2/4;">Forward (JWT 검증)</div></div>
+        <div class="seq-step"><div class="seq-arrow" style="grid-column:3/5;">INSERT data_export_jobs {status:"pending"}</div></div>
+        <div class="seq-step"><div class="seq-arrow async" style="grid-column:3/7;">Publish gdpr.export.requested</div></div>
+        <div class="seq-step"><div class="seq-arrow" style="grid-column:2/1;">202 {jobId}</div></div>
+        <div class="seq-step"><div class="seq-arrow" style="grid-column:6/4;">[Worker consume] SELECT notes, cards, review_logs</div></div>
+        <div class="seq-step"><div class="seq-arrow" style="grid-column:6/5;">S3 PUT export-{jobId}.zip (JSON+ZIP)</div></div>
+        <div class="seq-step"><div class="seq-arrow" style="grid-column:6/4;">UPDATE data_export_jobs {status:"done", downloadUrl}</div></div>
+        <div class="seq-step"><div class="seq-arrow" style="grid-column:1/3;">GET /me/data-export/{jobId}</div></div>
+        <div class="seq-step"><div class="seq-arrow" style="grid-column:2/1;">200 {downloadUrl, expiresAt}</div></div>
+        <div class="seq-note">S3 Presigned URL 유효기간 24h · GDPR Art.20 데이터 이동권 준수</div>
+      </div>
+    </section>
+
+    <!-- seq-5-12 Notification Review Reminder -->
+    <section class="slide info-slide" data-role="ALL" data-id="seq-5-12" data-set="seq">
+      <h2>시퀀스 5.12 — 알림 발송 (복습 리마인더)</h2>
+      <div class="seq-diagram" style="--cols:5;">
+        <div class="seq-actor">Card Svc Cron</div>
+        <div class="seq-actor">Kafka</div>
+        <div class="seq-actor">Notification Svc</div>
+        <div class="seq-actor">PostgreSQL</div>
+        <div class="seq-actor">FCM/APNs</div>
+
+        <div class="seq-step"><div class="seq-arrow" style="grid-column:1/1;">매일 09:00 Cron 실행</div></div>
+        <div class="seq-step"><div class="seq-arrow" style="grid-column:1/4;">SELECT cards WHERE next_review_at &lt;= NOW()</div></div>
+        <div class="seq-step"><div class="seq-arrow async" style="grid-column:1/3;">Publish card.review.due (user별 batch)</div></div>
+        <div class="seq-step"><div class="seq-arrow" style="grid-column:3/4;">[NOTI consume] SELECT notification_preferences</div></div>
+        <div class="seq-step"><div class="seq-arrow" style="grid-column:3/4;">INSERT notifications {type:"review_reminder"}</div></div>
+        <div class="seq-step"><div class="seq-arrow" style="grid-column:3/6;">FCM / APNs push 발송</div></div>
+        <div class="seq-step"><div class="seq-arrow" style="grid-column:5/4;">alt: token_expired → UPDATE device_tokens {active:false}</div></div>
+        <div class="seq-note">alt: enabled=false(quiet hours) → 다음 활성 시간대로 지연 발송</div>
+      </div>
+    </section>
+
   <div id="toc-overlay" class="toc-overlay"></div>
   <nav id="toc-sidebar" class="toc-sidebar">
     <div class="toc-title">목차</div>

@@ -1464,6 +1464,80 @@
 
 
   </div>
+
+    <!-- seq-5-9 Deck Share + Copy -->
+    <section class="slide info-slide" data-role="ALL" data-id="seq-5-9" data-set="seq">
+      <h2>시퀀스 5.9 — 덱 공유 + 복사</h2>
+      <div class="seq-diagram" style="--cols:6;">
+        <div class="seq-actor">User</div>
+        <div class="seq-actor">Gateway</div>
+        <div class="seq-actor">Community Svc</div>
+        <div class="seq-actor">Card Svc</div>
+        <div class="seq-actor">PostgreSQL</div>
+        <div class="seq-actor">Kafka</div>
+
+        <div class="seq-step"><div class="seq-arrow" style="grid-column:1/3;">POST /community/shared-decks {deckId, visibility}</div></div>
+        <div class="seq-step"><div class="seq-arrow" style="grid-column:2/4;">Forward (JWT 검증)</div></div>
+        <div class="seq-step"><div class="seq-arrow" style="grid-column:3/5;">INSERT shared_decks {status:"published"}</div></div>
+        <div class="seq-step"><div class="seq-arrow async" style="grid-column:3/7;">Publish community.deck.shared</div></div>
+        <div class="seq-step"><div class="seq-arrow" style="grid-column:2/1;">201 {sharedDeckId}</div></div>
+        <div class="seq-step"><div class="seq-arrow" style="grid-column:1/3;">POST /community/shared-decks/{id}/copy</div></div>
+        <div class="seq-step"><div class="seq-arrow" style="grid-column:2/4;">Forward</div></div>
+        <div class="seq-step"><div class="seq-arrow" style="grid-column:3/4;">내부 호출 → Card Svc: SELECT cards WHERE deckId</div></div>
+        <div class="seq-step"><div class="seq-arrow" style="grid-column:4/5;">INSERT deck + cards (batch), INSERT deck_copies</div></div>
+        <div class="seq-step"><div class="seq-arrow" style="grid-column:2/1;">201 {copiedDeckId}</div></div>
+        <div class="seq-note">복사 시 원본 출처(sharedDeckId) 보존 · 공개 덱만 복사 가능</div>
+      </div>
+    </section>
+
+    <!-- seq-5-10 Group Create + Join -->
+    <section class="slide info-slide" data-role="ALL" data-id="seq-5-10" data-set="seq">
+      <h2>시퀀스 5.10 — 스터디 그룹 생성 + 가입</h2>
+      <div class="seq-diagram" style="--cols:5;">
+        <div class="seq-actor">User</div>
+        <div class="seq-actor">Gateway</div>
+        <div class="seq-actor">Community Svc</div>
+        <div class="seq-actor">PostgreSQL</div>
+        <div class="seq-actor">Kafka</div>
+
+        <div class="seq-step"><div class="seq-arrow" style="grid-column:1/3;">POST /community/groups {name, joinType}</div></div>
+        <div class="seq-step"><div class="seq-arrow" style="grid-column:2/4;">Forward (JWT 검증)</div></div>
+        <div class="seq-step"><div class="seq-arrow" style="grid-column:3/4;">BEGIN TX → INSERT groups + INSERT group_members(role:owner) → COMMIT</div></div>
+        <div class="seq-step"><div class="seq-arrow async" style="grid-column:3/6;">Publish community.group.created</div></div>
+        <div class="seq-step"><div class="seq-arrow" style="grid-column:2/1;">201 {groupId}</div></div>
+        <div class="seq-step"><div class="seq-arrow" style="grid-column:1/3;">POST /community/groups/{id}/join</div></div>
+        <div class="seq-step"><div class="seq-arrow" style="grid-column:2/4;">Forward</div></div>
+        <div class="seq-step"><div class="seq-arrow" style="grid-column:3/4;">SELECT groups WHERE id (joinType 확인)</div></div>
+        <div class="seq-step"><div class="seq-arrow" style="grid-column:3/4;">alt: open → INSERT members(status:active) / approval → INSERT members(status:pending)</div></div>
+        <div class="seq-step"><div class="seq-arrow" style="grid-column:2/1;">200 {status: "active" | "pending"}</div></div>
+        <div class="seq-note">승인 필요 그룹: 오너가 PATCH /members/{id}/approve 호출 시 status → active</div>
+      </div>
+    </section>
+
+    <!-- seq-5-11 XP + Level Up -->
+    <section class="slide info-slide" data-role="ALL" data-id="seq-5-11" data-set="seq">
+      <h2>시퀀스 5.11 — XP 적립 + 레벨업</h2>
+      <div class="seq-diagram" style="--cols:6;">
+        <div class="seq-actor">Card Svc</div>
+        <div class="seq-actor">Kafka</div>
+        <div class="seq-actor">Gamification Svc</div>
+        <div class="seq-actor">PostgreSQL</div>
+        <div class="seq-actor">Redis</div>
+        <div class="seq-actor">Notification Svc</div>
+
+        <div class="seq-step"><div class="seq-arrow async" style="grid-column:1/3;">Publish card.reviewed {userId, rating, xpDelta}</div></div>
+        <div class="seq-step"><div class="seq-arrow" style="grid-column:3/4;">[GAME consume] INSERT xp_events</div></div>
+        <div class="seq-step"><div class="seq-arrow" style="grid-column:3/4;">UPDATE user_stats SET total_xp = total_xp + xpDelta</div></div>
+        <div class="seq-step"><div class="seq-arrow" style="grid-column:3/4;">SELECT level_definitions WHERE xp_required &lt;= total_xp</div></div>
+        <div class="seq-step"><div class="seq-arrow" style="grid-column:3/4;">alt: level up → UPDATE user_stats.level</div></div>
+        <div class="seq-step"><div class="seq-arrow async" style="grid-column:3/3;">Publish gamification.level.up</div></div>
+        <div class="seq-step"><div class="seq-arrow" style="grid-column:6/4;">[NOTI consume] 레벨업 푸시 발송</div></div>
+        <div class="seq-step"><div class="seq-arrow" style="grid-column:3/4;">badge 조건 평가 (alt: 조건 충족 → INSERT user_badges)</div></div>
+        <div class="seq-step"><div class="seq-arrow" style="grid-column:3/5;">ZADD leaderboard:{period} userId score</div></div>
+        <div class="seq-note">XP 공식: rating별 xpDelta(Again:2, Hard:5, Good:10, Easy:15) · 스트릭 보너스 ×1.5</div>
+      </div>
+    </section>
+
   <div id="toc-overlay" class="toc-overlay"></div>
   <nav id="toc-sidebar" class="toc-sidebar">
     <div class="toc-title">목차</div>
