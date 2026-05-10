@@ -1,3 +1,5 @@
+[![Deploy](https://github.com/team-project-final/storyboard/actions/workflows/deploy.yml/badge.svg)](https://github.com/team-project-final/storyboard/actions/workflows/deploy.yml)
+
 # Synapse Storyboard
 
 > 통합 학습-지식 그래프 SaaS Synapse의 화면 설계 스토리보드 v1.0
