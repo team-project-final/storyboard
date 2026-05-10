@@ -672,7 +672,7 @@
                 <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
                   <div style="position:relative;flex-shrink:0;">
                     <div style="width:36px;height:36px;border-radius:50%;background:var(--mock-surface);border:1.5px solid var(--mock-border);display:flex;align-items:center;justify-content:center;font-size:14px;">👤</div>
-                    <div style="position:absolute;bottom:-4px;right:-4px;width:18px;height:18px;border-radius:50%;background:var(--mock-bg);border:1px solid var(--mock-border);display:flex;align-items:center;justify-content:center;font-size:7px;font-weight:700;color:var(--mock-accent-amber);">7</div>
+                    <div class="mock-level-badge" style="position:absolute;bottom:-4px;right:-4px;width:18px;height:18px;border-radius:50%;background:var(--mock-bg);border:1px solid var(--mock-border);display:flex;align-items:center;justify-content:center;font-size:7px;font-weight:700;color:var(--mock-accent-amber);">7</div>
                   </div>
                   <div>
                     <div style="font-size:9px;font-weight:600;color:var(--mock-text);">개발자 김시냅스</div>
@@ -680,15 +680,15 @@
                   </div>
                 </div>
                 <div style="margin-bottom:4px;">
-                  <div style="height:8px;background:var(--mock-border);border-radius:9999px;overflow:hidden;">
-                    <div style="width:65%;height:100%;background:linear-gradient(90deg,var(--mock-accent-amber),#b45309);border-radius:9999px;"></div>
+                  <div class="mock-xp-bar" style="height:8px;background:var(--mock-border);border-radius:9999px;overflow:hidden;">
+                    <div class="mock-xp-fill" style="width:65%;height:100%;background:linear-gradient(90deg,var(--mock-accent-amber),#b45309);border-radius:9999px;"></div>
                   </div>
                   <div style="display:flex;justify-content:space-between;margin-top:2px;">
                     <span style="font-size:7px;color:var(--mock-text-faint);">3,240 / 5,000 XP</span>
                     <span style="font-size:7px;color:var(--mock-text-faint);">다음 레벨까지 1,760 XP</span>
                   </div>
                 </div>
-                <div style="display:inline-flex;align-items:center;gap:3px;font-size:7px;color:var(--mock-text-muted);margin-top:2px;">
+                <div class="mock-streak" style="display:inline-flex;align-items:center;gap:3px;font-size:7px;color:var(--mock-text-muted);margin-top:2px;">
                   <span style="color:var(--mock-accent-amber);font-size:10px;">🔥</span>
                   <span style="font-weight:600;font-size:8px;color:var(--mock-text);">14</span>
                   <span>일 연속 학습</span>
@@ -700,15 +700,15 @@
                   <button class="mock-btn mock-btn-outline" style="font-size:7px;padding:2px 6px;">갤러리 전체 보기 →</button>
                 </div>
                 <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                  <div style="width:28px;height:28px;border-radius:6px;background:var(--mock-surface);border:1px solid var(--mock-border);display:flex;align-items:center;justify-content:center;font-size:13px;">🌱</div>
-                  <div style="width:28px;height:28px;border-radius:6px;background:var(--mock-surface);border:1px solid var(--mock-border);display:flex;align-items:center;justify-content:center;font-size:13px;">📖</div>
-                  <div style="width:28px;height:28px;border-radius:6px;background:var(--mock-surface);border:1px solid var(--mock-border);display:flex;align-items:center;justify-content:center;font-size:13px;">⚡</div>
-                  <div style="width:28px;height:28px;border-radius:6px;background:var(--mock-surface);border:1px solid var(--mock-border);display:flex;align-items:center;justify-content:center;font-size:13px;">🔥</div>
-                  <div style="width:28px;height:28px;border-radius:6px;background:var(--mock-surface);border:1px solid var(--mock-border);display:flex;align-items:center;justify-content:center;font-size:13px;">🏆</div>
-                  <div style="width:28px;height:28px;border-radius:6px;background:var(--mock-surface);border:1px solid var(--mock-border);display:flex;align-items:center;justify-content:center;font-size:13px;">💡</div>
-                  <div style="width:28px;height:28px;border-radius:6px;background:var(--mock-surface);border:1px solid var(--mock-border);display:flex;align-items:center;justify-content:center;font-size:13px;">🌟</div>
-                  <div style="width:28px;height:28px;border-radius:6px;background:var(--mock-surface);border:1px solid var(--mock-border);display:flex;align-items:center;justify-content:center;font-size:13px;opacity:0.35;">🎯</div>
-                  <div style="width:28px;height:28px;border-radius:6px;background:var(--mock-surface);border:1px solid var(--mock-border);display:flex;align-items:center;justify-content:center;font-size:13px;opacity:0.35;">🔮</div>
+                  <div class="mock-badge-icon" style="width:28px;height:28px;border-radius:6px;background:var(--mock-surface);border:1px solid var(--mock-border);display:flex;align-items:center;justify-content:center;font-size:13px;">🌱</div>
+                  <div class="mock-badge-icon" style="width:28px;height:28px;border-radius:6px;background:var(--mock-surface);border:1px solid var(--mock-border);display:flex;align-items:center;justify-content:center;font-size:13px;">📖</div>
+                  <div class="mock-badge-icon" style="width:28px;height:28px;border-radius:6px;background:var(--mock-surface);border:1px solid var(--mock-border);display:flex;align-items:center;justify-content:center;font-size:13px;">⚡</div>
+                  <div class="mock-badge-icon" style="width:28px;height:28px;border-radius:6px;background:var(--mock-surface);border:1px solid var(--mock-border);display:flex;align-items:center;justify-content:center;font-size:13px;">🔥</div>
+                  <div class="mock-badge-icon" style="width:28px;height:28px;border-radius:6px;background:var(--mock-surface);border:1px solid var(--mock-border);display:flex;align-items:center;justify-content:center;font-size:13px;">🏆</div>
+                  <div class="mock-badge-icon" style="width:28px;height:28px;border-radius:6px;background:var(--mock-surface);border:1px solid var(--mock-border);display:flex;align-items:center;justify-content:center;font-size:13px;">💡</div>
+                  <div class="mock-badge-icon" style="width:28px;height:28px;border-radius:6px;background:var(--mock-surface);border:1px solid var(--mock-border);display:flex;align-items:center;justify-content:center;font-size:13px;">🌟</div>
+                  <div class="mock-badge-icon locked" style="width:28px;height:28px;border-radius:6px;background:var(--mock-surface);border:1px solid var(--mock-border);display:flex;align-items:center;justify-content:center;font-size:13px;opacity:0.35;">🎯</div>
+                  <div class="mock-badge-icon locked" style="width:28px;height:28px;border-radius:6px;background:var(--mock-surface);border:1px solid var(--mock-border);display:flex;align-items:center;justify-content:center;font-size:13px;opacity:0.35;">🔮</div>
                 </div>
               </div>
               <div style="border:1px solid var(--mock-border);border-radius:6px;padding:8px;">
