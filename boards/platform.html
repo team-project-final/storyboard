@@ -1031,6 +1031,265 @@
       </div>
     </section>
 
+
+    <!-- 14. NOTI-001 알림 센터 -->
+    <section class="slide sb-slide" data-role="ROLE_USER" data-id="noti-01" data-set="noti">
+      <header class="slide-header">
+        <span class="header-title">Synapse | ROLE_USER</span>
+        <span class="header-screen-id">SCR-W-NOTI-001 · 알림 센터</span>
+      </header>
+      <div class="slide-badges">
+        <span class="badge badge-method"><span class="method-label method-get">GET</span> /notifications</span>
+        <span class="badge badge-template">noti/center</span>
+        <span class="badge badge-access">🔐 ROLE_USER</span>
+      </div>
+      <div class="slide-main">
+        <div class="slide-mockup">
+          <div class="mock-browser">
+            <div class="mock-browser-bar"><div class="mock-browser-dots"><span></span><span></span><span></span></div><div class="mock-browser-url">/notifications</div></div>
+            <div class="mock-browser-body">
+              <div class="mock-navbar">
+                <div class="mock-navbar-brand">Synapse</div>
+                <a href="#">대시보드</a>
+                <a href="#" style="font-weight:600;">알림 센터</a>
+                <div style="margin-left:auto;display:flex;gap:4px;">
+                  <button class="mock-btn mock-btn-outline" style="font-size:7px;padding:2px 6px;">설정 ⚙</button>
+                  <button class="mock-btn mock-btn-outline" style="font-size:7px;padding:2px 6px;">모두 읽음</button>
+                </div>
+              </div>
+              <div style="display:flex;gap:0;border-bottom:2px solid var(--mock-border);margin-bottom:8px;">
+                <div style="font-size:8px;padding:4px 10px;border-bottom:2px solid var(--mock-accent-amber);margin-bottom:-2px;font-weight:600;color:var(--mock-accent-amber);">전체</div>
+                <div style="font-size:8px;padding:4px 10px;color:var(--mock-text-faint);">복습</div>
+                <div style="font-size:8px;padding:4px 10px;color:var(--mock-text-faint);">커뮤니티</div>
+                <div style="font-size:8px;padding:4px 10px;color:var(--mock-text-faint);">성취</div>
+              </div>
+              <div style="font-size:7px;font-weight:600;color:var(--mock-text-muted);margin-bottom:4px;">오늘</div>
+              <div style="border:1px solid var(--mock-border);border-radius:6px;overflow:hidden;margin-bottom:8px;">
+                <div style="display:flex;align-items:flex-start;gap:6px;padding:8px;border-bottom:1px solid var(--mock-border);background:var(--mock-primary-light);">
+                  <div style="width:8px;height:8px;border-radius:50%;background:var(--mock-accent-amber);flex-shrink:0;margin-top:2px;"></div>
+                  <div style="font-size:12px;flex-shrink:0;">🏆</div>
+                  <div style="flex:1;">
+                    <div style="font-size:8px;font-weight:600;color:var(--mock-text);">레벨업! 지식 탐험가로 성장했습니다</div>
+                    <div style="font-size:7px;color:var(--mock-text-faint);margin-top:1px;">레벨 6 → 레벨 7 달성</div>
+                  </div>
+                  <div style="font-size:6.5px;color:var(--mock-text-faint);flex-shrink:0;">1시간 전</div>
+                </div>
+                <div style="display:flex;align-items:flex-start;gap:6px;padding:8px;border-bottom:1px solid var(--mock-border);">
+                  <div style="width:8px;height:8px;border-radius:50%;background:transparent;border:1px solid var(--mock-border);flex-shrink:0;margin-top:2px;"></div>
+                  <div style="font-size:12px;flex-shrink:0;">📚</div>
+                  <div style="flex:1;">
+                    <div style="font-size:8px;color:var(--mock-text);">AWS 자격증 스터디에 새 덱이 공유되었습니다</div>
+                    <div style="font-size:7px;color:var(--mock-text-faint);margin-top:1px;">홍길동님이 "EC2 심화" 덱을 공유했습니다</div>
+                    <button class="mock-btn mock-btn-outline" style="font-size:6.5px;padding:1px 6px;margin-top:3px;">덱 확인하기 →</button>
+                  </div>
+                  <div style="font-size:6.5px;color:var(--mock-text-faint);flex-shrink:0;">3시간 전</div>
+                </div>
+                <div style="display:flex;align-items:flex-start;gap:6px;padding:8px;">
+                  <div style="width:8px;height:8px;border-radius:50%;background:transparent;border:1px solid var(--mock-border);flex-shrink:0;margin-top:2px;"></div>
+                  <div style="font-size:12px;flex-shrink:0;">🔔</div>
+                  <div style="flex:1;">
+                    <div style="font-size:8px;color:var(--mock-text);">오늘 복습할 카드가 25장 있습니다</div>
+                    <div style="font-size:7px;color:var(--mock-text-faint);margin-top:1px;">AWS SAA 덱 외 2개 덱</div>
+                    <button class="mock-btn mock-btn-outline" style="font-size:6.5px;padding:1px 6px;margin-top:3px;">복습 시작 →</button>
+                  </div>
+                  <div style="font-size:6.5px;color:var(--mock-text-faint);flex-shrink:0;">오전 9시</div>
+                </div>
+              </div>
+              <div style="font-size:7px;font-weight:600;color:var(--mock-text-muted);margin-bottom:4px;">어제</div>
+              <div style="border:1px solid var(--mock-border);border-radius:6px;overflow:hidden;">
+                <div style="display:flex;align-items:flex-start;gap:6px;padding:8px;border-bottom:1px solid var(--mock-border);">
+                  <div style="width:8px;height:8px;border-radius:50%;background:transparent;border:1px solid var(--mock-border);flex-shrink:0;margin-top:2px;"></div>
+                  <div style="font-size:12px;flex-shrink:0;">🎖</div>
+                  <div style="flex:1;"><div style="font-size:8px;color:var(--mock-text-muted);">배지 획득: "연속 학습 7일"</div></div>
+                  <div style="font-size:6.5px;color:var(--mock-text-faint);flex-shrink:0;">어제</div>
+                </div>
+                <div style="display:flex;align-items:flex-start;gap:6px;padding:8px;">
+                  <div style="width:8px;height:8px;border-radius:50%;background:transparent;border:1px solid var(--mock-border);flex-shrink:0;margin-top:2px;"></div>
+                  <div style="font-size:12px;flex-shrink:0;">👥</div>
+                  <div style="flex:1;"><div style="font-size:8px;color:var(--mock-text-muted);">김개발님이 스터디 그룹 가입 신청</div></div>
+                  <div style="font-size:6.5px;color:var(--mock-text-faint);flex-shrink:0;">어제</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <aside class="slide-panel">
+          <details class="panel-section" name="panel-p-noti01" open>
+            <summary class="panel-section-header">🎯 액션 정의</summary>
+            <div class="panel-section-body">
+              <table class="action-table">
+                <thead><tr><th>액션</th><th>API</th><th>결과</th></tr></thead>
+                <tbody>
+                  <tr><td>알림 목록 로드</td><td><span class="method-label method-get">GET</span> <code>/notifications</code></td><td>읽음/미읽음 목록</td></tr>
+                  <tr><td>카테고리 필터</td><td><span class="method-label method-get">GET</span> <code>/notifications?category={type}</code></td><td>해당 카테고리만</td></tr>
+                  <tr><td>알림 클릭</td><td><span class="method-label method-put">PUT</span> <code>/notifications/{id}/read</code></td><td>읽음 처리 + 이동</td></tr>
+                  <tr><td>모두 읽음</td><td><span class="method-label method-put">PUT</span> <code>/notifications/read-all</code></td><td>전체 읽음</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-p-noti01">
+            <summary class="panel-section-header">🚨 오류 처리</summary>
+            <div class="panel-section-body">
+              <table class="error-table">
+                <thead><tr><th>코드</th><th>상황</th><th>처리</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="status-badge status-4xx">401</span></td><td>미인증</td><td>로그인 리디렉션</td></tr>
+                  <tr><td><span class="status-badge status-4xx">404</span></td><td>알림 없음</td><td>Empty state</td></tr>
+                  <tr><td><span class="status-badge status-5xx">500</span></td><td>서버 오류</td><td>오류 토스트 + 재시도</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-p-noti01">
+            <summary class="panel-section-header">📦 View Model</summary>
+            <div class="panel-section-body">
+              <ul class="vm-tree">
+                <li class="vm-node"><span class="vm-key">notifications</span><span class="vm-type">: Notification[] (id, category, title, body, read, createdAt, actionUrl)</span></li>
+                <li class="vm-node"><span class="vm-key">activeCategory</span><span class="vm-type">: string | null</span></li>
+                <li class="vm-node"><span class="vm-key">unreadCount</span><span class="vm-type">: number</span></li>
+              </ul>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-p-noti01">
+            <summary class="panel-section-header">🔐 유효성 / 권한</summary>
+            <div class="panel-section-body">
+              <div class="perm-row"><span class="perm-badge">JWT</span> 인증 필수</div>
+              <div class="perm-row"><span class="perm-badge">ROLE_USER</span> 본인 알림만</div>
+              <div class="perm-row"><span class="perm-badge">REALTIME</span> SSE 미읽음 배지 갱신</div>
+            </div>
+          </details>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 15. NOTI-002 알림 설정 -->
+    <section class="slide sb-slide" data-role="ROLE_USER" data-id="noti-02" data-set="noti">
+      <header class="slide-header">
+        <span class="header-title">Synapse | ROLE_USER</span>
+        <span class="header-screen-id">SCR-W-NOTI-002 · 알림 설정</span>
+      </header>
+      <div class="slide-badges">
+        <span class="badge badge-method"><span class="method-label method-put">PUT</span> /notifications/preferences</span>
+        <span class="badge badge-template">noti/preferences</span>
+        <span class="badge badge-access">🔐 ROLE_USER</span>
+      </div>
+      <div class="slide-main">
+        <div class="slide-mockup">
+          <div class="mock-browser">
+            <div class="mock-browser-bar"><div class="mock-browser-dots"><span></span><span></span><span></span></div><div class="mock-browser-url">/notifications/settings</div></div>
+            <div class="mock-browser-body">
+              <div class="mock-navbar"><div class="mock-navbar-brand">Synapse</div><a href="#">알림 센터</a><a href="#" style="font-weight:600;">알림 설정</a></div>
+              <h3 style="font-size:10px;margin:0 0 8px;color:var(--mock-text);">알림 설정</h3>
+              <div style="border:1px solid var(--mock-border);border-radius:6px;overflow:hidden;margin-bottom:8px;">
+                <table style="width:100%;border-collapse:collapse;font-size:7px;">
+                  <thead><tr style="background:var(--mock-surface);border-bottom:1px solid var(--mock-border);">
+                    <th style="padding:5px 8px;text-align:left;font-weight:600;color:var(--mock-text-muted);">카테고리</th>
+                    <th style="padding:5px 8px;text-align:center;font-weight:600;color:var(--mock-text-muted);">Push</th>
+                    <th style="padding:5px 8px;text-align:center;font-weight:600;color:var(--mock-text-muted);">Email</th>
+                    <th style="padding:5px 8px;text-align:center;font-weight:600;color:var(--mock-text-muted);">In-App</th>
+                  </tr></thead>
+                  <tbody>
+                    <tr style="border-bottom:1px solid var(--mock-border);">
+                      <td style="padding:5px 8px;font-weight:500;">복습 리마인더</td>
+                      <td style="padding:5px 8px;text-align:center;"><div style="width:22px;height:12px;border-radius:6px;background:var(--mock-accent-amber);margin:0 auto;position:relative;"><div style="width:10px;height:10px;border-radius:50%;background:#fff;position:absolute;right:1px;top:1px;"></div></div></td>
+                      <td style="padding:5px 8px;text-align:center;"><input type="checkbox" checked style="accent-color:var(--mock-accent-amber);"></td>
+                      <td style="padding:5px 8px;text-align:center;"><div style="width:22px;height:12px;border-radius:6px;background:var(--mock-accent-amber);margin:0 auto;position:relative;"><div style="width:10px;height:10px;border-radius:50%;background:#fff;position:absolute;right:1px;top:1px;"></div></div></td>
+                    </tr>
+                    <tr style="border-bottom:1px solid var(--mock-border);">
+                      <td style="padding:5px 8px;font-weight:500;">커뮤니티</td>
+                      <td style="padding:5px 8px;text-align:center;"><div style="width:22px;height:12px;border-radius:6px;background:var(--mock-accent-amber);margin:0 auto;position:relative;"><div style="width:10px;height:10px;border-radius:50%;background:#fff;position:absolute;right:1px;top:1px;"></div></div></td>
+                      <td style="padding:5px 8px;text-align:center;"><input type="checkbox" style="accent-color:var(--mock-accent-amber);"></td>
+                      <td style="padding:5px 8px;text-align:center;"><div style="width:22px;height:12px;border-radius:6px;background:var(--mock-accent-amber);margin:0 auto;position:relative;"><div style="width:10px;height:10px;border-radius:50%;background:#fff;position:absolute;right:1px;top:1px;"></div></div></td>
+                    </tr>
+                    <tr style="border-bottom:1px solid var(--mock-border);">
+                      <td style="padding:5px 8px;font-weight:500;">성취</td>
+                      <td style="padding:5px 8px;text-align:center;"><div style="width:22px;height:12px;border-radius:6px;background:var(--mock-accent-amber);margin:0 auto;position:relative;"><div style="width:10px;height:10px;border-radius:50%;background:#fff;position:absolute;right:1px;top:1px;"></div></div></td>
+                      <td style="padding:5px 8px;text-align:center;"><input type="checkbox" checked style="accent-color:var(--mock-accent-amber);"></td>
+                      <td style="padding:5px 8px;text-align:center;"><div style="width:22px;height:12px;border-radius:6px;background:var(--mock-accent-amber);margin:0 auto;position:relative;"><div style="width:10px;height:10px;border-radius:50%;background:#fff;position:absolute;right:1px;top:1px;"></div></div></td>
+                    </tr>
+                    <tr>
+                      <td style="padding:5px 8px;font-weight:500;">시스템</td>
+                      <td style="padding:5px 8px;text-align:center;"><div style="width:22px;height:12px;border-radius:6px;background:var(--mock-border);margin:0 auto;position:relative;"><div style="width:10px;height:10px;border-radius:50%;background:#fff;position:absolute;left:1px;top:1px;"></div></div></td>
+                      <td style="padding:5px 8px;text-align:center;"><input type="checkbox" checked style="accent-color:var(--mock-accent-amber);"></td>
+                      <td style="padding:5px 8px;text-align:center;"><div style="width:22px;height:12px;border-radius:6px;background:var(--mock-accent-amber);margin:0 auto;position:relative;"><div style="width:10px;height:10px;border-radius:50%;background:#fff;position:absolute;right:1px;top:1px;"></div></div></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div style="border:1px solid var(--mock-border);border-radius:6px;padding:8px;">
+                <div style="font-size:8px;font-weight:600;color:var(--mock-text);margin-bottom:6px;">🌙 방해금지 시간</div>
+                <div style="display:flex;align-items:center;gap:8px;font-size:7px;color:var(--mock-text-muted);">
+                  <span>시작</span><input type="time" value="22:00" style="font-size:7px;padding:2px 4px;border:1px solid var(--mock-border);border-radius:3px;background:var(--mock-surface);color:var(--mock-text);">
+                  <span>종료</span><input type="time" value="07:00" style="font-size:7px;padding:2px 4px;border:1px solid var(--mock-border);border-radius:3px;background:var(--mock-surface);color:var(--mock-text);">
+                </div>
+              </div>
+              <div style="margin-top:8px;display:flex;gap:4px;justify-content:flex-end;">
+                <button class="mock-btn mock-btn-outline" style="font-size:7px;">취소</button>
+                <button class="mock-btn mock-btn-primary" style="font-size:7px;">저장</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <aside class="slide-panel">
+          <details class="panel-section" name="panel-p-noti02" open>
+            <summary class="panel-section-header">🎯 액션 정의</summary>
+            <div class="panel-section-body">
+              <table class="action-table">
+                <thead><tr><th>액션</th><th>API</th><th>결과</th></tr></thead>
+                <tbody>
+                  <tr><td>설정 로드</td><td><span class="method-label method-get">GET</span> <code>/notifications/preferences</code></td><td>현재 설정값 표시</td></tr>
+                  <tr><td>토글/체크박스</td><td>클라이언트</td><td>즉시 UI 반영 (낙관적)</td></tr>
+                  <tr><td>저장</td><td><span class="method-label method-put">PUT</span> <code>/notifications/preferences</code></td><td>설정 저장 + 성공 토스트</td></tr>
+                  <tr><td>취소</td><td>클라이언트</td><td>변경사항 롤백</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-p-noti02">
+            <summary class="panel-section-header">🚨 오류 처리</summary>
+            <div class="panel-section-body">
+              <table class="error-table">
+                <thead><tr><th>코드</th><th>상황</th><th>처리</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="status-badge status-4xx">400</span></td><td>잘못된 시간</td><td>"올바른 시간을 입력하세요"</td></tr>
+                  <tr><td><span class="status-badge status-5xx">500</span></td><td>저장 실패</td><td>오류 토스트 + 롤백</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-p-noti02">
+            <summary class="panel-section-header">📦 View Model</summary>
+            <div class="panel-section-body">
+              <ul class="vm-tree">
+                <li class="vm-node"><span class="vm-key">preferences</span><span class="vm-type">: NotificationPrefs</span>
+                  <ul>
+                    <li class="vm-node"><span class="vm-key">review / community / achievement / system</span><span class="vm-type">: { push, email, inApp: boolean }</span></li>
+                    <li class="vm-node"><span class="vm-key">quietHoursStart</span><span class="vm-type">: string (HH:mm)</span></li>
+                    <li class="vm-node"><span class="vm-key">quietHoursEnd</span><span class="vm-type">: string (HH:mm)</span></li>
+                  </ul>
+                </li>
+                <li class="vm-node"><span class="vm-key">dirty</span><span class="vm-type">: boolean</span></li>
+              </ul>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-p-noti02">
+            <summary class="panel-section-header">🔐 유효성 / 권한</summary>
+            <div class="panel-section-body">
+              <table class="valid-table">
+                <thead><tr><th>필드</th><th>규칙</th><th>오류 메시지</th></tr></thead>
+                <tbody>
+                  <tr><td>quietHoursStart/End</td><td><span class="rule-tag">format:HH:mm</span></td><td>올바른 시간을 입력하세요</td></tr>
+                </tbody>
+              </table>
+              <div class="perm-row"><span class="perm-badge">JWT</span> 인증 필수</div>
+              <div class="perm-row"><span class="perm-badge">ROLE_USER</span> 본인 설정만 수정</div>
+            </div>
+          </details>
+        </aside>
+      </div>
+    </section>
+
   </div>
 
   <div id="toc-overlay" class="toc-overlay"></div>

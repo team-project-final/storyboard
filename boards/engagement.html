@@ -649,6 +649,404 @@
       </div>
     </section>
 
+
+    <!-- 10. GAME-001 게이미피케이션 프로필 -->
+    <section class="slide sb-slide" data-role="ROLE_USER" data-id="game-profile" data-set="game">
+      <header class="slide-header">
+        <span class="header-title">Synapse | ROLE_USER</span>
+        <span class="header-screen-id">SCR-W-GAME-001 · 게이미피케이션 프로필</span>
+      </header>
+      <div class="slide-badges">
+        <span class="badge badge-method"><span class="method-label method-get">GET</span> /gamification/profile</span>
+        <span class="badge badge-template">game/profile</span>
+        <span class="badge badge-access">🔐 ROLE_USER</span>
+      </div>
+      <div class="slide-main">
+        <div class="slide-mockup">
+          <div class="mock-browser">
+            <div class="mock-browser-bar"><div class="mock-browser-dots"><span></span><span></span><span></span></div><div class="mock-browser-url">/profile/gamification</div></div>
+            <div class="mock-browser-body">
+              <div class="mock-navbar"><div class="mock-navbar-brand">Synapse</div><a href="#">대시보드</a><a href="#" style="font-weight:600;">내 프로필</a></div>
+              <div style="border:1px solid var(--mock-border);border-radius:6px;padding:10px;margin-bottom:8px;">
+                <div style="font-size:8px;font-weight:600;color:var(--mock-text-muted);margin-bottom:8px;">레벨 &amp; XP</div>
+                <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+                  <div style="position:relative;flex-shrink:0;">
+                    <div style="width:36px;height:36px;border-radius:50%;background:var(--mock-surface);border:1.5px solid var(--mock-border);display:flex;align-items:center;justify-content:center;font-size:14px;">👤</div>
+                    <div style="position:absolute;bottom:-4px;right:-4px;width:18px;height:18px;border-radius:50%;background:var(--mock-bg);border:1px solid var(--mock-border);display:flex;align-items:center;justify-content:center;font-size:7px;font-weight:700;color:var(--mock-accent-amber);">7</div>
+                  </div>
+                  <div>
+                    <div style="font-size:9px;font-weight:600;color:var(--mock-text);">개발자 김시냅스</div>
+                    <div style="font-size:7px;color:var(--mock-accent-amber);font-weight:600;">🏅 레벨 7 — 지식 탐험가</div>
+                  </div>
+                </div>
+                <div style="margin-bottom:4px;">
+                  <div style="height:8px;background:var(--mock-border);border-radius:9999px;overflow:hidden;">
+                    <div style="width:65%;height:100%;background:linear-gradient(90deg,var(--mock-accent-amber),#b45309);border-radius:9999px;"></div>
+                  </div>
+                  <div style="display:flex;justify-content:space-between;margin-top:2px;">
+                    <span style="font-size:7px;color:var(--mock-text-faint);">3,240 / 5,000 XP</span>
+                    <span style="font-size:7px;color:var(--mock-text-faint);">다음 레벨까지 1,760 XP</span>
+                  </div>
+                </div>
+                <div style="display:inline-flex;align-items:center;gap:3px;font-size:7px;color:var(--mock-text-muted);margin-top:2px;">
+                  <span style="color:var(--mock-accent-amber);font-size:10px;">🔥</span>
+                  <span style="font-weight:600;font-size:8px;color:var(--mock-text);">14</span>
+                  <span>일 연속 학습</span>
+                </div>
+              </div>
+              <div style="border:1px solid var(--mock-border);border-radius:6px;padding:10px;margin-bottom:8px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                  <div style="font-size:8px;font-weight:600;color:var(--mock-text-muted);">획득한 배지 (12 / 30)</div>
+                  <button class="mock-btn mock-btn-outline" style="font-size:7px;padding:2px 6px;">갤러리 전체 보기 →</button>
+                </div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  <div style="width:28px;height:28px;border-radius:6px;background:var(--mock-surface);border:1px solid var(--mock-border);display:flex;align-items:center;justify-content:center;font-size:13px;">🌱</div>
+                  <div style="width:28px;height:28px;border-radius:6px;background:var(--mock-surface);border:1px solid var(--mock-border);display:flex;align-items:center;justify-content:center;font-size:13px;">📖</div>
+                  <div style="width:28px;height:28px;border-radius:6px;background:var(--mock-surface);border:1px solid var(--mock-border);display:flex;align-items:center;justify-content:center;font-size:13px;">⚡</div>
+                  <div style="width:28px;height:28px;border-radius:6px;background:var(--mock-surface);border:1px solid var(--mock-border);display:flex;align-items:center;justify-content:center;font-size:13px;">🔥</div>
+                  <div style="width:28px;height:28px;border-radius:6px;background:var(--mock-surface);border:1px solid var(--mock-border);display:flex;align-items:center;justify-content:center;font-size:13px;">🏆</div>
+                  <div style="width:28px;height:28px;border-radius:6px;background:var(--mock-surface);border:1px solid var(--mock-border);display:flex;align-items:center;justify-content:center;font-size:13px;">💡</div>
+                  <div style="width:28px;height:28px;border-radius:6px;background:var(--mock-surface);border:1px solid var(--mock-border);display:flex;align-items:center;justify-content:center;font-size:13px;">🌟</div>
+                  <div style="width:28px;height:28px;border-radius:6px;background:var(--mock-surface);border:1px solid var(--mock-border);display:flex;align-items:center;justify-content:center;font-size:13px;opacity:0.35;">🎯</div>
+                  <div style="width:28px;height:28px;border-radius:6px;background:var(--mock-surface);border:1px solid var(--mock-border);display:flex;align-items:center;justify-content:center;font-size:13px;opacity:0.35;">🔮</div>
+                </div>
+              </div>
+              <div style="border:1px solid var(--mock-border);border-radius:6px;padding:8px;">
+                <div style="font-size:8px;font-weight:600;color:var(--mock-text-muted);margin-bottom:4px;">이번 주 학습 현황</div>
+                <div style="display:flex;gap:12px;font-size:7px;color:var(--mock-text);margin-bottom:6px;">
+                  <span>복습 카드: <b>152장</b></span><span>노트: <b>8개</b></span><span>XP 획득: <b style="color:var(--mock-accent-amber);">+420</b></span>
+                </div>
+                <button class="mock-btn mock-btn-outline" style="font-size:7px;padding:2px 8px;">리더보드 보기 →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <aside class="slide-panel">
+          <details class="panel-section" name="panel-en-gameprofile" open>
+            <summary class="panel-section-header">🎯 액션 정의</summary>
+            <div class="panel-section-body">
+              <table class="action-table">
+                <thead><tr><th>액션</th><th>API</th><th>결과</th></tr></thead>
+                <tbody>
+                  <tr><td>프로필 로드</td><td><span class="method-label method-get">GET</span> <code>/gamification/profile</code></td><td>레벨·XP·배지·스트릭 표시</td></tr>
+                  <tr><td>배지 갤러리</td><td><span class="method-label method-get">GET</span> <code>/gamification/badges</code></td><td>배지 갤러리 이동</td></tr>
+                  <tr><td>리더보드</td><td><span class="method-label method-get">GET</span> <code>/gamification/leaderboard</code></td><td>리더보드 이동</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-en-gameprofile">
+            <summary class="panel-section-header">🚨 오류 처리</summary>
+            <div class="panel-section-body">
+              <table class="error-table">
+                <thead><tr><th>코드</th><th>상황</th><th>처리</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="status-badge status-4xx">401</span></td><td>미인증</td><td>로그인 리디렉션</td></tr>
+                  <tr><td><span class="status-badge status-5xx">500</span></td><td>서버 오류</td><td>캐시 표시 + 토스트</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-en-gameprofile">
+            <summary class="panel-section-header">📦 View Model</summary>
+            <div class="panel-section-body">
+              <ul class="vm-tree">
+                <li class="vm-node"><span class="vm-key">level</span><span class="vm-type">: number</span></li>
+                <li class="vm-node"><span class="vm-key">title</span><span class="vm-type">: string</span></li>
+                <li class="vm-node"><span class="vm-key">currentXp</span><span class="vm-type">: number</span></li>
+                <li class="vm-node"><span class="vm-key">nextLevelXp</span><span class="vm-type">: number</span></li>
+                <li class="vm-node"><span class="vm-key">streakDays</span><span class="vm-type">: number</span></li>
+                <li class="vm-node"><span class="vm-key">badges</span><span class="vm-type">: Badge[]</span></li>
+                <li class="vm-node"><span class="vm-key">weeklyStats</span><span class="vm-type">: { cards, notes, xpGained }</span></li>
+              </ul>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-en-gameprofile">
+            <summary class="panel-section-header">🔐 유효성 / 권한</summary>
+            <div class="panel-section-body">
+              <div class="perm-row"><span class="perm-badge">JWT</span> 인증 필수</div>
+              <div class="perm-row"><span class="perm-badge">ROLE_USER</span> 본인 프로필만</div>
+            </div>
+          </details>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 11. GAME-002 배지 갤러리 -->
+    <section class="slide sb-slide" data-role="ROLE_USER" data-id="game-badges" data-set="game">
+      <header class="slide-header">
+        <span class="header-title">Synapse | ROLE_USER</span>
+        <span class="header-screen-id">SCR-W-GAME-002 · 배지 갤러리</span>
+      </header>
+      <div class="slide-badges">
+        <span class="badge badge-method"><span class="method-label method-get">GET</span> /gamification/badges</span>
+        <span class="badge badge-template">game/badge-gallery</span>
+        <span class="badge badge-access">🔐 ROLE_USER</span>
+      </div>
+      <div class="slide-main">
+        <div class="slide-mockup">
+          <div class="mock-browser">
+            <div class="mock-browser-bar"><div class="mock-browser-dots"><span></span><span></span><span></span></div><div class="mock-browser-url">/profile/badges</div></div>
+            <div class="mock-browser-body">
+              <div class="mock-navbar"><div class="mock-navbar-brand">Synapse</div><a href="#">내 프로필</a><a href="#" style="font-weight:600;">배지 갤러리</a></div>
+              <div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px;">
+                <span style="font-size:7px;padding:2px 8px;border-radius:9999px;background:var(--mock-accent-amber);color:#fff;font-weight:600;">전체</span>
+                <span style="font-size:7px;padding:2px 8px;border-radius:9999px;border:1px solid var(--mock-border);color:var(--mock-text-muted);">씨앗</span>
+                <span style="font-size:7px;padding:2px 8px;border-radius:9999px;border:1px solid var(--mock-border);color:var(--mock-text-muted);">독서</span>
+                <span style="font-size:7px;padding:2px 8px;border-radius:9999px;border:1px solid var(--mock-border);color:var(--mock-text-muted);">스피드</span>
+                <span style="font-size:7px;padding:2px 8px;border-radius:9999px;border:1px solid var(--mock-border);color:var(--mock-text-muted);">마스터</span>
+                <span style="font-size:7px;padding:2px 8px;border-radius:9999px;border:1px solid var(--mock-border);color:var(--mock-text-muted);">탐험가</span>
+              </div>
+              <div style="font-size:7px;color:var(--mock-text-faint);margin-bottom:6px;">12 / 30 획득</div>
+              <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:6px;">
+                <div style="display:flex;flex-direction:column;align-items:center;gap:2px;"><div style="width:32px;height:32px;border-radius:6px;background:var(--mock-surface);border:1px solid var(--mock-border);display:flex;align-items:center;justify-content:center;font-size:16px;">🌱</div><span style="font-size:6px;color:var(--mock-text-faint);">씨앗</span></div>
+                <div style="display:flex;flex-direction:column;align-items:center;gap:2px;"><div style="width:32px;height:32px;border-radius:6px;background:var(--mock-surface);border:1px solid var(--mock-border);display:flex;align-items:center;justify-content:center;font-size:16px;">📖</div><span style="font-size:6px;color:var(--mock-text-faint);">독서가</span></div>
+                <div style="display:flex;flex-direction:column;align-items:center;gap:2px;"><div style="width:32px;height:32px;border-radius:6px;background:var(--mock-surface);border:1px solid var(--mock-border);display:flex;align-items:center;justify-content:center;font-size:16px;">⚡</div><span style="font-size:6px;color:var(--mock-text-faint);">스피드</span></div>
+                <div style="display:flex;flex-direction:column;align-items:center;gap:2px;"><div style="width:32px;height:32px;border-radius:6px;background:var(--mock-surface);border:1px solid var(--mock-border);display:flex;align-items:center;justify-content:center;font-size:16px;">🔥</div><span style="font-size:6px;color:var(--mock-text-faint);">연속7</span></div>
+                <div style="display:flex;flex-direction:column;align-items:center;gap:2px;"><div style="width:32px;height:32px;border-radius:6px;background:var(--mock-surface);border:1px solid var(--mock-border);display:flex;align-items:center;justify-content:center;font-size:16px;">🏆</div><span style="font-size:6px;color:var(--mock-text-faint);">마스터</span></div>
+                <div style="display:flex;flex-direction:column;align-items:center;gap:2px;"><div style="width:32px;height:32px;border-radius:6px;background:var(--mock-surface);border:1px solid var(--mock-border);display:flex;align-items:center;justify-content:center;font-size:16px;">💡</div><span style="font-size:6px;color:var(--mock-text-faint);">아이디어</span></div>
+                <div style="display:flex;flex-direction:column;align-items:center;gap:2px;"><div style="width:32px;height:32px;border-radius:6px;background:var(--mock-surface);border:1px solid var(--mock-border);display:flex;align-items:center;justify-content:center;font-size:16px;">🌟</div><span style="font-size:6px;color:var(--mock-text-faint);">탐험가</span></div>
+                <div style="display:flex;flex-direction:column;align-items:center;gap:2px;"><div style="width:32px;height:32px;border-radius:6px;background:var(--mock-surface);border:1px solid var(--mock-border);display:flex;align-items:center;justify-content:center;font-size:16px;">📚</div><span style="font-size:6px;color:var(--mock-text-faint);">지식왕</span></div>
+                <div style="display:flex;flex-direction:column;align-items:center;gap:2px;"><div style="width:32px;height:32px;border-radius:6px;background:var(--mock-surface);border:1px solid var(--mock-border);display:flex;align-items:center;justify-content:center;font-size:16px;">🎯</div><span style="font-size:6px;color:var(--mock-text-faint);">정확도</span></div>
+                <div style="display:flex;flex-direction:column;align-items:center;gap:2px;"><div style="width:32px;height:32px;border-radius:6px;background:var(--mock-surface);border:1px solid var(--mock-border);display:flex;align-items:center;justify-content:center;font-size:16px;">🤝</div><span style="font-size:6px;color:var(--mock-text-faint);">협력자</span></div>
+                <div style="display:flex;flex-direction:column;align-items:center;gap:2px;"><div style="width:32px;height:32px;border-radius:6px;background:var(--mock-surface);border:1px solid var(--mock-border);display:flex;align-items:center;justify-content:center;font-size:16px;">🌙</div><span style="font-size:6px;color:var(--mock-text-faint);">야행성</span></div>
+                <div style="display:flex;flex-direction:column;align-items:center;gap:2px;"><div style="width:32px;height:32px;border-radius:6px;background:var(--mock-surface);border:1px solid var(--mock-border);display:flex;align-items:center;justify-content:center;font-size:16px;">☀️</div><span style="font-size:6px;color:var(--mock-text-faint);">아침형</span></div>
+                <div style="display:flex;flex-direction:column;align-items:center;gap:2px;opacity:0.35;"><div style="width:32px;height:32px;border-radius:6px;background:var(--mock-surface);border:1px solid var(--mock-border);display:flex;align-items:center;justify-content:center;font-size:16px;">🔮</div><span style="font-size:6px;color:var(--mock-text-faint);">예언자</span></div>
+                <div style="display:flex;flex-direction:column;align-items:center;gap:2px;opacity:0.35;"><div style="width:32px;height:32px;border-radius:6px;background:var(--mock-surface);border:1px solid var(--mock-border);display:flex;align-items:center;justify-content:center;font-size:16px;">🦁</div><span style="font-size:6px;color:var(--mock-text-faint);">백수왕</span></div>
+                <div style="display:flex;flex-direction:column;align-items:center;gap:2px;opacity:0.35;"><div style="width:32px;height:32px;border-radius:6px;background:var(--mock-surface);border:1px solid var(--mock-border);display:flex;align-items:center;justify-content:center;font-size:16px;">🧠</div><span style="font-size:6px;color:var(--mock-text-faint);">두뇌왕</span></div>
+                <div style="display:flex;flex-direction:column;align-items:center;gap:2px;opacity:0.35;"><div style="width:32px;height:32px;border-radius:6px;background:var(--mock-surface);border:1px solid var(--mock-border);display:flex;align-items:center;justify-content:center;font-size:16px;">🌊</div><span style="font-size:6px;color:var(--mock-text-faint);">흐름</span></div>
+                <div style="display:flex;flex-direction:column;align-items:center;gap:2px;opacity:0.35;"><div style="width:32px;height:32px;border-radius:6px;background:var(--mock-surface);border:1px solid var(--mock-border);display:flex;align-items:center;justify-content:center;font-size:16px;">🏔️</div><span style="font-size:6px;color:var(--mock-text-faint);">정상</span></div>
+                <div style="display:flex;flex-direction:column;align-items:center;gap:2px;opacity:0.35;"><div style="width:32px;height:32px;border-radius:6px;background:var(--mock-surface);border:1px solid var(--mock-border);display:flex;align-items:center;justify-content:center;font-size:16px;">🚀</div><span style="font-size:6px;color:var(--mock-text-faint);">로켓</span></div>
+                <div style="display:flex;flex-direction:column;align-items:center;gap:2px;opacity:0.35;"><div style="width:32px;height:32px;border-radius:6px;background:var(--mock-surface);border:1px solid var(--mock-border);display:flex;align-items:center;justify-content:center;font-size:16px;">🌈</div><span style="font-size:6px;color:var(--mock-text-faint);">레인보우</span></div>
+                <div style="display:flex;flex-direction:column;align-items:center;gap:2px;opacity:0.35;"><div style="width:32px;height:32px;border-radius:6px;background:var(--mock-surface);border:1px solid var(--mock-border);display:flex;align-items:center;justify-content:center;font-size:16px;">⭐</div><span style="font-size:6px;color:var(--mock-text-faint);">별</span></div>
+                <div style="display:flex;flex-direction:column;align-items:center;gap:2px;opacity:0.35;"><div style="width:32px;height:32px;border-radius:6px;background:var(--mock-surface);border:1px solid var(--mock-border);display:flex;align-items:center;justify-content:center;font-size:16px;">🎓</div><span style="font-size:6px;color:var(--mock-text-faint);">졸업생</span></div>
+                <div style="display:flex;flex-direction:column;align-items:center;gap:2px;opacity:0.35;"><div style="width:32px;height:32px;border-radius:6px;background:var(--mock-surface);border:1px solid var(--mock-border);display:flex;align-items:center;justify-content:center;font-size:16px;">🧩</div><span style="font-size:6px;color:var(--mock-text-faint);">퍼즐러</span></div>
+                <div style="display:flex;flex-direction:column;align-items:center;gap:2px;opacity:0.35;"><div style="width:32px;height:32px;border-radius:6px;background:var(--mock-surface);border:1px solid var(--mock-border);display:flex;align-items:center;justify-content:center;font-size:16px;">🎪</div><span style="font-size:6px;color:var(--mock-text-faint);">퍼포머</span></div>
+                <div style="display:flex;flex-direction:column;align-items:center;gap:2px;opacity:0.35;"><div style="width:32px;height:32px;border-radius:6px;background:var(--mock-surface);border:1px solid var(--mock-border);display:flex;align-items:center;justify-content:center;font-size:16px;">🔑</div><span style="font-size:6px;color:var(--mock-text-faint);">키마스터</span></div>
+                <div style="display:flex;flex-direction:column;align-items:center;gap:2px;opacity:0.35;"><div style="width:32px;height:32px;border-radius:6px;background:var(--mock-surface);border:1px solid var(--mock-border);display:flex;align-items:center;justify-content:center;font-size:16px;">👑</div><span style="font-size:6px;color:var(--mock-text-faint);">왕관</span></div>
+                <div style="display:flex;flex-direction:column;align-items:center;gap:2px;opacity:0.35;"><div style="width:32px;height:32px;border-radius:6px;background:var(--mock-surface);border:1px solid var(--mock-border);display:flex;align-items:center;justify-content:center;font-size:16px;">💎</div><span style="font-size:6px;color:var(--mock-text-faint);">다이아</span></div>
+                <div style="display:flex;flex-direction:column;align-items:center;gap:2px;opacity:0.35;"><div style="width:32px;height:32px;border-radius:6px;background:var(--mock-surface);border:1px solid var(--mock-border);display:flex;align-items:center;justify-content:center;font-size:16px;">🏅</div><span style="font-size:6px;color:var(--mock-text-faint);">메달</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <aside class="slide-panel">
+          <details class="panel-section" name="panel-en-gamebadges" open>
+            <summary class="panel-section-header">🎯 액션 정의</summary>
+            <div class="panel-section-body">
+              <table class="action-table">
+                <thead><tr><th>액션</th><th>API</th><th>결과</th></tr></thead>
+                <tbody>
+                  <tr><td>배지 목록 로드</td><td><span class="method-label method-get">GET</span> <code>/gamification/badges</code></td><td>전체 배지 상태 표시</td></tr>
+                  <tr><td>카테고리 필터</td><td>클라이언트</td><td>해당 카테고리만 표시</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-en-gamebadges">
+            <summary class="panel-section-header">🚨 오류 처리</summary>
+            <div class="panel-section-body">
+              <table class="error-table">
+                <thead><tr><th>코드</th><th>상황</th><th>처리</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="status-badge status-4xx">401</span></td><td>미인증</td><td>로그인 리디렉션</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-en-gamebadges">
+            <summary class="panel-section-header">📦 View Model</summary>
+            <div class="panel-section-body">
+              <ul class="vm-tree">
+                <li class="vm-node"><span class="vm-key">badges</span><span class="vm-type">: Badge[] (obtained + locked)</span></li>
+                <li class="vm-node"><span class="vm-key">totalCount</span><span class="vm-type">: 30</span></li>
+                <li class="vm-node"><span class="vm-key">obtainedCount</span><span class="vm-type">: number</span></li>
+                <li class="vm-node"><span class="vm-key">activeCategory</span><span class="vm-type">: string | null</span></li>
+              </ul>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-en-gamebadges">
+            <summary class="panel-section-header">🔐 유효성 / 권한</summary>
+            <div class="panel-section-body">
+              <div class="perm-row"><span class="perm-badge">JWT</span> 인증 필수</div>
+              <div class="perm-row"><span class="perm-badge">ROLE_USER</span> 본인 배지만</div>
+            </div>
+          </details>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 12. GAME-003 리더보드 -->
+    <section class="slide sb-slide" data-role="ROLE_USER" data-id="game-leaderboard" data-set="game">
+      <header class="slide-header">
+        <span class="header-title">Synapse | ROLE_USER</span>
+        <span class="header-screen-id">SCR-W-GAME-003 · 리더보드</span>
+      </header>
+      <div class="slide-badges">
+        <span class="badge badge-method"><span class="method-label method-get">GET</span> /gamification/leaderboard</span>
+        <span class="badge badge-template">game/leaderboard</span>
+        <span class="badge badge-access">🔐 ROLE_USER</span>
+      </div>
+      <div class="slide-main">
+        <div class="slide-mockup">
+          <div class="mock-browser">
+            <div class="mock-browser-bar"><div class="mock-browser-dots"><span></span><span></span><span></span></div><div class="mock-browser-url">/gamification/leaderboard</div></div>
+            <div class="mock-browser-body">
+              <div class="mock-navbar"><div class="mock-navbar-brand">Synapse</div><a href="#">내 프로필</a><a href="#" style="font-weight:600;">리더보드</a></div>
+              <div style="display:flex;gap:0;border-bottom:2px solid var(--mock-border);margin-bottom:8px;">
+                <div style="font-size:8px;padding:4px 10px;border-bottom:2px solid var(--mock-accent-amber);margin-bottom:-2px;font-weight:600;color:var(--mock-accent-amber);">전체</div>
+                <div style="font-size:8px;padding:4px 10px;color:var(--mock-text-faint);">그룹</div>
+                <div style="font-size:8px;padding:4px 10px;color:var(--mock-text-faint);">주간</div>
+                <div style="font-size:8px;padding:4px 10px;color:var(--mock-text-faint);">월간</div>
+              </div>
+              <div style="border:1px solid var(--mock-border);border-radius:6px;overflow:hidden;">
+                <table style="width:100%;border-collapse:collapse;font-size:7px;">
+                  <thead><tr style="background:var(--mock-surface);border-bottom:1px solid var(--mock-border);"><th style="padding:5px 8px;text-align:left;font-weight:600;color:var(--mock-text-muted);">순위</th><th style="padding:5px 8px;text-align:left;font-weight:600;color:var(--mock-text-muted);">사용자</th><th style="padding:5px 8px;text-align:right;font-weight:600;color:var(--mock-text-muted);">XP</th></tr></thead>
+                  <tbody>
+                    <tr style="border-bottom:1px solid var(--mock-border);"><td style="padding:5px 8px;font-weight:600;">🥇 1</td><td style="padding:5px 8px;">최상위자</td><td style="padding:5px 8px;text-align:right;color:var(--mock-text-muted);">12,840</td></tr>
+                    <tr style="border-bottom:1px solid var(--mock-border);"><td style="padding:5px 8px;font-weight:600;">🥈 2</td><td style="padding:5px 8px;">홍길동</td><td style="padding:5px 8px;text-align:right;color:var(--mock-text-muted);">11,200</td></tr>
+                    <tr style="border-bottom:1px solid var(--mock-border);"><td style="padding:5px 8px;font-weight:600;">🥉 3</td><td style="padding:5px 8px;">김개발</td><td style="padding:5px 8px;text-align:right;color:var(--mock-text-muted);">9,750</td></tr>
+                    <tr style="border-bottom:1px solid var(--mock-border);"><td style="padding:5px 8px;">4</td><td style="padding:5px 8px;">이학습</td><td style="padding:5px 8px;text-align:right;color:var(--mock-text-muted);">8,420</td></tr>
+                    <tr style="border-bottom:1px solid var(--mock-border);"><td style="padding:5px 8px;">5</td><td style="padding:5px 8px;">박메모</td><td style="padding:5px 8px;text-align:right;color:var(--mock-text-muted);">7,980</td></tr>
+                    <tr style="border-bottom:1px solid var(--mock-border);"><td style="padding:5px 8px;">6</td><td style="padding:5px 8px;">최노트</td><td style="padding:5px 8px;text-align:right;color:var(--mock-text-muted);">6,340</td></tr>
+                    <tr style="border-bottom:1px solid var(--mock-border);background:var(--mock-primary-light);"><td style="padding:5px 8px;font-weight:700;">7 <span style="font-size:6px;color:var(--mock-accent-amber);">나</span></td><td style="padding:5px 8px;font-weight:600;">김시냅스</td><td style="padding:5px 8px;text-align:right;font-weight:600;color:var(--mock-accent-amber);">3,240</td></tr>
+                    <tr style="border-bottom:1px solid var(--mock-border);"><td style="padding:5px 8px;">8</td><td style="padding:5px 8px;">정복습</td><td style="padding:5px 8px;text-align:right;color:var(--mock-text-muted);">2,810</td></tr>
+                    <tr style="border-bottom:1px solid var(--mock-border);"><td style="padding:5px 8px;">9</td><td style="padding:5px 8px;">강카드</td><td style="padding:5px 8px;text-align:right;color:var(--mock-text-muted);">2,100</td></tr>
+                    <tr><td style="padding:5px 8px;">10</td><td style="padding:5px 8px;">윤그래프</td><td style="padding:5px 8px;text-align:right;color:var(--mock-text-muted);">1,560</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+        <aside class="slide-panel">
+          <details class="panel-section" name="panel-en-gameleaderboard" open>
+            <summary class="panel-section-header">🎯 액션 정의</summary>
+            <div class="panel-section-body">
+              <table class="action-table">
+                <thead><tr><th>액션</th><th>API</th><th>결과</th></tr></thead>
+                <tbody>
+                  <tr><td>전체 탭</td><td><span class="method-label method-get">GET</span> <code>/gamification/leaderboard?type=all</code></td><td>전체 순위</td></tr>
+                  <tr><td>그룹 탭</td><td><span class="method-label method-get">GET</span> <code>?type=group</code></td><td>그룹 내 순위</td></tr>
+                  <tr><td>주간/월간</td><td><span class="method-label method-get">GET</span> <code>?type=weekly|monthly</code></td><td>기간별 순위</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-en-gameleaderboard">
+            <summary class="panel-section-header">🚨 오류 처리</summary>
+            <div class="panel-section-body">
+              <table class="error-table">
+                <thead><tr><th>코드</th><th>상황</th><th>처리</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="status-badge status-5xx">500</span></td><td>Redis 장애</td><td>"일시적 오류" + 캐시</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-en-gameleaderboard">
+            <summary class="panel-section-header">📦 View Model</summary>
+            <div class="panel-section-body">
+              <ul class="vm-tree">
+                <li class="vm-node"><span class="vm-key">entries</span><span class="vm-type">: LeaderboardEntry[] (rank, name, score, isMe)</span></li>
+                <li class="vm-node"><span class="vm-key">myRank</span><span class="vm-type">: number</span></li>
+                <li class="vm-node"><span class="vm-key">activeTab</span><span class="vm-type">: 'all'|'group'|'weekly'|'monthly'</span></li>
+              </ul>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-en-gameleaderboard">
+            <summary class="panel-section-header">🔐 유효성 / 권한</summary>
+            <div class="panel-section-body">
+              <div class="perm-row"><span class="perm-badge">JWT</span> 인증 필수</div>
+              <div class="perm-row"><span class="perm-badge">CACHE</span> Redis 100ms 목표</div>
+            </div>
+          </details>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 13. GAME-004 레벨업 모달 -->
+    <section class="slide sb-slide" data-role="ROLE_USER" data-id="game-levelup" data-set="game">
+      <header class="slide-header">
+        <span class="header-title">Synapse | ROLE_USER</span>
+        <span class="header-screen-id">SCR-W-GAME-004 · 레벨업 축하 모달</span>
+      </header>
+      <div class="slide-badges">
+        <span class="badge badge-template">game/levelup-modal</span>
+        <span class="badge badge-access">🔐 ROLE_USER</span>
+        <span class="badge" style="background:var(--mock-surface);color:var(--mock-text-muted);border:1px solid var(--mock-border);">UI 상태 전용</span>
+      </div>
+      <div class="slide-main">
+        <div class="slide-mockup">
+          <div class="mock-browser">
+            <div class="mock-browser-bar"><div class="mock-browser-dots"><span></span><span></span><span></span></div><div class="mock-browser-url">/cards/review (레벨업 이벤트)</div></div>
+            <div class="mock-browser-body" style="position:relative;">
+              <div style="filter:blur(2px);opacity:0.35;padding:8px;font-size:7px;">
+                <div style="font-size:9px;font-weight:600;margin-bottom:6px;">복습 세션 결과</div>
+                <div>정확도: 91% · 카드 25장</div>
+              </div>
+              <div style="position:absolute;inset:0;background:rgba(28,25,23,0.5);display:flex;align-items:center;justify-content:center;">
+                <div style="background:var(--mock-bg);border:1px solid var(--mock-border);border-radius:8px;padding:18px;width:200px;text-align:center;box-shadow:0 12px 32px rgba(0,0,0,0.25);">
+                  <div style="width:60px;height:60px;border-radius:50%;background:var(--mock-surface);border:2px solid var(--mock-accent-amber);display:flex;align-items:center;justify-content:center;margin:0 auto 10px;">
+                    <span style="font-size:22px;font-weight:700;color:var(--mock-accent-amber);font-family:'Fraunces',serif;">7</span>
+                  </div>
+                  <div style="font-size:13px;font-weight:600;color:var(--mock-text);font-family:'Fraunces',serif;margin-bottom:4px;">레벨 7 달성!</div>
+                  <div style="font-size:9px;font-weight:500;color:var(--mock-accent-amber);margin-bottom:10px;">지식 탐험가</div>
+                  <div style="font-size:7px;color:var(--mock-text-faint);margin-bottom:12px;">+200 XP 보너스 적립</div>
+                  <button class="mock-btn mock-btn-primary" style="width:100%;font-size:8px;">확인</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <aside class="slide-panel">
+          <details class="panel-section" name="panel-en-gamelevelup" open>
+            <summary class="panel-section-header">🎯 액션 정의</summary>
+            <div class="panel-section-body">
+              <table class="action-table">
+                <thead><tr><th>액션</th><th>트리거</th><th>결과</th></tr></thead>
+                <tbody>
+                  <tr><td>모달 표시</td><td>XP 임계치 초과</td><td>레벨업 모달 오버레이</td></tr>
+                  <tr><td>확인</td><td>클라이언트</td><td>모달 닫힘 + 프로필 갱신</td></tr>
+                  <tr><td>자동 닫힘</td><td>2초 타임아웃</td><td>fade-out</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-en-gamelevelup">
+            <summary class="panel-section-header">🚨 오류 처리</summary>
+            <div class="panel-section-body">
+              <table class="error-table">
+                <thead><tr><th>상황</th><th>처리</th></tr></thead>
+                <tbody>
+                  <tr><td>중복 레벨업</td><td>1회만 표시 (dedup)</td></tr>
+                  <tr><td>reduced-motion</td><td>즉시 표시</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-en-gamelevelup">
+            <summary class="panel-section-header">📦 View Model</summary>
+            <div class="panel-section-body">
+              <ul class="vm-tree">
+                <li class="vm-node"><span class="vm-key">newLevel</span><span class="vm-type">: number</span></li>
+                <li class="vm-node"><span class="vm-key">newTitle</span><span class="vm-type">: string</span></li>
+                <li class="vm-node"><span class="vm-key">xpBonus</span><span class="vm-type">: number</span></li>
+                <li class="vm-node"><span class="vm-key">visible</span><span class="vm-type">: boolean</span></li>
+              </ul>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-en-gamelevelup">
+            <summary class="panel-section-header">🔐 유효성 / 권한</summary>
+            <div class="panel-section-body">
+              <div class="perm-row"><span class="perm-badge">JWT</span> 인증 필수 (WebSocket)</div>
+              <div class="perm-row"><span class="perm-badge">ROLE_USER</span> 본인 이벤트만</div>
+            </div>
+          </details>
+        </aside>
+      </div>
+    </section>
+
   </div>
   <div id="toc-overlay" class="toc-overlay"></div>
   <nav id="toc-sidebar" class="toc-sidebar">
