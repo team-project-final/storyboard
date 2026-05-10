@@ -60,21 +60,25 @@
                   <h3 class="mock-card-title">📚 프로그래밍</h3>
                   <p class="mock-card-text" style="font-size:8px;">카드 48장 · 오늘 복습 12장</p>
                   <div class="mock-xp-bar"><div class="mock-xp-fill" style="width:68%;"></div></div>
+                  <p class="mock-card-text" style="font-size:7px;color:var(--mock-text-muted);">진행도 68%</p>
                 </div>
                 <div class="mock-card">
                   <h3 class="mock-card-title">🧠 머신러닝</h3>
                   <p class="mock-card-text" style="font-size:8px;">카드 32장 · 오늘 복습 8장</p>
                   <div class="mock-xp-bar"><div class="mock-xp-fill" style="width:45%;"></div></div>
+                  <p class="mock-card-text" style="font-size:7px;color:var(--mock-text-muted);">진행도 45%</p>
                 </div>
                 <div class="mock-card">
                   <h3 class="mock-card-title">🌐 네트워크</h3>
                   <p class="mock-card-text" style="font-size:8px;">카드 25장 · 오늘 복습 5장</p>
                   <div class="mock-xp-bar"><div class="mock-xp-fill" style="width:82%;"></div></div>
+                  <p class="mock-card-text" style="font-size:7px;color:var(--mock-text-muted);">진행도 82%</p>
                 </div>
                 <div class="mock-card">
                   <h3 class="mock-card-title">☁️ AWS</h3>
                   <p class="mock-card-text" style="font-size:8px;">카드 60장 · 오늘 복습 0장</p>
                   <div class="mock-xp-bar"><div class="mock-xp-fill" style="width:20%;"></div></div>
+                  <p class="mock-card-text" style="font-size:7px;color:var(--mock-text-muted);">진행도 20%</p>
                 </div>
               </div>
             </div>
@@ -89,7 +93,8 @@
                 <tbody>
                   <tr><td>덱 목록 로드</td><td><span class="method-label method-get">GET</span> <code>/decks</code></td><td>덱 + 진행도 목록</td></tr>
                   <tr><td>덱 클릭</td><td><span class="method-label method-get">GET</span> <code>/decks/{id}/cards</code></td><td>카드 목록 이동</td></tr>
-                  <tr><td>새 덱 생성</td><td><span class="method-label method-post">POST</span> <code>/decks</code></td><td>덱 생성</td></tr>
+                  <tr><td>새 덱 생성</td><td><span class="method-label method-post">POST</span> <code>/decks</code></td><td>덱 생성 후 목록 갱신</td></tr>
+                  <tr><td>복습 시작</td><td><span class="method-label method-get">GET</span> <code>/reviews/queue?deckId={id}</code></td><td>복습 화면 이동</td></tr>
                 </tbody>
               </table>
             </div>

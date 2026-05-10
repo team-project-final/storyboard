@@ -339,6 +339,8 @@ body { font-family: var(--shell-font-sans); color: var(--shell-text); }
 .mock-status-todo  { background: var(--mock-border); color: var(--mock-text-muted); }
 .mock-status-doing { background: var(--mock-info); color: #fff; }
 .mock-status-done  { background: var(--mock-success); color: #fff; }
+.mock-status-success { background: var(--mock-success); color: #fff; }
+.mock-status-info    { background: var(--mock-info); color: #fff; }
 
 .mock-annotation {
   display: inline-grid; place-items: center;
@@ -386,7 +388,7 @@ body { font-family: var(--shell-font-sans); color: var(--shell-text); }
   overflow: hidden;
   margin: 4px 0;
 }
-.mock-xp-bar-fill {
+.mock-xp-fill {
   background: var(--mock-primary);
   height: 100%;
   transition: width 300ms ease-out;
