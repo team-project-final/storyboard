@@ -15,7 +15,7 @@
     if (!stage) return;
     const sx = stage.clientWidth / 960;
     const sy = stage.clientHeight / 540;
-    const scale = Math.min(sx, sy, 1);
+    const scale = Math.min(sx, sy);
     document.documentElement.style.setProperty('--slide-scale', String(scale));
   }
 
