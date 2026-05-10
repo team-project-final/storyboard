@@ -161,6 +161,12 @@
   // 11. 인터랙티브 액션 핸들러
   function handleAction(action) {
     if (!action) return;
+    // Support chained actions: "state:auth=loggedin,goto:dash-01,toast:success:환영합니다"
+    action.split(',').forEach(a => runSingleAction(a.trim()));
+  }
+
+  function runSingleAction(action) {
+    if (!action) return;
     const [type, ...rest] = action.split(':');
     const arg = rest.join(':');
     switch (type) {
@@ -186,6 +192,44 @@
       }
       case 'close-modal': {
         $$('.sim-modal-backdrop.active').forEach(m => m.classList.remove('active'));
+        break;
+      }
+      case 'reveal': {
+        const front = document.getElementById('flashcard-front');
+        const back = document.getElementById('flashcard-back');
+        const aFront = document.getElementById('rev-actions-front');
+        const aBack = document.getElementById('rev-actions-back');
+        if (front) front.style.display = 'none';
+        if (back) back.style.display = 'block';
+        if (aFront) aFront.style.display = 'none';
+        if (aBack) aBack.style.display = 'flex';
+        break;
+      }
+      case 'rate': {
+        const progEl = document.getElementById('rev-progress');
+        if (!progEl) break;
+        const cur = parseInt(progEl.textContent, 10);
+        if (cur >= 12) {
+          handleAction('state:reviewProgress=complete,goto:card-06');
+        } else {
+          progEl.textContent = String(cur + 1);
+          const front = document.getElementById('flashcard-front');
+          const back = document.getElementById('flashcard-back');
+          const aFront = document.getElementById('rev-actions-front');
+          const aBack = document.getElementById('rev-actions-back');
+          if (front) front.style.display = 'grid';
+          if (back) back.style.display = 'none';
+          if (aFront) aFront.style.display = 'block';
+          if (aBack) aBack.style.display = 'none';
+        }
+        break;
+      }
+      case 'ai-generate': {
+        showToast('info', 'AI가 카드를 만들고 있어요...');
+        setTimeout(() => {
+          const preview = document.getElementById('ai-preview');
+          if (preview) preview.style.display = 'block';
+        }, 1500);
         break;
       }
     }
@@ -265,5 +309,5 @@
   }
 
   // 외부 노출 (디버깅)
-  window.SBEngine = { showSlide, applyRoleFilter, next, prev, handleAction };
+  window.SBEngine = { showSlide, applyRoleFilter, next, prev, handleAction, runSingleAction };
 })();

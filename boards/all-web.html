@@ -60,7 +60,8 @@
         <span class="badge badge-access">🌐 Public</span>
       </div>
       <div class="slide-main">
-        <div class="slide-mockup">
+        <div class="slide-mockup" style="position:relative;">
+          <div class="sim-mode-badge">🎮 인터랙티브</div>
           <div class="mock-browser">
             <div class="mock-browser-bar"><div class="mock-browser-dots"><span></span><span></span><span></span></div><div class="mock-browser-url">/login</div></div>
             <div class="mock-browser-body" style="display:flex;justify-content:center;align-items:center;min-height:340px;">
@@ -68,7 +69,7 @@
                 <h3 class="mock-card-title" style="text-align:center;">Synapse 로그인</h3>
                 <div class="mock-form-group"><label class="mock-form-label">이메일</label><input class="mock-form-input" type="email" placeholder="you@example.com"></div>
                 <div class="mock-form-group"><label class="mock-form-label">비밀번호</label><input class="mock-form-input" type="password" placeholder="••••••••"></div>
-                <button class="mock-btn mock-btn-primary" style="width:100%;margin-top:6px;">로그인</button>
+                <button class="mock-btn mock-btn-primary sim-clickable" style="width:100%;margin-top:6px;" data-action="state:auth=loggedin,toast:success:환영합니다,goto:dash-01">로그인</button>
                 <div style="text-align:center;color:var(--mock-text-faint);font-size:8px;margin:6px 0;">또는</div>
                 <button class="mock-btn mock-btn-outline" style="width:100%;margin-bottom:4px;">GitHub로 계속</button>
                 <button class="mock-btn mock-btn-outline" style="width:100%;">Google로 계속</button>
@@ -475,7 +476,8 @@
         <span class="badge badge-access">🔐 ROLE_USER</span>
       </div>
       <div class="slide-main">
-        <div class="slide-mockup">
+        <div class="slide-mockup" style="position:relative;">
+          <div class="sim-mode-badge">🎮 인터랙티브</div>
           <div class="mock-browser">
             <div class="mock-browser-bar">
               <div class="mock-browser-dots"><span></span><span></span><span></span></div>
@@ -489,7 +491,7 @@
               <div class="mock-card" style="margin-bottom:6px;">
                 <h3 class="mock-card-title">📚 오늘의 복습</h3>
                 <p class="mock-card-text">복습 카드 25장 (대기 15 · 학습 5 · 새 5)</p>
-                <button class="mock-btn mock-btn-primary" style="margin-top:4px;">▶ 복습 시작하기</button>
+                <button class="mock-btn mock-btn-primary sim-clickable" style="margin-top:4px;" data-action="goto:card-05">▶ 복습 시작하기</button>
               </div>
               <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
                 <div class="mock-card">
@@ -903,7 +905,8 @@
         <span class="badge badge-access">🔐 ROLE_USER</span>
       </div>
       <div class="slide-main">
-        <div class="slide-mockup">
+        <div class="slide-mockup" style="position:relative;">
+          <div class="sim-mode-badge">🎮 인터랙티브</div>
           <div class="mock-browser">
             <div class="mock-browser-bar"><div class="mock-browser-dots"><span></span><span></span><span></span></div><div class="mock-browser-url">/notes/abc123/edit</div></div>
             <div class="mock-browser-body" style="padding:0;">
@@ -949,7 +952,7 @@
                   </div>
                   <div style="font-size:7px;color:var(--mock-text-muted);font-weight:600;margin-bottom:4px;">▶ 이 노트가 참조하는 노트 (2)</div>
                   <div style="font-size:7px;color:var(--mock-text-faint);">• 과적합<br>• 가중치</div>
-                  <button class="mock-btn mock-btn-outline" style="width:100%;margin-top:6px;font-size:7px;">🤖 AI 카드 생성</button>
+                  <button class="mock-btn mock-btn-primary sim-clickable" style="width:100%;margin-top:6px;font-size:7px;" data-action="goto:card-04">🤖 AI 카드 생성</button>
                 </div>
               </div>
             </div>
@@ -1127,7 +1130,8 @@
         <span class="badge badge-access">🔐 ROLE_USER</span>
       </div>
       <div class="slide-main">
-        <div class="slide-mockup">
+        <div class="slide-mockup" style="position:relative;">
+          <div class="sim-mode-badge">🎮 인터랙티브</div>
           <div class="mock-browser">
             <div class="mock-browser-bar"><div class="mock-browser-dots"><span></span><span></span><span></span></div><div class="mock-browser-url">/notes/abc123</div></div>
             <div class="mock-browser-body" style="padding:0;">
@@ -1436,7 +1440,8 @@
         <span class="badge badge-access">🔐 ROLE_USER</span>
       </div>
       <div class="slide-main">
-        <div class="slide-mockup">
+        <div class="slide-mockup" style="position:relative;">
+          <div class="sim-mode-badge">🎮 인터랙티브</div>
           <div class="mock-browser">
             <div class="mock-browser-bar"><div class="mock-browser-dots"><span></span><span></span><span></span></div><div class="mock-browser-url">/cards/decks</div></div>
             <div class="mock-browser-body">
@@ -1722,7 +1727,8 @@
         <span class="badge badge-access">🔐 ROLE_USER</span>
       </div>
       <div class="slide-main">
-        <div class="slide-mockup">
+        <div class="slide-mockup" style="position:relative;">
+          <div class="sim-mode-badge">🎮 인터랙티브</div>
           <div class="mock-browser">
             <div class="mock-browser-bar"><div class="mock-browser-dots"><span></span><span></span><span></span></div><div class="mock-browser-url">/cards/ai-generate</div></div>
             <div class="mock-browser-body">
@@ -1736,18 +1742,20 @@
                 <input type="range" min="1" max="20" value="5" style="width:100%;margin-top:2px;" readonly>
                 <div style="display:flex;justify-content:space-between;font-size:7px;color:var(--mock-text-faint);"><span>1</span><span>20</span></div>
               </div>
-              <button class="mock-btn mock-btn-primary" style="width:100%;margin-bottom:8px;font-size:9px;">✨ 생성</button>
-              <div style="font-size:8px;color:var(--mock-text-muted);margin-bottom:4px;">미리보기 (5장)</div>
-              <div style="display:flex;flex-direction:column;gap:3px;">
-                <div class="mock-card" style="padding:4px 6px;"><span style="font-size:8px;"><strong>Q:</strong> L1 정규화(Lasso)의 특징은?</span></div>
-                <div class="mock-card" style="padding:4px 6px;"><span style="font-size:8px;"><strong>Q:</strong> L2 정규화(Ridge)와 L1의 차이는?</span></div>
-                <div class="mock-card" style="padding:4px 6px;"><span style="font-size:8px;"><strong>Q:</strong> 드롭아웃이란 무엇인가?</span></div>
-                <div class="mock-card" style="padding:4px 6px;"><span style="font-size:8px;"><strong>Q:</strong> 과적합(Overfitting) 정의는?</span></div>
-                <div class="mock-card" style="padding:4px 6px;"><span style="font-size:8px;"><strong>Q:</strong> 정규화가 필요한 이유는?</span></div>
-              </div>
-              <div style="display:flex;gap:4px;margin-top:6px;justify-content:flex-end;">
-                <button class="mock-btn mock-btn-outline" style="font-size:8px;">재생성</button>
-                <button class="mock-btn mock-btn-primary" style="font-size:8px;">저장</button>
+              <button class="mock-btn mock-btn-primary sim-clickable" style="width:100%;margin-bottom:8px;font-size:9px;" data-action="ai-generate">✨ 생성</button>
+              <div id="ai-preview" style="display:none;">
+                <div style="font-size:8px;color:var(--mock-text-muted);margin-bottom:4px;">미리보기 (5장)</div>
+                <div style="display:flex;flex-direction:column;gap:3px;">
+                  <div class="mock-card" style="padding:4px 6px;"><span style="font-size:8px;"><strong>Q:</strong> L1 정규화(Lasso)의 특징은?</span></div>
+                  <div class="mock-card" style="padding:4px 6px;"><span style="font-size:8px;"><strong>Q:</strong> L2 정규화(Ridge)와 L1의 차이는?</span></div>
+                  <div class="mock-card" style="padding:4px 6px;"><span style="font-size:8px;"><strong>Q:</strong> 드롭아웃이란 무엇인가?</span></div>
+                  <div class="mock-card" style="padding:4px 6px;"><span style="font-size:8px;"><strong>Q:</strong> 과적합(Overfitting) 정의는?</span></div>
+                  <div class="mock-card" style="padding:4px 6px;"><span style="font-size:8px;"><strong>Q:</strong> 정규화가 필요한 이유는?</span></div>
+                </div>
+                <div style="display:flex;gap:4px;margin-top:6px;justify-content:flex-end;">
+                  <button class="mock-btn mock-btn-outline" style="font-size:8px;">재생성</button>
+                  <button class="mock-btn mock-btn-primary sim-clickable" style="font-size:8px;" data-action="toast:success:5장이 저장되었습니다,goto:card-deck-01">모두 저장</button>
+                </div>
               </div>
             </div>
           </div>
@@ -1812,25 +1820,30 @@
         <span class="badge badge-access">🔐 ROLE_USER</span>
       </div>
       <div class="slide-main">
-        <div class="slide-mockup">
+        <div class="slide-mockup" style="position:relative;">
+          <div class="sim-mode-badge">🎮 인터랙티브</div>
           <div class="mock-browser">
             <div class="mock-browser-bar"><div class="mock-browser-dots"><span></span><span></span><span></span></div><div class="mock-browser-url">/review/session/abc123</div></div>
             <div class="mock-browser-body" style="display:flex;flex-direction:column;align-items:center;">
-              <div style="display:flex;justify-content:space-between;width:100%;font-size:8px;color:var(--mock-text-muted);margin-bottom:8px;">
-                <span>[×] 세션 종료</span>
-                <span>덱: 프로그래밍 &nbsp;·&nbsp; <strong>10 / 25</strong></span>
-              </div>
-              <div class="mock-xp-bar" style="width:100%;margin-bottom:10px;"><div class="mock-xp-fill" style="width:40%;"></div></div>
-              <div class="mock-flashcard" style="width:88%;min-height:80px;display:flex;align-items:center;justify-content:center;text-align:center;margin-bottom:8px;">
+              <div style="font-size:8px;color:var(--mock-text-muted);align-self:flex-end;">덱: 프로그래밍 · <span id="rev-progress">10</span> / 25</div>
+              <div class="mock-flashcard" id="flashcard-front" style="width:80%;margin:12px 0;">
                 TCP와 UDP의 주요 차이점은?
               </div>
-              <div style="font-size:7px;color:var(--mock-text-muted);margin-bottom:8px;">출처: TCP/UDP 비교 노트 📄</div>
-              <button class="mock-btn mock-btn-outline" style="margin-bottom:10px;">👁 답 보기</button>
-              <div style="display:flex;gap:4px;width:100%;">
-                <button class="mock-btn" style="flex:1;font-size:8px;background:#fee2e2;border-color:#fca5a5;">Again<br><span style="font-size:6px;">&lt;1분</span></button>
-                <button class="mock-btn" style="flex:1;font-size:8px;background:#fef9c3;border-color:#fde047;">Hard<br><span style="font-size:6px;">3일</span></button>
-                <button class="mock-btn mock-btn-primary" style="flex:1;font-size:8px;">Good<br><span style="font-size:6px;">7일</span></button>
-                <button class="mock-btn" style="flex:1;font-size:8px;background:#dcfce7;border-color:#86efac;">Easy<br><span style="font-size:6px;">14일</span></button>
+              <div class="mock-flashcard" id="flashcard-back" style="width:80%;margin:12px 0;display:none;text-align:left;font-family:var(--mock-font-body);font-size:9px;">
+                <strong>A:</strong>
+                <ul style="margin:4px 0;padding-left:14px;">
+                  <li>TCP: 연결 지향, 신뢰성 보장, 순서 보장</li>
+                  <li>UDP: 비연결, 빠른 속도, 순서 미보장</li>
+                </ul>
+              </div>
+              <div id="rev-actions-front">
+                <button class="mock-btn mock-btn-outline sim-clickable" data-action="reveal:answer">👁 답 보기</button>
+              </div>
+              <div id="rev-actions-back" style="display:none;gap:4px;">
+                <button class="mock-btn sim-clickable" data-action="rate:1">Again</button>
+                <button class="mock-btn sim-clickable" data-action="rate:2">Hard</button>
+                <button class="mock-btn mock-btn-primary sim-clickable" data-action="rate:3">Good</button>
+                <button class="mock-btn sim-clickable" data-action="rate:4">Easy</button>
               </div>
             </div>
           </div>
@@ -1896,7 +1909,8 @@
         <span class="badge badge-access">🔐 ROLE_USER</span>
       </div>
       <div class="slide-main">
-        <div class="slide-mockup">
+        <div class="slide-mockup" style="position:relative;">
+          <div class="sim-mode-badge">🎮 인터랙티브</div>
           <div class="mock-browser">
             <div class="mock-browser-bar"><div class="mock-browser-dots"><span></span><span></span><span></span></div><div class="mock-browser-url">/review/session/abc123/result</div></div>
             <div class="mock-browser-body" style="text-align:center;">
@@ -2290,7 +2304,8 @@
         <span class="badge badge-access">🔐 ROLE_USER</span>
       </div>
       <div class="slide-main">
-        <div class="slide-mockup">
+        <div class="slide-mockup" style="position:relative;">
+          <div class="sim-mode-badge">🎮 인터랙티브</div>
           <div class="mock-browser">
             <div class="mock-browser-bar"><div class="mock-browser-dots"><span></span><span></span><span></span></div><div class="mock-browser-url">/search?q=정규화&amp;mode=hybrid</div></div>
             <div class="mock-browser-body">
@@ -2302,7 +2317,7 @@
               </div>
               <div style="font-size:7px;color:var(--mock-text-muted);margin-bottom:6px;">결과 5건 · 0.12s</div>
               <div style="display:flex;flex-direction:column;gap:6px;">
-                <div class="mock-card" style="padding:6px;">
+                <div class="mock-card sim-clickable" style="padding:6px;cursor:pointer;" data-action="goto:note-01-D">
                   <div style="display:flex;justify-content:space-between;"><span style="font-size:9px;font-weight:600;">📄 ML 정규화 기법</span><span class="mock-tag" style="font-size:7px;">노트</span></div>
                   <p style="font-size:7px;color:var(--mock-text-muted);margin:2px 0 0;">...과적합 방지를 위한 <mark style="background:#fef08a;padding:0 1px;">정규화</mark> 기법들을 정리한다. L1, L2...</p>
                 </div>
@@ -2481,7 +2496,8 @@
         <span class="badge badge-access">🔐 ROLE_USER</span>
       </div>
       <div class="slide-main">
-        <div class="slide-mockup">
+        <div class="slide-mockup" style="position:relative;">
+          <div class="sim-mode-badge">🎮 인터랙티브</div>
           <div class="mock-browser">
             <div class="mock-browser-bar"><div class="mock-browser-dots"><span></span><span></span><span></span></div><div class="mock-browser-url">/billing/plans</div></div>
             <div class="mock-browser-body">
@@ -2516,7 +2532,7 @@
                     <li>첨부파일 2GB</li>
                     <li>그룹 5개</li>
                   </ul>
-                  <button class="mock-btn mock-btn-primary" style="width:100%;font-size:7px;">업그레이드</button>
+                  <button class="mock-btn mock-btn-primary sim-clickable" style="width:100%;font-size:7px;" data-action="modal:checkout-modal">Pro 구독</button>
                 </div>
                 <!-- Team -->
                 <div class="mock-card" style="text-align:center;">
@@ -5764,6 +5780,21 @@
       </div>
     </section>
 
+
+    <div id="checkout-modal" class="sim-modal-backdrop">
+      <div class="sim-modal">
+        <h3 style="font-family:var(--mock-font-display);margin:0 0 12px;color:var(--mock-text);">Pro 결제</h3>
+        <div class="mock-form-group"><label class="mock-form-label">카드 번호</label><input class="mock-form-input" type="text" placeholder="4242 4242 4242 4242"></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <div class="mock-form-group"><label class="mock-form-label">만료</label><input class="mock-form-input" type="text" placeholder="12/28"></div>
+          <div class="mock-form-group"><label class="mock-form-label">CVC</label><input class="mock-form-input" type="text" placeholder="123"></div>
+        </div>
+        <div style="display:flex;gap:6px;justify-content:flex-end;margin-top:12px;">
+          <button class="mock-btn sim-clickable" data-action="close-modal">취소</button>
+          <button class="mock-btn mock-btn-primary sim-clickable" data-action="state:plan=pro,close-modal,toast:success:Pro 활성화 완료,goto:dash-01">결제</button>
+        </div>
+      </div>
+    </div>
 
   </div>
 

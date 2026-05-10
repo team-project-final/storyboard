@@ -315,25 +315,30 @@
         <span class="badge badge-access">🔐 ROLE_USER</span>
       </div>
       <div class="slide-main">
-        <div class="slide-mockup">
+        <div class="slide-mockup" style="position:relative;">
+          <div class="sim-mode-badge">🎮 인터랙티브</div>
           <div class="mock-browser">
             <div class="mock-browser-bar"><div class="mock-browser-dots"><span></span><span></span><span></span></div><div class="mock-browser-url">/review/session/abc123</div></div>
             <div class="mock-browser-body" style="display:flex;flex-direction:column;align-items:center;">
-              <div style="display:flex;justify-content:space-between;width:100%;font-size:8px;color:var(--mock-text-muted);margin-bottom:8px;">
-                <span>[×] 세션 종료</span>
-                <span>덱: 프로그래밍 · <strong>10 / 25</strong></span>
-              </div>
-              <div class="mock-xp-bar" style="width:100%;margin-bottom:10px;"><div class="mock-xp-fill" style="width:40%;"></div></div>
-              <div class="mock-flashcard" style="width:88%;min-height:80px;display:flex;align-items:center;justify-content:center;text-align:center;margin-bottom:8px;">
+              <div style="font-size:8px;color:var(--mock-text-muted);align-self:flex-end;">덱: 프로그래밍 · <span id="rev-progress">10</span> / 25</div>
+              <div class="mock-flashcard" id="flashcard-front" style="width:80%;margin:12px 0;">
                 TCP와 UDP의 주요 차이점은?
               </div>
-              <div style="font-size:7px;color:var(--mock-text-muted);margin-bottom:8px;">출처: TCP/UDP 비교 노트 📄</div>
-              <button class="mock-btn mock-btn-outline" style="margin-bottom:10px;">👁 답 보기</button>
-              <div style="display:flex;gap:4px;width:100%;">
-                <button class="mock-btn" style="flex:1;font-size:8px;background:#fee2e2;border-color:#fca5a5;">Again<br><span style="font-size:6px;">&lt;1분</span></button>
-                <button class="mock-btn" style="flex:1;font-size:8px;background:#fef9c3;border-color:#fde047;">Hard<br><span style="font-size:6px;">3일</span></button>
-                <button class="mock-btn mock-btn-primary" style="flex:1;font-size:8px;">Good<br><span style="font-size:6px;">7일</span></button>
-                <button class="mock-btn" style="flex:1;font-size:8px;background:#dcfce7;border-color:#86efac;">Easy<br><span style="font-size:6px;">14일</span></button>
+              <div class="mock-flashcard" id="flashcard-back" style="width:80%;margin:12px 0;display:none;text-align:left;font-family:var(--mock-font-body);font-size:9px;">
+                <strong>A:</strong>
+                <ul style="margin:4px 0;padding-left:14px;">
+                  <li>TCP: 연결 지향, 신뢰성 보장, 순서 보장</li>
+                  <li>UDP: 비연결, 빠른 속도, 순서 미보장</li>
+                </ul>
+              </div>
+              <div id="rev-actions-front">
+                <button class="mock-btn mock-btn-outline sim-clickable" data-action="reveal:answer">👁 답 보기</button>
+              </div>
+              <div id="rev-actions-back" style="display:none;gap:4px;">
+                <button class="mock-btn sim-clickable" data-action="rate:1">Again</button>
+                <button class="mock-btn sim-clickable" data-action="rate:2">Hard</button>
+                <button class="mock-btn mock-btn-primary sim-clickable" data-action="rate:3">Good</button>
+                <button class="mock-btn sim-clickable" data-action="rate:4">Easy</button>
               </div>
             </div>
           </div>
@@ -396,7 +401,8 @@
         <span class="badge badge-access">🔐 ROLE_USER</span>
       </div>
       <div class="slide-main">
-        <div class="slide-mockup">
+        <div class="slide-mockup" style="position:relative;">
+          <div class="sim-mode-badge">🎮 인터랙티브</div>
           <div class="mock-browser">
             <div class="mock-browser-bar"><div class="mock-browser-dots"><span></span><span></span><span></span></div><div class="mock-browser-url">/review/session/abc123/result</div></div>
             <div class="mock-browser-body" style="text-align:center;">

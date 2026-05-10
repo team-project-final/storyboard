@@ -148,7 +148,8 @@
         <span class="badge badge-access">🔐 ROLE_USER</span>
       </div>
       <div class="slide-main">
-        <div class="slide-mockup">
+        <div class="slide-mockup" style="position:relative;">
+          <div class="sim-mode-badge">🎮 인터랙티브</div>
           <div class="mock-browser">
             <div class="mock-browser-bar"><div class="mock-browser-dots"><span></span><span></span><span></span></div><div class="mock-browser-url">/notes/abc123/edit</div></div>
             <div class="mock-browser-body" style="padding:0;">
@@ -191,7 +192,7 @@
                   </div>
                   <div style="font-size:7px;color:var(--mock-text-muted);font-weight:600;margin-bottom:4px;">▶ 이 노트가 참조하는 노트 (2)</div>
                   <div style="font-size:7px;color:var(--mock-text-faint);">• 과적합<br>• 가중치</div>
-                  <button class="mock-btn mock-btn-outline" style="width:100%;margin-top:6px;font-size:7px;">🤖 AI 카드 생성</button>
+                  <button class="mock-btn mock-btn-primary sim-clickable" style="width:100%;margin-top:6px;font-size:7px;" data-action="goto:card-04">🤖 AI 카드 생성</button>
                 </div>
               </div>
             </div>
@@ -652,7 +653,8 @@
         <span class="badge badge-access">🔐 ROLE_USER</span>
       </div>
       <div class="slide-main">
-        <div class="slide-mockup">
+        <div class="slide-mockup" style="position:relative;">
+          <div class="sim-mode-badge">🎮 인터랙티브</div>
           <div class="mock-browser">
             <div class="mock-browser-bar">
               <div class="mock-browser-dots"><span></span><span></span><span></span></div>
@@ -666,7 +668,7 @@
               <div class="mock-card" style="margin-bottom:6px;">
                 <h3 class="mock-card-title">📚 오늘의 복습</h3>
                 <p class="mock-card-text">복습 카드 25장 (대기 15 · 학습 5 · 새 5)</p>
-                <button class="mock-btn mock-btn-primary" style="margin-top:4px;">▶ 복습 시작하기</button>
+                <button class="mock-btn mock-btn-primary sim-clickable" style="margin-top:4px;" data-action="goto:card-05">▶ 복습 시작하기</button>
               </div>
               <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
                 <div class="mock-card">

@@ -53,7 +53,8 @@
         <span class="badge badge-access">🌐 Public</span>
       </div>
       <div class="slide-main">
-        <div class="slide-mockup">
+        <div class="slide-mockup" style="position:relative;">
+          <div class="sim-mode-badge">🎮 인터랙티브</div>
           <div class="mock-browser">
             <div class="mock-browser-bar"><div class="mock-browser-dots"><span></span><span></span><span></span></div><div class="mock-browser-url">/login</div></div>
             <div class="mock-browser-body" style="display:flex;justify-content:center;align-items:center;min-height:340px;">
@@ -61,7 +62,7 @@
                 <h3 class="mock-card-title" style="text-align:center;">Synapse 로그인</h3>
                 <div class="mock-form-group"><label class="mock-form-label">이메일</label><input class="mock-form-input" type="email" placeholder="you@example.com"></div>
                 <div class="mock-form-group"><label class="mock-form-label">비밀번호</label><input class="mock-form-input" type="password" placeholder="••••••••"></div>
-                <button class="mock-btn mock-btn-primary" style="width:100%;margin-top:6px;">로그인</button>
+                <button class="mock-btn mock-btn-primary sim-clickable" style="width:100%;margin-top:6px;" data-action="state:auth=loggedin,toast:success:환영합니다,goto:dash-01">로그인</button>
                 <div style="text-align:center;color:var(--mock-text-faint);font-size:8px;margin:6px 0;">또는</div>
                 <button class="mock-btn mock-btn-outline" style="width:100%;margin-bottom:4px;">GitHub로 계속</button>
                 <button class="mock-btn mock-btn-outline" style="width:100%;">Google로 계속</button>
@@ -463,7 +464,8 @@
         <span class="badge badge-access">🔐 ROLE_USER</span>
       </div>
       <div class="slide-main">
-        <div class="slide-mockup">
+        <div class="slide-mockup" style="position:relative;">
+          <div class="sim-mode-badge">🎮 인터랙티브</div>
           <div class="mock-browser">
             <div class="mock-browser-bar"><div class="mock-browser-dots"><span></span><span></span><span></span></div><div class="mock-browser-url">/billing/plans</div></div>
             <div class="mock-browser-body">
@@ -496,7 +498,7 @@
                     <li>첨부파일 2GB</li>
                     <li>그룹 5개</li>
                   </ul>
-                  <button class="mock-btn mock-btn-primary" style="width:100%;font-size:7px;">업그레이드</button>
+                  <button class="mock-btn mock-btn-primary sim-clickable" style="width:100%;font-size:7px;" data-action="modal:checkout-modal">Pro 구독</button>
                 </div>
                 <div class="mock-card" style="text-align:center;">
                   <h3 class="mock-card-title">Team</h3>
@@ -1856,6 +1858,20 @@
       </div>
     </section>
 
+    <div id="checkout-modal" class="sim-modal-backdrop">
+      <div class="sim-modal">
+        <h3 style="font-family:var(--mock-font-display);margin:0 0 12px;color:var(--mock-text);">Pro 결제</h3>
+        <div class="mock-form-group"><label class="mock-form-label">카드 번호</label><input class="mock-form-input" type="text" placeholder="4242 4242 4242 4242"></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <div class="mock-form-group"><label class="mock-form-label">만료</label><input class="mock-form-input" type="text" placeholder="12/28"></div>
+          <div class="mock-form-group"><label class="mock-form-label">CVC</label><input class="mock-form-input" type="text" placeholder="123"></div>
+        </div>
+        <div style="display:flex;gap:6px;justify-content:flex-end;margin-top:12px;">
+          <button class="mock-btn sim-clickable" data-action="close-modal">취소</button>
+          <button class="mock-btn mock-btn-primary sim-clickable" data-action="state:plan=pro,close-modal,toast:success:Pro 활성화 완료,goto:dash-01">결제</button>
+        </div>
+      </div>
+    </div>
 
   </div>
 
