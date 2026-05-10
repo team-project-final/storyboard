@@ -541,3 +541,44 @@ body { font-family: var(--shell-font-sans); color: var(--shell-text); }
 }
 .toc-sidebar li:hover { background: var(--shell-bg); color: var(--shell-text-bright); }
 .toc-sidebar li.active { background: var(--shell-bg); color: var(--shell-accent); }
+
+/* ---- 시퀀스 다이어그램 ---- */
+.seq-diagram {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 4), 1fr);
+  gap: 4px;
+  font-size: 9px;
+  margin-top: 8px;
+}
+.seq-actor {
+  text-align: center;
+  background: var(--shell-surface);
+  border: 1px solid var(--shell-border-strong);
+  border-radius: 4px;
+  padding: 4px;
+  color: var(--shell-text-bright);
+  font-weight: 600;
+}
+.seq-step {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  border-bottom: 1px dashed var(--shell-border);
+  padding: 3px 0;
+}
+.seq-arrow {
+  background: var(--shell-bg);
+  border: 1px solid var(--shell-accent);
+  border-radius: 4px;
+  padding: 2px 6px;
+  color: var(--shell-text-bright);
+}
+.seq-arrow.async { border-style: dashed; }
+.seq-note {
+  grid-column: 1 / -1;
+  background: var(--shell-accent-soft);
+  color: var(--mock-primary-hover);
+  padding: 3px 6px;
+  border-radius: 4px;
+  font-style: italic;
+}
