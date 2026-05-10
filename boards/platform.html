@@ -450,6 +450,296 @@
       </div>
     </section>
 
+
+    <!-- 8. BILLING-001 플랜 비교 -->
+    <section class="slide sb-slide" data-role="ROLE_USER" data-id="billing-01" data-set="billing">
+      <header class="slide-header">
+        <span class="header-title">Synapse | ROLE_USER</span>
+        <span class="header-screen-id">SCR-W-BILLING-001 · 플랜 비교</span>
+      </header>
+      <div class="slide-badges">
+        <span class="badge badge-method"><span class="method-label method-get">GET</span> /billing/plans</span>
+        <span class="badge badge-template">billing/plans</span>
+        <span class="badge badge-access">🔐 ROLE_USER</span>
+      </div>
+      <div class="slide-main">
+        <div class="slide-mockup">
+          <div class="mock-browser">
+            <div class="mock-browser-bar"><div class="mock-browser-dots"><span></span><span></span><span></span></div><div class="mock-browser-url">/billing/plans</div></div>
+            <div class="mock-browser-body">
+              <h3 style="font-size:10px;text-align:center;margin:0 0 8px;">플랜 비교</h3>
+              <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;">
+                <div class="mock-card" style="text-align:center;">
+                  <h3 class="mock-card-title">Free</h3>
+                  <p style="font-size:16px;font-weight:700;margin:2px 0;">₩0</p>
+                  <p style="font-size:7px;color:var(--mock-text-muted);margin-bottom:6px;">/ 월</p>
+                  <ul style="text-align:left;font-size:7px;padding-left:12px;margin:0 0 8px;color:var(--mock-text-muted);">
+                    <li>노트 50개</li>
+                    <li>카드 200장</li>
+                    <li>AI 생성 10건/월</li>
+                    <li>그래프 ✗</li>
+                    <li>첨부파일 ✗</li>
+                    <li>그룹 ✗</li>
+                  </ul>
+                  <button class="mock-btn mock-btn-outline" style="width:100%;font-size:7px;">현재 플랜</button>
+                </div>
+                <div class="mock-card" style="text-align:center;border:2px solid var(--mock-accent-amber);position:relative;">
+                  <div style="position:absolute;top:-8px;left:50%;transform:translateX(-50%);background:var(--mock-accent-amber);color:#fff;font-size:6px;padding:1px 6px;border-radius:8px;white-space:nowrap;">추천</div>
+                  <h3 class="mock-card-title" style="color:var(--mock-accent-amber);">Pro</h3>
+                  <p style="font-size:16px;font-weight:700;margin:2px 0;color:var(--mock-accent-amber);">₩9,900</p>
+                  <p style="font-size:7px;color:var(--mock-text-muted);margin-bottom:6px;">/ 월</p>
+                  <ul style="text-align:left;font-size:7px;padding-left:12px;margin:0 0 8px;color:var(--mock-text-muted);">
+                    <li>노트 무제한</li>
+                    <li>카드 무제한</li>
+                    <li>AI 생성 200건/월</li>
+                    <li>그래프 ✓</li>
+                    <li>첨부파일 2GB</li>
+                    <li>그룹 5개</li>
+                  </ul>
+                  <button class="mock-btn mock-btn-primary" style="width:100%;font-size:7px;">업그레이드</button>
+                </div>
+                <div class="mock-card" style="text-align:center;">
+                  <h3 class="mock-card-title">Team</h3>
+                  <p style="font-size:16px;font-weight:700;margin:2px 0;">₩29,900</p>
+                  <p style="font-size:7px;color:var(--mock-text-muted);margin-bottom:6px;">/ 월 (팀)</p>
+                  <ul style="text-align:left;font-size:7px;padding-left:12px;margin:0 0 8px;color:var(--mock-text-muted);">
+                    <li>Pro 모두 포함</li>
+                    <li>AI 생성 1000건/월</li>
+                    <li>그래프 ✓</li>
+                    <li>첨부파일 10GB</li>
+                    <li>그룹 무제한</li>
+                    <li>관리자 대시보드</li>
+                  </ul>
+                  <button class="mock-btn mock-btn-outline" style="width:100%;font-size:7px;">문의하기</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <aside class="slide-panel">
+          <details class="panel-section" name="panel-p-billing01" open>
+            <summary class="panel-section-header">🎯 액션 정의</summary>
+            <div class="panel-section-body">
+              <table class="action-table">
+                <thead><tr><th>액션</th><th>API</th><th>결과</th></tr></thead>
+                <tbody>
+                  <tr><td>플랜 목록 로드</td><td><span class="method-label method-get">GET</span> <code>/billing/plans</code></td><td>플랜 + 현재 구독 상태</td></tr>
+                  <tr><td>업그레이드</td><td><span class="method-label method-post">POST</span> <code>/billing/subscriptions</code></td><td>Stripe Checkout 세션</td></tr>
+                  <tr><td>다운그레이드</td><td><span class="method-label method-put">PUT</span> <code>/billing/subscriptions/{id}</code></td><td>다음 주기 적용</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-p-billing01">
+            <summary class="panel-section-header">🚨 오류 처리</summary>
+            <div class="panel-section-body">
+              <table class="error-table">
+                <thead><tr><th>코드</th><th>상황</th><th>처리</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="status-badge status-4xx">402</span></td><td>결제 실패</td><td>결제 수단 업데이트 안내</td></tr>
+                  <tr><td><span class="status-badge status-5xx">500</span></td><td>Stripe 오류</td><td>"결제 처리 중 오류"</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-p-billing01">
+            <summary class="panel-section-header">📦 View Model</summary>
+            <div class="panel-section-body">
+              <ul class="vm-tree">
+                <li class="vm-node"><span class="vm-key">plans</span><span class="vm-type">: array&lt;{id, name, price, features}&gt;</span></li>
+                <li class="vm-node"><span class="vm-key">currentPlanId</span><span class="vm-type">: string</span></li>
+                <li class="vm-node"><span class="vm-key">trialDaysLeft</span><span class="vm-type">: int | null</span></li>
+              </ul>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-p-billing01">
+            <summary class="panel-section-header">🔐 유효성 / 권한</summary>
+            <div class="panel-section-body">
+              <div class="perm-row"><span class="perm-badge">JWT</span> 인증 필수</div>
+              <div class="perm-row"><span class="perm-badge">Stripe</span> Webhook 결제 상태 동기화</div>
+              <div class="perm-row"><span class="perm-badge">FR</span> FR-BILLING-001: Stripe 연동, 14일 무료체험</div>
+            </div>
+          </details>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 9. BILLING-002 사용량 현황 -->
+    <section class="slide sb-slide" data-role="ROLE_USER" data-id="billing-02" data-set="billing">
+      <header class="slide-header">
+        <span class="header-title">Synapse | ROLE_USER</span>
+        <span class="header-screen-id">SCR-W-BILLING-002 · 사용량 현황</span>
+      </header>
+      <div class="slide-badges">
+        <span class="badge badge-method"><span class="method-label method-get">GET</span> /billing/usage</span>
+        <span class="badge badge-template">billing/usage</span>
+        <span class="badge badge-access">🔐 ROLE_USER</span>
+      </div>
+      <div class="slide-main">
+        <div class="slide-mockup">
+          <div class="mock-browser">
+            <div class="mock-browser-bar"><div class="mock-browser-dots"><span></span><span></span><span></span></div><div class="mock-browser-url">/billing/usage</div></div>
+            <div class="mock-browser-body">
+              <h3 style="font-size:10px;margin:0 0 8px;">사용량 현황 <span style="font-size:8px;color:var(--mock-text-muted);font-weight:400;">(Free 플랜)</span></h3>
+              <div style="display:flex;flex-direction:column;gap:10px;">
+                <div>
+                  <div style="display:flex;justify-content:space-between;font-size:8px;margin-bottom:3px;"><span>📄 노트</span><span style="color:var(--mock-text-muted);">38 / 50</span></div>
+                  <div class="mock-xp-bar"><div class="mock-xp-fill" style="width:76%;background:#f59e0b;"></div></div>
+                </div>
+                <div>
+                  <div style="display:flex;justify-content:space-between;font-size:8px;margin-bottom:3px;"><span>🃏 카드</span><span style="color:var(--mock-text-muted);">165 / 200</span></div>
+                  <div class="mock-xp-bar"><div class="mock-xp-fill" style="width:82%;background:#ef4444;"></div></div>
+                </div>
+                <div>
+                  <div style="display:flex;justify-content:space-between;font-size:8px;margin-bottom:3px;"><span>🤖 AI 생성</span><span style="color:var(--mock-text-muted);">7 / 10</span></div>
+                  <div class="mock-xp-bar"><div class="mock-xp-fill" style="width:70%;background:#f59e0b;"></div></div>
+                </div>
+                <div>
+                  <div style="display:flex;justify-content:space-between;font-size:8px;margin-bottom:3px;"><span>💾 저장공간</span><span style="color:var(--mock-text-muted);">0 MB / 0 MB</span></div>
+                  <div class="mock-xp-bar"><div class="mock-xp-fill" style="width:0%;"></div></div>
+                </div>
+              </div>
+              <div class="mock-card" style="margin-top:8px;background:#fef9c3;border-color:#fde047;">
+                <p style="font-size:8px;margin:0;">⚠️ 카드가 한도에 가까워지고 있습니다. <a href="#" style="color:var(--mock-accent-amber);">Pro 업그레이드</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <aside class="slide-panel">
+          <details class="panel-section" name="panel-p-billing02" open>
+            <summary class="panel-section-header">🎯 액션 정의</summary>
+            <div class="panel-section-body">
+              <table class="action-table">
+                <thead><tr><th>액션</th><th>API</th><th>결과</th></tr></thead>
+                <tbody>
+                  <tr><td>사용량 로드</td><td><span class="method-label method-get">GET</span> <code>/billing/usage</code></td><td>쿼터 + 사용량</td></tr>
+                  <tr><td>업그레이드 CTA</td><td>클라이언트</td><td>플랜 비교 화면 이동</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-p-billing02">
+            <summary class="panel-section-header">🚨 오류 처리</summary>
+            <div class="panel-section-body">
+              <table class="error-table">
+                <thead><tr><th>코드</th><th>상황</th><th>처리</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="status-badge status-4xx">401</span></td><td>토큰 만료</td><td>로그인 화면</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-p-billing02">
+            <summary class="panel-section-header">📦 View Model</summary>
+            <div class="panel-section-body">
+              <ul class="vm-tree">
+                <li class="vm-node"><span class="vm-key">plan</span><span class="vm-type">: string</span></li>
+                <li class="vm-node"><span class="vm-key">usage</span><span class="vm-type">: {notes, cards, aiGen, storage}</span></li>
+                <li class="vm-node"><span class="vm-key">quota</span><span class="vm-type">: {notes, cards, aiGen, storage}</span></li>
+              </ul>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-p-billing02">
+            <summary class="panel-section-header">🔐 유효성 / 권한</summary>
+            <div class="panel-section-body">
+              <div class="perm-row"><span class="perm-badge">JWT</span> 인증 필수</div>
+              <div class="perm-row"><span class="perm-badge">ROLE_USER</span> 본인 사용량만 조회</div>
+            </div>
+          </details>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 10. BILLING-003 결제 이력 -->
+    <section class="slide sb-slide" data-role="ROLE_USER" data-id="billing-03" data-set="billing">
+      <header class="slide-header">
+        <span class="header-title">Synapse | ROLE_USER</span>
+        <span class="header-screen-id">SCR-W-BILLING-003 · 결제 이력</span>
+      </header>
+      <div class="slide-badges">
+        <span class="badge badge-method"><span class="method-label method-get">GET</span> /billing/invoices</span>
+        <span class="badge badge-template">billing/invoices</span>
+        <span class="badge badge-access">🔐 ROLE_USER</span>
+      </div>
+      <div class="slide-main">
+        <div class="slide-mockup">
+          <div class="mock-browser">
+            <div class="mock-browser-bar"><div class="mock-browser-dots"><span></span><span></span><span></span></div><div class="mock-browser-url">/billing/invoices</div></div>
+            <div class="mock-browser-body">
+              <h3 style="font-size:10px;margin:0 0 8px;">결제 이력</h3>
+              <table class="mock-table">
+                <thead><tr><th>날짜</th><th>플랜</th><th>금액</th><th>상태</th><th>PDF</th></tr></thead>
+                <tbody>
+                  <tr>
+                    <td>2026-04-01</td><td>Pro</td><td>₩9,900</td>
+                    <td><span class="mock-status-success">결제완료</span></td>
+                    <td><button class="mock-btn mock-btn-outline" style="font-size:7px;padding:1px 4px;">📄 다운로드</button></td>
+                  </tr>
+                  <tr>
+                    <td>2026-03-01</td><td>Pro</td><td>₩9,900</td>
+                    <td><span class="mock-status-success">결제완료</span></td>
+                    <td><button class="mock-btn mock-btn-outline" style="font-size:7px;padding:1px 4px;">📄 다운로드</button></td>
+                  </tr>
+                  <tr>
+                    <td>2026-02-01</td><td>Pro</td><td>₩9,900</td>
+                    <td><span class="mock-status-success">결제완료</span></td>
+                    <td><button class="mock-btn mock-btn-outline" style="font-size:7px;padding:1px 4px;">📄 다운로드</button></td>
+                  </tr>
+                  <tr>
+                    <td>2026-01-01</td><td>Free→Pro</td><td>₩0</td>
+                    <td><span class="mock-status-info">무료체험</span></td>
+                    <td>—</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <aside class="slide-panel">
+          <details class="panel-section" name="panel-p-billing03" open>
+            <summary class="panel-section-header">🎯 액션 정의</summary>
+            <div class="panel-section-body">
+              <table class="action-table">
+                <thead><tr><th>액션</th><th>API</th><th>결과</th></tr></thead>
+                <tbody>
+                  <tr><td>결제 이력 로드</td><td><span class="method-label method-get">GET</span> <code>/billing/invoices</code></td><td>인보이스 목록</td></tr>
+                  <tr><td>PDF 다운로드</td><td><span class="method-label method-get">GET</span> <code>/billing/invoices/{id}/pdf</code></td><td>PDF 다운로드</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-p-billing03">
+            <summary class="panel-section-header">🚨 오류 처리</summary>
+            <div class="panel-section-body">
+              <table class="error-table">
+                <thead><tr><th>코드</th><th>상황</th><th>처리</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="status-badge status-4xx">401</span></td><td>토큰 만료</td><td>로그인</td></tr>
+                  <tr><td><span class="status-badge status-4xx">404</span></td><td>인보이스 없음</td><td>빈 상태 안내</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-p-billing03">
+            <summary class="panel-section-header">📦 View Model</summary>
+            <div class="panel-section-body">
+              <ul class="vm-tree">
+                <li class="vm-node"><span class="vm-key">invoices</span><span class="vm-type">: array&lt;{id, date, plan, amount, status}&gt;</span></li>
+              </ul>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-p-billing03">
+            <summary class="panel-section-header">🔐 유효성 / 권한</summary>
+            <div class="panel-section-body">
+              <div class="perm-row"><span class="perm-badge">JWT</span> 인증 필수</div>
+              <div class="perm-row"><span class="perm-badge">ROLE_USER</span> 본인 결제 이력만</div>
+              <div class="perm-row"><span class="perm-badge">FR</span> FR-BILLING-003: PDF 인보이스 이메일 자동 발송</div>
+            </div>
+          </details>
+        </aside>
+      </div>
+    </section>
+
   </div>
 
   <div id="toc-overlay" class="toc-overlay"></div>

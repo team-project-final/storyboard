@@ -33,6 +33,184 @@
     </tbody>
   </table>
 </section>
+
+    <!-- 3. CARD-004 AI 카드 생성 -->
+    <section class="slide sb-slide" data-role="ROLE_USER" data-id="card-04" data-set="card-ai">
+      <header class="slide-header">
+        <span class="header-title">Synapse | ROLE_USER</span>
+        <span class="header-screen-id">SCR-W-CARD-004 · AI 카드 생성</span>
+      </header>
+      <div class="slide-badges">
+        <span class="badge badge-method"><span class="method-label method-post">POST</span> /ai/cards/generate</span>
+        <span class="badge badge-template">card/ai-generate</span>
+        <span class="badge badge-access">🔐 ROLE_USER</span>
+      </div>
+      <div class="slide-main">
+        <div class="slide-mockup">
+          <div class="mock-browser">
+            <div class="mock-browser-bar"><div class="mock-browser-dots"><span></span><span></span><span></span></div><div class="mock-browser-url">/cards/ai-generate</div></div>
+            <div class="mock-browser-body">
+              <h3 style="font-size:10px;margin:0 0 6px;">🤖 AI 카드 자동 생성</h3>
+              <div style="margin-bottom:6px;">
+                <label style="font-size:8px;color:var(--mock-text-muted);">노트 선택</label>
+                <div class="mock-form-select">ML 정규화 기법 ▼</div>
+              </div>
+              <div style="margin-bottom:6px;">
+                <label style="font-size:8px;color:var(--mock-text-muted);">생성 수량: <strong>5장</strong></label>
+                <input type="range" min="1" max="20" value="5" style="width:100%;margin-top:2px;" readonly>
+                <div style="display:flex;justify-content:space-between;font-size:7px;color:var(--mock-text-faint);"><span>1</span><span>20</span></div>
+              </div>
+              <button class="mock-btn mock-btn-primary" style="width:100%;margin-bottom:8px;font-size:9px;">✨ 생성</button>
+              <div style="font-size:8px;color:var(--mock-text-muted);margin-bottom:4px;">미리보기 (5장)</div>
+              <div style="display:flex;flex-direction:column;gap:3px;">
+                <div class="mock-card" style="padding:4px 6px;"><span style="font-size:8px;"><strong>Q:</strong> L1 정규화(Lasso)의 특징은?</span></div>
+                <div class="mock-card" style="padding:4px 6px;"><span style="font-size:8px;"><strong>Q:</strong> L2 정규화(Ridge)와 L1의 차이는?</span></div>
+                <div class="mock-card" style="padding:4px 6px;"><span style="font-size:8px;"><strong>Q:</strong> 드롭아웃이란 무엇인가?</span></div>
+                <div class="mock-card" style="padding:4px 6px;"><span style="font-size:8px;"><strong>Q:</strong> 과적합(Overfitting) 정의는?</span></div>
+                <div class="mock-card" style="padding:4px 6px;"><span style="font-size:8px;"><strong>Q:</strong> 정규화가 필요한 이유는?</span></div>
+              </div>
+              <div style="display:flex;gap:4px;margin-top:6px;justify-content:flex-end;">
+                <button class="mock-btn mock-btn-outline" style="font-size:8px;">재생성</button>
+                <button class="mock-btn mock-btn-primary" style="font-size:8px;">저장</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <aside class="slide-panel">
+          <details class="panel-section" name="panel-la-card04" open>
+            <summary class="panel-section-header">🎯 액션 정의</summary>
+            <div class="panel-section-body">
+              <table class="action-table">
+                <thead><tr><th>액션</th><th>API</th><th>결과</th></tr></thead>
+                <tbody>
+                  <tr><td>AI 카드 생성</td><td><span class="method-label method-post">POST</span> <code>/ai/cards/generate</code></td><td>스트리밍 미리보기</td></tr>
+                  <tr><td>저장</td><td><span class="method-label method-post">POST</span> <code>/cards/batch</code></td><td>덱에 카드 추가</td></tr>
+                  <tr><td>재생성</td><td><span class="method-label method-post">POST</span> <code>/ai/cards/generate</code></td><td>새 카드 제안</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-la-card04">
+            <summary class="panel-section-header">🚨 오류 처리</summary>
+            <div class="panel-section-body">
+              <table class="error-table">
+                <thead><tr><th>코드</th><th>상황</th><th>처리</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="status-badge status-4xx">402</span></td><td>AI 쿼터 초과</td><td>플랜 업그레이드 안내</td></tr>
+                  <tr><td><span class="status-badge status-5xx">503</span></td><td>AI 서비스 오류</td><td>재시도 버튼</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-la-card04">
+            <summary class="panel-section-header">📦 View Model</summary>
+            <div class="panel-section-body">
+              <ul class="vm-tree">
+                <li class="vm-node"><span class="vm-key">sourceNoteId</span><span class="vm-type">: string</span></li>
+                <li class="vm-node"><span class="vm-key">count</span><span class="vm-type">: int (1~20)</span></li>
+                <li class="vm-node"><span class="vm-key">preview</span><span class="vm-type">: array&lt;{front, back}&gt;</span></li>
+                <li class="vm-node"><span class="vm-key">generating</span><span class="vm-type">: boolean</span></li>
+              </ul>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-la-card04">
+            <summary class="panel-section-header">🔐 유효성 / 권한</summary>
+            <div class="panel-section-body">
+              <div class="perm-row"><span class="perm-badge">JWT</span> 인증 필수</div>
+              <div class="perm-row"><span class="perm-badge">ROLE_USER</span> Pro 플랜 월 200건 제한</div>
+              <div class="perm-row"><span class="perm-badge">AI</span> Anthropic Claude API 호출</div>
+            </div>
+          </details>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 4. SEARCH-002 AI Q&A -->
+    <section class="slide sb-slide" data-role="ROLE_USER" data-id="search-02" data-set="search">
+      <header class="slide-header">
+        <span class="header-title">Synapse | ROLE_USER</span>
+        <span class="header-screen-id">SCR-W-SEARCH-002 · AI Q&amp;A</span>
+      </header>
+      <div class="slide-badges">
+        <span class="badge badge-method"><span class="method-label method-post">POST</span> /ai/qa</span>
+        <span class="badge badge-template">search/ai-qa</span>
+        <span class="badge badge-access">🔐 ROLE_USER</span>
+      </div>
+      <div class="slide-main">
+        <div class="slide-mockup">
+          <div class="mock-browser">
+            <div class="mock-browser-bar"><div class="mock-browser-dots"><span></span><span></span><span></span></div><div class="mock-browser-url">/search/ai-qa</div></div>
+            <div class="mock-browser-body" style="display:flex;flex-direction:column;height:260px;">
+              <div style="font-size:9px;font-weight:600;margin-bottom:6px;">🤖 AI Q&amp;A (RAG)</div>
+              <div style="flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:6px;margin-bottom:6px;">
+                <div style="align-self:flex-end;background:var(--mock-accent-amber);color:#fff;border-radius:8px 8px 2px 8px;padding:5px 8px;max-width:80%;font-size:8px;">
+                  L1과 L2 정규화의 차이를 설명해줘
+                </div>
+                <div style="align-self:flex-start;background:var(--mock-surface);border:1px solid var(--mock-border);border-radius:8px 8px 8px 2px;padding:6px 8px;max-width:90%;font-size:8px;">
+                  <p style="margin:0 0 4px;"><strong>L1 정규화 (Lasso)</strong>는 가중치의 절대값 합을 페널티로 부과하여 일부 가중치를 <strong>정확히 0</strong>으로 만들어 희소성을 유발합니다.</p>
+                  <p style="margin:0 0 6px;"><strong>L2 정규화 (Ridge)</strong>는 가중치의 제곱합을 페널티로 부과하여 가중치를 0에 <strong>가깝게</strong> 만들지만 완전히 0이 되지는 않습니다.</p>
+                  <div style="border-top:1px solid var(--mock-border);padding-top:4px;font-size:7px;color:var(--mock-text-muted);">
+                    📎 인용 노트:
+                    <span class="mock-tag" style="font-size:7px;cursor:pointer;">📄 ML 정규화 기법</span>
+                    <span class="mock-tag" style="font-size:7px;cursor:pointer;">📄 딥러닝 기초</span>
+                  </div>
+                </div>
+              </div>
+              <div style="display:flex;gap:4px;">
+                <div class="mock-search-bar" style="flex:1;font-size:8px;">추가 질문을 입력하세요...</div>
+                <button class="mock-btn mock-btn-primary" style="font-size:8px;padding:4px 8px;">전송</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <aside class="slide-panel">
+          <details class="panel-section" name="panel-la-search02" open>
+            <summary class="panel-section-header">🎯 액션 정의</summary>
+            <div class="panel-section-body">
+              <table class="action-table">
+                <thead><tr><th>액션</th><th>API</th><th>결과</th></tr></thead>
+                <tbody>
+                  <tr><td>질문 전송</td><td><span class="method-label method-post">POST</span> <code>/ai/qa</code></td><td>스트리밍 응답 + 인용</td></tr>
+                  <tr><td>인용 노트 클릭</td><td><span class="method-label method-get">GET</span> <code>/notes/{id}</code></td><td>노트 상세 이동</td></tr>
+                  <tr><td>대화 초기화</td><td>클라이언트</td><td>히스토리 클리어</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-la-search02">
+            <summary class="panel-section-header">🚨 오류 처리</summary>
+            <div class="panel-section-body">
+              <table class="error-table">
+                <thead><tr><th>코드</th><th>상황</th><th>처리</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="status-badge status-4xx">402</span></td><td>AI 쿼터 초과</td><td>플랜 업그레이드 안내</td></tr>
+                  <tr><td><span class="status-badge status-5xx">503</span></td><td>LLM 서비스 오류</td><td>"AI 서비스 일시 불가"</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-la-search02">
+            <summary class="panel-section-header">📦 View Model</summary>
+            <div class="panel-section-body">
+              <ul class="vm-tree">
+                <li class="vm-node"><span class="vm-key">history</span><span class="vm-type">: array&lt;{role, content}&gt;</span></li>
+                <li class="vm-node"><span class="vm-key">citations</span><span class="vm-type">: array&lt;{noteId, title, snippet}&gt;</span></li>
+                <li class="vm-node"><span class="vm-key">streaming</span><span class="vm-type">: boolean</span></li>
+              </ul>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-la-search02">
+            <summary class="panel-section-header">🔐 유효성 / 권한</summary>
+            <div class="panel-section-body">
+              <div class="perm-row"><span class="perm-badge">JWT</span> 인증 필수</div>
+              <div class="perm-row"><span class="perm-badge">ROLE_USER</span> 본인 노트 벡터DB 기반 RAG</div>
+              <div class="perm-row"><span class="perm-badge">FR</span> FR-AI-002: pgvector 시맨틱 검색</div>
+            </div>
+          </details>
+        </aside>
+      </div>
+    </section>
+
   </div>
   <div id="toc-overlay" class="toc-overlay"></div>
   <nav id="toc-sidebar" class="toc-sidebar">
