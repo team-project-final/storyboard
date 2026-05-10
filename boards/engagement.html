@@ -1047,6 +1047,422 @@
       </div>
     </section>
 
+    <!-- 54. ADMIN-006 신고 관리 -->
+    <section class="slide sb-slide" data-role="ROLE_ADMIN" data-id="admin-report" data-set="admin-mod">
+      <header class="slide-header">
+        <span class="header-title">Synapse | ROLE_ADMIN</span>
+        <span class="header-screen-id">SCR-A-ADMIN-006 · 신고 관리</span>
+      </header>
+      <div class="slide-badges">
+        <span class="badge badge-method"><span class="method-label method-get">GET</span> /admin/reports</span>
+        <span class="badge badge-template">admin/reports</span>
+        <span class="badge badge-access">🔐 ROLE_ADMIN</span>
+      </div>
+      <div class="slide-main">
+        <div class="slide-mockup">
+          <div class="mock-browser">
+            <div class="mock-browser-bar"><div class="mock-browser-dots"><span></span><span></span><span></span></div><div class="mock-browser-url">/admin/reports</div></div>
+            <div class="mock-browser-body">
+              <div class="mock-navbar"><div class="mock-navbar-brand">Synapse Admin</div><a href="#">대시보드</a><a href="#" style="font-weight:600;">신고 관리</a></div>
+              <div style="display:flex;gap:0;border-bottom:2px solid var(--mock-border);margin-bottom:8px;">
+                <button style="font-size:7px;padding:4px 10px;border:none;background:none;color:var(--mock-text);font-weight:600;border-bottom:2px solid #0d9488;margin-bottom:-2px;cursor:pointer;">미처리 <span style="background:#ef4444;color:#fff;font-size:5.5px;padding:1px 4px;border-radius:8px;margin-left:2px;">7</span></button>
+                <button style="font-size:7px;padding:4px 10px;border:none;background:none;color:var(--mock-text-muted);cursor:pointer;">처리완료</button>
+              </div>
+              <table style="width:100%;border-collapse:collapse;font-size:6.5px;">
+                <thead>
+                  <tr style="background:var(--mock-surface);border-bottom:1px solid var(--mock-border);">
+                    <th style="padding:3px 5px;text-align:left;color:var(--mock-text-muted);font-weight:600;">시각</th>
+                    <th style="padding:3px 5px;text-align:left;color:var(--mock-text-muted);font-weight:600;">신고자</th>
+                    <th style="padding:3px 5px;text-align:left;color:var(--mock-text-muted);font-weight:600;">대상</th>
+                    <th style="padding:3px 5px;text-align:left;color:var(--mock-text-muted);font-weight:600;">사유</th>
+                    <th style="padding:3px 5px;text-align:left;color:var(--mock-text-muted);font-weight:600;">액션</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr style="border-bottom:1px solid var(--mock-border);"><td style="padding:3px 5px;color:var(--mock-text-muted);">14:32</td><td style="padding:3px 5px;color:var(--mock-text);">alice</td><td style="padding:3px 5px;"><span style="background:#0ea5e9;color:#fff;font-size:5.5px;padding:1px 3px;border-radius:2px;">덱</span> #8821</td><td style="padding:3px 5px;color:var(--mock-text-muted);">스팸</td><td style="padding:3px 5px;display:flex;gap:2px;"><button class="mock-btn mock-btn-outline" style="font-size:5.5px;padding:1px 3px;">warn</button><button class="mock-btn mock-btn-danger" style="font-size:5.5px;padding:1px 3px;">suspend</button><button class="mock-btn mock-btn-danger" style="font-size:5.5px;padding:1px 3px;">remove</button><button class="mock-btn mock-btn-outline" style="font-size:5.5px;padding:1px 3px;">dismiss</button></td></tr>
+                  <tr style="border-bottom:1px solid var(--mock-border);"><td style="padding:3px 5px;color:var(--mock-text-muted);">13:58</td><td style="padding:3px 5px;color:var(--mock-text);">bob</td><td style="padding:3px 5px;"><span style="background:#8b5cf6;color:#fff;font-size:5.5px;padding:1px 3px;border-radius:2px;">노트</span> #4401</td><td style="padding:3px 5px;color:var(--mock-text-muted);">저작권</td><td style="padding:3px 5px;display:flex;gap:2px;"><button class="mock-btn mock-btn-outline" style="font-size:5.5px;padding:1px 3px;">warn</button><button class="mock-btn mock-btn-danger" style="font-size:5.5px;padding:1px 3px;">suspend</button><button class="mock-btn mock-btn-danger" style="font-size:5.5px;padding:1px 3px;">remove</button><button class="mock-btn mock-btn-outline" style="font-size:5.5px;padding:1px 3px;">dismiss</button></td></tr>
+                  <tr style="border-bottom:1px solid var(--mock-border);"><td style="padding:3px 5px;color:var(--mock-text-muted);">13:10</td><td style="padding:3px 5px;color:var(--mock-text);">carol</td><td style="padding:3px 5px;"><span style="background:#ef4444;color:#fff;font-size:5.5px;padding:1px 3px;border-radius:2px;">사용자</span> spammer</td><td style="padding:3px 5px;color:var(--mock-text-muted);">부적절</td><td style="padding:3px 5px;display:flex;gap:2px;"><button class="mock-btn mock-btn-outline" style="font-size:5.5px;padding:1px 3px;">warn</button><button class="mock-btn mock-btn-danger" style="font-size:5.5px;padding:1px 3px;">suspend</button><button class="mock-btn mock-btn-danger" style="font-size:5.5px;padding:1px 3px;">remove</button><button class="mock-btn mock-btn-outline" style="font-size:5.5px;padding:1px 3px;">dismiss</button></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <aside class="slide-panel">
+          <details class="panel-section" name="panel-en-adminreport" open>
+            <summary class="panel-section-header">🎯 액션 정의</summary>
+            <div class="panel-section-body">
+              <table class="action-table">
+                <thead><tr><th>액션</th><th>API</th><th>결과</th></tr></thead>
+                <tbody>
+                  <tr><td>목록 조회</td><td><span class="method-label method-get">GET</span> <code>/admin/reports</code></td><td>신고 테이블 렌더링</td></tr>
+                  <tr><td>warn</td><td><span class="method-label method-post">POST</span> <code>/admin/reports/{id}/warn</code></td><td>경고 이메일 발송</td></tr>
+                  <tr><td>suspend</td><td><span class="method-label method-post">POST</span> <code>/admin/reports/{id}/suspend</code></td><td>사용자/콘텐츠 정지</td></tr>
+                  <tr><td>remove</td><td><span class="method-label method-delete">DELETE</span> <code>/admin/reports/{id}/content</code></td><td>콘텐츠 삭제</td></tr>
+                  <tr><td>dismiss</td><td><span class="method-label method-post">POST</span> <code>/admin/reports/{id}/dismiss</code></td><td>신고 무시 처리</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-en-adminreport">
+            <summary class="panel-section-header">🚨 오류 처리</summary>
+            <div class="panel-section-body">
+              <table class="error-table">
+                <thead><tr><th>코드</th><th>상황</th><th>처리</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="status-badge status-4xx">404</span></td><td>신고 없음</td><td>"신고를 찾을 수 없습니다"</td></tr>
+                  <tr><td><span class="status-badge status-5xx">500</span></td><td>처리 실패</td><td>오류 토스트</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-en-adminreport">
+            <summary class="panel-section-header">📦 View Model</summary>
+            <div class="panel-section-body">
+              <ul class="vm-tree">
+                <li class="vm-node"><span class="vm-key">reports</span><span class="vm-type">: Report[]</span>
+                  <ul>
+                    <li class="vm-node"><span class="vm-key">id</span><span class="vm-type">: string</span></li>
+                    <li class="vm-node"><span class="vm-key">reporter</span><span class="vm-type">: string</span></li>
+                    <li class="vm-node"><span class="vm-key">targetType</span><span class="vm-type">: '덱'|'노트'|'사용자'</span></li>
+                    <li class="vm-node"><span class="vm-key">targetId</span><span class="vm-type">: string</span></li>
+                    <li class="vm-node"><span class="vm-key">reason</span><span class="vm-type">: string</span></li>
+                    <li class="vm-node"><span class="vm-key">status</span><span class="vm-type">: 'pending'|'resolved'</span></li>
+                  </ul>
+                </li>
+                <li class="vm-node"><span class="vm-key">activeTab</span><span class="vm-type">: 'pending'|'resolved'</span></li>
+              </ul>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-en-adminreport">
+            <summary class="panel-section-header">🔐 유효성 / 권한</summary>
+            <div class="panel-section-body">
+              <table class="valid-table">
+                <thead><tr><th>필드</th><th>규칙</th><th>오류 메시지</th></tr></thead>
+                <tbody>
+                  <tr><td>접근</td><td><span class="rule-tag">ROLE_ADMIN</span></td><td>권한 없음</td></tr>
+                </tbody>
+              </table>
+              <div class="perm-row"><span class="perm-badge">JWT</span> 인증 필수</div>
+              <div class="perm-row"><span class="perm-badge">ROLE_ADMIN</span> 권한 필수</div>
+            </div>
+          </details>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 55. ADMIN-007 콘텐츠 모더레이션 -->
+    <section class="slide sb-slide" data-role="ROLE_ADMIN" data-id="admin-content" data-set="admin-mod">
+      <header class="slide-header">
+        <span class="header-title">Synapse | ROLE_ADMIN</span>
+        <span class="header-screen-id">SCR-A-ADMIN-007 · 콘텐츠 모더레이션</span>
+      </header>
+      <div class="slide-badges">
+        <span class="badge badge-method"><span class="method-label method-get">GET</span> /admin/shared-content</span>
+        <span class="badge badge-template">admin/shared-content</span>
+        <span class="badge badge-access">🔐 ROLE_ADMIN</span>
+      </div>
+      <div class="slide-main">
+        <div class="slide-mockup">
+          <div class="mock-browser">
+            <div class="mock-browser-bar"><div class="mock-browser-dots"><span></span><span></span><span></span></div><div class="mock-browser-url">/admin/shared-content</div></div>
+            <div class="mock-browser-body">
+              <div class="mock-navbar"><div class="mock-navbar-brand">Synapse Admin</div><a href="#">대시보드</a><a href="#" style="font-weight:600;">콘텐츠 모더레이션</a></div>
+              <table style="width:100%;border-collapse:collapse;font-size:6.5px;">
+                <thead>
+                  <tr style="background:var(--mock-surface);border-bottom:1px solid var(--mock-border);">
+                    <th style="padding:3px 5px;text-align:left;color:var(--mock-text-muted);font-weight:600;">제목</th>
+                    <th style="padding:3px 5px;text-align:left;color:var(--mock-text-muted);font-weight:600;">작성자</th>
+                    <th style="padding:3px 5px;text-align:right;color:var(--mock-text-muted);font-weight:600;">공유 수</th>
+                    <th style="padding:3px 5px;text-align:center;color:var(--mock-text-muted);font-weight:600;">평점</th>
+                    <th style="padding:3px 5px;text-align:left;color:var(--mock-text-muted);font-weight:600;">상태</th>
+                    <th style="padding:3px 5px;text-align:left;color:var(--mock-text-muted);font-weight:600;">작업</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr style="border-bottom:1px solid var(--mock-border);"><td style="padding:3px 5px;color:var(--mock-text);">TOPIK 어휘 핵심 300</td><td style="padding:3px 5px;color:var(--mock-text-muted);">alice</td><td style="padding:3px 5px;text-align:right;">1,204</td><td style="padding:3px 5px;text-align:center;">&#11088; 4.8</td><td style="padding:3px 5px;"><span style="color:#10b981;font-size:6px;">&#9679; active</span></td><td style="padding:3px 5px;"><button class="mock-btn mock-btn-danger" style="font-size:5.5px;padding:1px 4px;">제거</button></td></tr>
+                  <tr style="border-bottom:1px solid var(--mock-border);"><td style="padding:3px 5px;color:var(--mock-text);">의대 해부학 플래시카드</td><td style="padding:3px 5px;color:var(--mock-text-muted);">carol</td><td style="padding:3px 5px;text-align:right;">987</td><td style="padding:3px 5px;text-align:center;">&#11088; 4.6</td><td style="padding:3px 5px;"><span style="color:#10b981;font-size:6px;">&#9679; active</span></td><td style="padding:3px 5px;"><button class="mock-btn mock-btn-danger" style="font-size:5.5px;padding:1px 4px;">제거</button></td></tr>
+                  <tr style="border-bottom:1px solid var(--mock-border);"><td style="padding:3px 5px;color:var(--mock-text);">저작권 위반 덱</td><td style="padding:3px 5px;color:var(--mock-text-muted);">spammer</td><td style="padding:3px 5px;text-align:right;">12</td><td style="padding:3px 5px;text-align:center;">&#11088; 1.2</td><td style="padding:3px 5px;"><span style="color:#ef4444;font-size:6px;">&#9679; removed</span></td><td style="padding:3px 5px;"><button class="mock-btn mock-btn-outline" style="font-size:5.5px;padding:1px 4px;">활성</button></td></tr>
+                  <tr style="border-bottom:1px solid var(--mock-border);"><td style="padding:3px 5px;color:var(--mock-text);">영어 발음 연습 노트</td><td style="padding:3px 5px;color:var(--mock-text-muted);">dan</td><td style="padding:3px 5px;text-align:right;">456</td><td style="padding:3px 5px;text-align:center;">&#11088; 4.2</td><td style="padding:3px 5px;"><span style="color:#10b981;font-size:6px;">&#9679; active</span></td><td style="padding:3px 5px;"><button class="mock-btn mock-btn-danger" style="font-size:5.5px;padding:1px 4px;">제거</button></td></tr>
+                  <tr><td style="padding:3px 5px;color:var(--mock-text);">수학 공식 모음</td><td style="padding:3px 5px;color:var(--mock-text-muted);">eve</td><td style="padding:3px 5px;text-align:right;">321</td><td style="padding:3px 5px;text-align:center;">&#11088; 4.5</td><td style="padding:3px 5px;"><span style="color:#10b981;font-size:6px;">&#9679; active</span></td><td style="padding:3px 5px;"><button class="mock-btn mock-btn-danger" style="font-size:5.5px;padding:1px 4px;">제거</button></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <aside class="slide-panel">
+          <details class="panel-section" name="panel-en-admincontent" open>
+            <summary class="panel-section-header">🎯 액션 정의</summary>
+            <div class="panel-section-body">
+              <table class="action-table">
+                <thead><tr><th>액션</th><th>API</th><th>결과</th></tr></thead>
+                <tbody>
+                  <tr><td>목록 조회</td><td><span class="method-label method-get">GET</span> <code>/admin/shared-content</code></td><td>공유 콘텐츠 테이블</td></tr>
+                  <tr><td>제거</td><td><span class="method-label method-put">PUT</span> <code>/admin/shared-content/{id}/remove</code></td><td>상태 → removed</td></tr>
+                  <tr><td>활성</td><td><span class="method-label method-put">PUT</span> <code>/admin/shared-content/{id}/activate</code></td><td>상태 → active</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-en-admincontent">
+            <summary class="panel-section-header">🚨 오류 처리</summary>
+            <div class="panel-section-body">
+              <table class="error-table">
+                <thead><tr><th>코드</th><th>상황</th><th>처리</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="status-badge status-4xx">404</span></td><td>콘텐츠 없음</td><td>"콘텐츠를 찾을 수 없습니다"</td></tr>
+                  <tr><td><span class="status-badge status-5xx">500</span></td><td>상태 변경 실패</td><td>오류 토스트</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-en-admincontent">
+            <summary class="panel-section-header">📦 View Model</summary>
+            <div class="panel-section-body">
+              <ul class="vm-tree">
+                <li class="vm-node"><span class="vm-key">contents</span><span class="vm-type">: SharedContent[]</span>
+                  <ul>
+                    <li class="vm-node"><span class="vm-key">title, author</span><span class="vm-type">: string</span></li>
+                    <li class="vm-node"><span class="vm-key">shareCount</span><span class="vm-type">: number</span></li>
+                    <li class="vm-node"><span class="vm-key">rating</span><span class="vm-type">: number (1-5)</span></li>
+                    <li class="vm-node"><span class="vm-key">status</span><span class="vm-type">: 'active'|'removed'</span></li>
+                  </ul>
+                </li>
+              </ul>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-en-admincontent">
+            <summary class="panel-section-header">🔐 유효성 / 권한</summary>
+            <div class="panel-section-body">
+              <table class="valid-table">
+                <thead><tr><th>필드</th><th>규칙</th><th>오류 메시지</th></tr></thead>
+                <tbody>
+                  <tr><td>접근</td><td><span class="rule-tag">ROLE_ADMIN</span></td><td>권한 없음</td></tr>
+                </tbody>
+              </table>
+              <div class="perm-row"><span class="perm-badge">JWT</span> 인증 필수</div>
+              <div class="perm-row"><span class="perm-badge">ROLE_ADMIN</span> 권한 필수</div>
+            </div>
+          </details>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 56. ADMIN-008 그룹 관리 -->
+    <section class="slide sb-slide" data-role="ROLE_ADMIN" data-id="admin-group" data-set="admin-mod">
+      <header class="slide-header">
+        <span class="header-title">Synapse | ROLE_ADMIN</span>
+        <span class="header-screen-id">SCR-A-ADMIN-008 · 그룹 관리</span>
+      </header>
+      <div class="slide-badges">
+        <span class="badge badge-method"><span class="method-label method-get">GET</span> /admin/groups</span>
+        <span class="badge badge-template">admin/groups</span>
+        <span class="badge badge-access">🔐 ROLE_ADMIN</span>
+      </div>
+      <div class="slide-main">
+        <div class="slide-mockup">
+          <div class="mock-browser">
+            <div class="mock-browser-bar"><div class="mock-browser-dots"><span></span><span></span><span></span></div><div class="mock-browser-url">/admin/groups</div></div>
+            <div class="mock-browser-body">
+              <div class="mock-navbar"><div class="mock-navbar-brand">Synapse Admin</div><a href="#">대시보드</a><a href="#" style="font-weight:600;">그룹 관리</a></div>
+              <table style="width:100%;border-collapse:collapse;font-size:6.5px;">
+                <thead>
+                  <tr style="background:var(--mock-surface);border-bottom:1px solid var(--mock-border);">
+                    <th style="padding:3px 5px;text-align:left;color:var(--mock-text-muted);font-weight:600;">그룹명</th>
+                    <th style="padding:3px 5px;text-align:right;color:var(--mock-text-muted);font-weight:600;">멤버 수</th>
+                    <th style="padding:3px 5px;text-align:left;color:var(--mock-text-muted);font-weight:600;">Owner</th>
+                    <th style="padding:3px 5px;text-align:left;color:var(--mock-text-muted);font-weight:600;">마지막 활동</th>
+                    <th style="padding:3px 5px;text-align:left;color:var(--mock-text-muted);font-weight:600;">상태</th>
+                    <th style="padding:3px 5px;text-align:left;color:var(--mock-text-muted);font-weight:600;">작업</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr style="border-bottom:1px solid var(--mock-border);"><td style="padding:3px 5px;color:var(--mock-text);font-weight:500;">의대 스터디</td><td style="padding:3px 5px;text-align:right;color:var(--mock-text);">32</td><td style="padding:3px 5px;color:var(--mock-text-muted);">carol</td><td style="padding:3px 5px;color:var(--mock-text-muted);">1시간 전</td><td style="padding:3px 5px;"><span style="color:#10b981;font-size:6px;">&#9679; active</span></td><td style="padding:3px 5px;"><button class="mock-btn mock-btn-danger" style="font-size:5.5px;padding:1px 4px;">정지</button></td></tr>
+                  <tr style="border-bottom:1px solid var(--mock-border);"><td style="padding:3px 5px;color:var(--mock-text);font-weight:500;">TOPIK 준비반</td><td style="padding:3px 5px;text-align:right;color:var(--mock-text);">88</td><td style="padding:3px 5px;color:var(--mock-text-muted);">alice</td><td style="padding:3px 5px;color:var(--mock-text-muted);">어제</td><td style="padding:3px 5px;"><span style="color:#10b981;font-size:6px;">&#9679; active</span></td><td style="padding:3px 5px;"><button class="mock-btn mock-btn-danger" style="font-size:5.5px;padding:1px 4px;">정지</button></td></tr>
+                  <tr style="border-bottom:1px solid var(--mock-border);"><td style="padding:3px 5px;color:var(--mock-text);font-weight:500;">스팸 그룹</td><td style="padding:3px 5px;text-align:right;color:var(--mock-text);">3</td><td style="padding:3px 5px;color:var(--mock-text-muted);">spammer</td><td style="padding:3px 5px;color:var(--mock-text-muted);">2주 전</td><td style="padding:3px 5px;"><span style="color:#ef4444;font-size:6px;">&#9679; suspended</span></td><td style="padding:3px 5px;"><button class="mock-btn mock-btn-outline" style="font-size:5.5px;padding:1px 4px;">활성화</button></td></tr>
+                  <tr style="border-bottom:1px solid var(--mock-border);"><td style="padding:3px 5px;color:var(--mock-text);font-weight:500;">AI 학습 공유</td><td style="padding:3px 5px;text-align:right;color:var(--mock-text);">156</td><td style="padding:3px 5px;color:var(--mock-text-muted);">dan</td><td style="padding:3px 5px;color:var(--mock-text-muted);">오늘</td><td style="padding:3px 5px;"><span style="color:#10b981;font-size:6px;">&#9679; active</span></td><td style="padding:3px 5px;"><button class="mock-btn mock-btn-danger" style="font-size:5.5px;padding:1px 4px;">정지</button></td></tr>
+                  <tr><td style="padding:3px 5px;color:var(--mock-text);font-weight:500;">수학 올림피아드</td><td style="padding:3px 5px;text-align:right;color:var(--mock-text);">44</td><td style="padding:3px 5px;color:var(--mock-text-muted);">frank</td><td style="padding:3px 5px;color:var(--mock-text-muted);">3일 전</td><td style="padding:3px 5px;"><span style="color:#10b981;font-size:6px;">&#9679; active</span></td><td style="padding:3px 5px;"><button class="mock-btn mock-btn-danger" style="font-size:5.5px;padding:1px 4px;">정지</button></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <aside class="slide-panel">
+          <details class="panel-section" name="panel-en-admingroup" open>
+            <summary class="panel-section-header">🎯 액션 정의</summary>
+            <div class="panel-section-body">
+              <table class="action-table">
+                <thead><tr><th>액션</th><th>API</th><th>결과</th></tr></thead>
+                <tbody>
+                  <tr><td>목록 조회</td><td><span class="method-label method-get">GET</span> <code>/admin/groups</code></td><td>그룹 테이블 렌더링</td></tr>
+                  <tr><td>정지</td><td><span class="method-label method-put">PUT</span> <code>/admin/groups/{id}/suspend</code></td><td>상태 → suspended</td></tr>
+                  <tr><td>활성화</td><td><span class="method-label method-put">PUT</span> <code>/admin/groups/{id}/activate</code></td><td>상태 → active</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-en-admingroup">
+            <summary class="panel-section-header">🚨 오류 처리</summary>
+            <div class="panel-section-body">
+              <table class="error-table">
+                <thead><tr><th>코드</th><th>상황</th><th>처리</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="status-badge status-4xx">404</span></td><td>그룹 없음</td><td>"그룹을 찾을 수 없습니다"</td></tr>
+                  <tr><td><span class="status-badge status-5xx">500</span></td><td>상태 변경 실패</td><td>오류 토스트</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-en-admingroup">
+            <summary class="panel-section-header">📦 View Model</summary>
+            <div class="panel-section-body">
+              <ul class="vm-tree">
+                <li class="vm-node"><span class="vm-key">groups</span><span class="vm-type">: AdminGroup[]</span>
+                  <ul>
+                    <li class="vm-node"><span class="vm-key">name</span><span class="vm-type">: string</span></li>
+                    <li class="vm-node"><span class="vm-key">memberCount</span><span class="vm-type">: number</span></li>
+                    <li class="vm-node"><span class="vm-key">owner</span><span class="vm-type">: string</span></li>
+                    <li class="vm-node"><span class="vm-key">lastActivityAt</span><span class="vm-type">: string</span></li>
+                    <li class="vm-node"><span class="vm-key">status</span><span class="vm-type">: 'active'|'suspended'</span></li>
+                  </ul>
+                </li>
+              </ul>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-en-admingroup">
+            <summary class="panel-section-header">🔐 유효성 / 권한</summary>
+            <div class="panel-section-body">
+              <table class="valid-table">
+                <thead><tr><th>필드</th><th>규칙</th><th>오류 메시지</th></tr></thead>
+                <tbody>
+                  <tr><td>접근</td><td><span class="rule-tag">ROLE_ADMIN</span></td><td>권한 없음</td></tr>
+                </tbody>
+              </table>
+              <div class="perm-row"><span class="perm-badge">JWT</span> 인증 필수</div>
+              <div class="perm-row"><span class="perm-badge">ROLE_ADMIN</span> 권한 필수</div>
+            </div>
+          </details>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 57. ADMIN-009 게이미피케이션 설정 -->
+    <section class="slide sb-slide" data-role="ROLE_ADMIN" data-id="admin-game" data-set="admin-game">
+      <header class="slide-header">
+        <span class="header-title">Synapse | ROLE_ADMIN</span>
+        <span class="header-screen-id">SCR-A-ADMIN-009 · 게이미피케이션 설정</span>
+      </header>
+      <div class="slide-badges">
+        <span class="badge badge-method"><span class="method-label method-get">GET</span> /admin/gamification/*</span>
+        <span class="badge badge-template">admin/gamification</span>
+        <span class="badge badge-access">🔐 ROLE_ADMIN</span>
+      </div>
+      <div class="slide-main">
+        <div class="slide-mockup">
+          <div class="mock-browser">
+            <div class="mock-browser-bar"><div class="mock-browser-dots"><span></span><span></span><span></span></div><div class="mock-browser-url">/admin/gamification</div></div>
+            <div class="mock-browser-body">
+              <div class="mock-navbar"><div class="mock-navbar-brand">Synapse Admin</div><a href="#">대시보드</a><a href="#" style="font-weight:600;">게이미피케이션</a></div>
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:5px;">
+                <div style="font-size:8px;font-weight:600;color:var(--mock-text);">&#127885; 배지 관리</div>
+                <button class="mock-btn mock-btn-primary" style="font-size:7px;padding:2px 8px;">+ 새 배지 추가</button>
+              </div>
+              <table style="width:100%;border-collapse:collapse;font-size:7px;margin-bottom:8px;">
+                <thead>
+                  <tr style="background:var(--mock-surface);border-bottom:1px solid var(--mock-border);">
+                    <th style="padding:3px 6px;text-align:left;color:var(--mock-text-muted);font-weight:600;">배지명</th>
+                    <th style="padding:3px 6px;text-align:left;color:var(--mock-text-muted);font-weight:600;">조건</th>
+                    <th style="padding:3px 6px;text-align:center;color:var(--mock-text-muted);font-weight:600;">활성</th>
+                    <th style="padding:3px 6px;text-align:left;color:var(--mock-text-muted);font-weight:600;">편집</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr style="border-bottom:1px solid var(--mock-border);"><td style="padding:3px 6px;color:var(--mock-text);">&#128293; 7일 연속</td><td style="padding:3px 6px;color:var(--mock-text-muted);">연속 학습 7일</td><td style="padding:3px 6px;text-align:center;"><div style="width:22px;height:12px;border-radius:6px;background:var(--mock-accent-amber);margin:0 auto;position:relative;"><div style="width:10px;height:10px;border-radius:50%;background:#fff;position:absolute;right:1px;top:1px;"></div></div></td><td style="padding:3px 6px;display:flex;gap:2px;"><button class="mock-btn mock-btn-outline" style="font-size:5.5px;padding:1px 4px;">편집</button><button class="mock-btn mock-btn-danger" style="font-size:5.5px;padding:1px 4px;">삭제</button></td></tr>
+                  <tr style="border-bottom:1px solid var(--mock-border);"><td style="padding:3px 6px;color:var(--mock-text);">&#129504; 노트 마스터</td><td style="padding:3px 6px;color:var(--mock-text-muted);">노트 100개 생성</td><td style="padding:3px 6px;text-align:center;"><div style="width:22px;height:12px;border-radius:6px;background:var(--mock-accent-amber);margin:0 auto;position:relative;"><div style="width:10px;height:10px;border-radius:50%;background:#fff;position:absolute;right:1px;top:1px;"></div></div></td><td style="padding:3px 6px;display:flex;gap:2px;"><button class="mock-btn mock-btn-outline" style="font-size:5.5px;padding:1px 4px;">편집</button><button class="mock-btn mock-btn-danger" style="font-size:5.5px;padding:1px 4px;">삭제</button></td></tr>
+                  <tr style="border-bottom:1px solid var(--mock-border);"><td style="padding:3px 6px;color:var(--mock-text);">&#9889; 카드 퀴즈 100%</td><td style="padding:3px 6px;color:var(--mock-text-muted);">세션 만점</td><td style="padding:3px 6px;text-align:center;"><div style="width:22px;height:12px;border-radius:6px;background:var(--mock-accent-amber);margin:0 auto;position:relative;"><div style="width:10px;height:10px;border-radius:50%;background:#fff;position:absolute;right:1px;top:1px;"></div></div></td><td style="padding:3px 6px;display:flex;gap:2px;"><button class="mock-btn mock-btn-outline" style="font-size:5.5px;padding:1px 4px;">편집</button><button class="mock-btn mock-btn-danger" style="font-size:5.5px;padding:1px 4px;">삭제</button></td></tr>
+                  <tr><td style="padding:3px 6px;color:var(--mock-text);">&#127760; 커뮤니티 스타</td><td style="padding:3px 6px;color:var(--mock-text-muted);">덱 공유 10회</td><td style="padding:3px 6px;text-align:center;"><div style="width:22px;height:12px;border-radius:6px;background:var(--mock-border);margin:0 auto;position:relative;"><div style="width:10px;height:10px;border-radius:50%;background:#fff;position:absolute;left:1px;top:1px;"></div></div></td><td style="padding:3px 6px;display:flex;gap:2px;"><button class="mock-btn mock-btn-outline" style="font-size:5.5px;padding:1px 4px;">편집</button><button class="mock-btn mock-btn-danger" style="font-size:5.5px;padding:1px 4px;">삭제</button></td></tr>
+                </tbody>
+              </table>
+              <div style="font-size:8px;font-weight:600;color:var(--mock-text);margin-bottom:4px;">&#128202; 레벨 · XP 설정</div>
+              <div style="display:flex;gap:4px;">
+                <div style="flex:1;border:1px solid var(--mock-border);border-radius:4px;padding:5px;font-size:6.5px;color:var(--mock-text-muted);">Lv1 &#9658; 0 XP<br>Lv2 &#9658; 100 XP<br>Lv3 &#9658; 300 XP</div>
+                <div style="flex:1;border:1px solid var(--mock-border);border-radius:4px;padding:5px;font-size:6.5px;color:var(--mock-text-muted);">복습 완료 +5 XP<br>노트 생성 +3 XP<br>공유 +10 XP</div>
+                <button class="mock-btn mock-btn-outline" style="font-size:6.5px;padding:4px 8px;align-self:center;">편집</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <aside class="slide-panel">
+          <details class="panel-section" name="panel-en-admingame" open>
+            <summary class="panel-section-header">🎯 액션 정의</summary>
+            <div class="panel-section-body">
+              <table class="action-table">
+                <thead><tr><th>액션</th><th>API</th><th>결과</th></tr></thead>
+                <tbody>
+                  <tr><td>배지 목록</td><td><span class="method-label method-get">GET</span> <code>/admin/gamification/badges</code></td><td>배지 테이블 렌더링</td></tr>
+                  <tr><td>배지 추가</td><td><span class="method-label method-post">POST</span> <code>/admin/gamification/badges</code></td><td>새 배지 생성 + 목록 갱신</td></tr>
+                  <tr><td>배지 편집</td><td><span class="method-label method-put">PUT</span> <code>/admin/gamification/badges/{id}</code></td><td>배지 정보 수정</td></tr>
+                  <tr><td>배지 삭제</td><td><span class="method-label method-delete">DELETE</span> <code>/admin/gamification/badges/{id}</code></td><td>배지 삭제 + 목록 갱신</td></tr>
+                  <tr><td>레벨/XP 편집</td><td><span class="method-label method-put">PUT</span> <code>/admin/gamification/levels</code></td><td>레벨 설정 저장</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-en-admingame">
+            <summary class="panel-section-header">🚨 오류 처리</summary>
+            <div class="panel-section-body">
+              <table class="error-table">
+                <thead><tr><th>코드</th><th>상황</th><th>처리</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="status-badge status-4xx">400</span></td><td>중복 배지명</td><td>"이미 존재하는 배지명입니다"</td></tr>
+                  <tr><td><span class="status-badge status-4xx">404</span></td><td>배지 없음</td><td>"배지를 찾을 수 없습니다"</td></tr>
+                  <tr><td><span class="status-badge status-5xx">500</span></td><td>저장 실패</td><td>오류 토스트</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-en-admingame">
+            <summary class="panel-section-header">📦 View Model</summary>
+            <div class="panel-section-body">
+              <ul class="vm-tree">
+                <li class="vm-node"><span class="vm-key">badges</span><span class="vm-type">: Badge[]</span>
+                  <ul>
+                    <li class="vm-node"><span class="vm-key">id, name</span><span class="vm-type">: string</span></li>
+                    <li class="vm-node"><span class="vm-key">condition</span><span class="vm-type">: string</span></li>
+                    <li class="vm-node"><span class="vm-key">active</span><span class="vm-type">: boolean</span></li>
+                  </ul>
+                </li>
+                <li class="vm-node"><span class="vm-key">levels</span><span class="vm-type">: Level[]</span>
+                  <ul>
+                    <li class="vm-node"><span class="vm-key">level, xpRequired</span><span class="vm-type">: number</span></li>
+                  </ul>
+                </li>
+                <li class="vm-node"><span class="vm-key">xpEvents</span><span class="vm-type">: XPEvent[]</span>
+                  <ul>
+                    <li class="vm-node"><span class="vm-key">event, xp</span><span class="vm-type">: number</span></li>
+                  </ul>
+                </li>
+              </ul>
+            </div>
+          </details>
+          <details class="panel-section" name="panel-en-admingame">
+            <summary class="panel-section-header">🔐 유효성 / 권한</summary>
+            <div class="panel-section-body">
+              <table class="valid-table">
+                <thead><tr><th>필드</th><th>규칙</th><th>오류 메시지</th></tr></thead>
+                <tbody>
+                  <tr><td>badge.name</td><td><span class="rule-tag">required, unique</span></td><td>이미 존재하는 배지명</td></tr>
+                  <tr><td>level.xp</td><td><span class="rule-tag">min:0, ascending</span></td><td>XP는 오름차순이어야 합니다</td></tr>
+                </tbody>
+              </table>
+              <div class="perm-row"><span class="perm-badge">JWT</span> 인증 필수</div>
+              <div class="perm-row"><span class="perm-badge">ROLE_ADMIN</span> 권한 필수</div>
+            </div>
+          </details>
+        </aside>
+      </div>
+    </section>
+
+
   </div>
   <div id="toc-overlay" class="toc-overlay"></div>
   <nav id="toc-sidebar" class="toc-sidebar">
